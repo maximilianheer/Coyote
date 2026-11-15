@@ -1,0 +1,29 @@
+schema: 1
+name: net_gpu_repair_pilot
+priority: 50
+purpose: Read-only import of finished OPT13 portfolio; fresh OPT12/13 NET benchmark.
+benchmark:
+  spec: benchmark.yaml
+  max_session_seconds: 3600
+repair:
+  max_revisions: 3
+  used_revisions: 1
+builds:
+- id: OPT12_CONTROL
+  accepted:
+  - manifest: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/experiments/net_gpu_repair_20261110/control_acceptance.json
+    job: OPT12_CONTROL
+- id: OPT13_REPAIRED
+  accepted:
+  - owner: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/opt13_priority_repair_20261110_0122
+    manifest: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/opt13_priority_repair_20261110_0122/artifact_manifest.json
+    job: OPT13_BASELINE
+  - owner: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/opt13_priority_repair_20261110_0122
+    manifest: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/opt13_priority_repair_20261110_0122/artifact_manifest.json
+    job: OPT13_PLACEMENT
+  - owner: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/opt13_priority_repair_20261110_0122
+    manifest: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/opt13_priority_repair_20261110_0122/artifact_manifest.json
+    job: OPT13_PHYSICAL
+bindings:
+  OPT12: OPT12_CONTROL
+  OPT13: OPT13_REPAIRED

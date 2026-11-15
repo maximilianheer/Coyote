@@ -1,0 +1,414 @@
+[
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/reports/optimizations/2026-11-08_hbm_resident_verdict/build_report.py",
+    "sha256": "3b452a220cd7b6f446349690bfe0855f60fff649aeeccd65b09274f2a1f36271"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/reports/optimizations/2026-11-08_hbm_resident_verdict/README.md",
+    "sha256": "5448fd5ea287f44be19978b70a378783e54e245b9328487fbde2dd62308fb08a"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/reports/optimizations/2026-10-22_gpu_opt_xla_concretefunction/data/real_inputs.json",
+    "sha256": "10f7c00bdac7e6d041a55e9f8312aa0468a44d81bff889f5ed57e6622c10926f"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/reports/optimizations/2026-11-08_hbm_resident_verdict/data/statistics.json",
+    "sha256": "e5131a48885dfada35b94f305d3ec44fe79d8c919a40a63f64fbe6d652107c90"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/reports/optimizations/2026-11-08_hbm_resident_verdict/data/trial_events.json",
+    "sha256": "68671afc6500267a97abadc9fbd40afbc08bbc79c1d6e0cc1e0de9b9402bbc16"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/reports/optimizations/2026-11-08_hbm_resident_verdict/data/resources.json",
+    "sha256": "9f0f9b1a7943917bb58f76d88060179d22be19f90576d22e351eea534bfe526a"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/hbm_benchmark_20261108/summary.json",
+    "sha256": "c5793b3a53654b6a8f01f1a378250eb9302b18ea8ef89d4598a1948f0b41d1b7"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/hbm_benchmark_20261108/opt10_main/manifest.json",
+    "sha256": "38f07222ceb2c6e606e9d4fec78493c5b8e1c86fdb10626d8dfbc523f2ab8a19"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/hbm_benchmark_20261108/opt11_main_02/manifest.json",
+    "sha256": "38f07222ceb2c6e606e9d4fec78493c5b8e1c86fdb10626d8dfbc523f2ab8a19"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/analysis/statistics.json",
+    "sha256": "e832d96759e150a4b64cbaa128e6ef26e1f1b7733cde82d6b57ee3f07288814e"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/analysis/trial_events.csv",
+    "sha256": "2d18e4e4aa45be9781ec66cdaab27837c09070f9ffab7625870caaafae14ff0f"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/net_summary.json",
+    "sha256": "e7ae9beaf998b309d27ae50585ef7b94577785a070d196b4e6dfb46373a72d2d"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_summary.json",
+    "sha256": "a091de79d425388714cbff977345fe28fe699019dc429f4b1f0ed16257326b1b"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/images.json",
+    "sha256": "46e3340ef3500656636e803b93ed0b2bbe659b22d1f00f335aca07f703654cac"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/build_evidence_identity.json",
+    "sha256": "8bfdfc83cc5fb01387b3b5791e007d6a8331f68116c79d50ea629596ba2ccbd1"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/runtime_identity_recovery_v1.json",
+    "sha256": "335ab987f03336110111c98328a2907a188e1fe4985f2a07b4b46e4e70fada5e"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/gpu_arm_rtl_reproduction/finding.json",
+    "sha256": "fbebd7d5ee0dc042fa46314a9f725f9779b722c6433961f74bb11dbaeb1b7853"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/reports/optimizations/2026-11-10_net_fpga_hbm_gpu_comparison/build_report.py",
+    "sha256": "851521e120cff015d87349632e4066080f8dcbe82528e8e8d1980aaaab65d59c"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt12_A_admission_01/calibration.jsonl",
+    "sha256": "1d37242f3773d458985a67c72294ee77a76c99801961d7a5d9773bb92c136079"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt12_A_admission_01/manifest.json",
+    "sha256": "4d14d249d3db07696b16ba007f2f038e8e456f8f498d3dabc7c1b15e073868d3"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt12_A_admission_01/collector_snapshot.py",
+    "sha256": "a3f6420a522f19abc963c515b4b82715311bd2948b4e424778c7032b7e6ae132"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt12_A_admission_01/status.json",
+    "sha256": "154b0870ce1fb66c486c0cda37607c25a2d367c3b56867f2172a80998752e8fc"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt12_A_admission_01/trials.jsonl",
+    "sha256": "39838e6c6a2f3055a3ca0bcbb4dd50238f38d3ac11cb0c9155ad7ae2b63840cb"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt12_A_main_01/status.json",
+    "sha256": "eabfa1296cbc2fd470d5670243748f18b1c9a3764a7fd578a42cf9408765c305"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt12_A_main_01/trials.jsonl",
+    "sha256": "448ec3da7c3e5003e5a86a1b3b02d176f0bf6d4572e592087efc1488eb3fbf58"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt12_A_main_01/calibration.jsonl",
+    "sha256": "de1b7028298aab1ebdcd484cdc156d6abcf4c7f6d5768a88bebbaefdf16f4695"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt12_A_main_01/collector_snapshot.py",
+    "sha256": "a3f6420a522f19abc963c515b4b82715311bd2948b4e424778c7032b7e6ae132"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt12_A_main_01/manifest.json",
+    "sha256": "ad804b1f1f668a7a7e41cf7157d349e72ede5f3a079960312bdadf5fa044c4e6"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt12_A_smoke_01/manifest.json",
+    "sha256": "101cf3b70ecaeecf993464a673dfbaa61bb0120a20b1e77fe9751c07b932ef4f"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt12_A_smoke_01/collector_snapshot.py",
+    "sha256": "a3f6420a522f19abc963c515b4b82715311bd2948b4e424778c7032b7e6ae132"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt12_A_smoke_01/trials.jsonl",
+    "sha256": "4c52b6831cdb4bf460e4d5f1dcb34007e23bafa33adfac9a0566e3fce90ab27d"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt12_A_smoke_01/status.json",
+    "sha256": "1286122a4303316f96ccbaf60c5a364fd588bad7906f52e1d0e0decfb2fdf94d"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt12_A_smoke_01/calibration.jsonl",
+    "sha256": "5f9e44b65cdb098f17ab75d93c06e43688d540a58cca1dd81a3a7bcee2476788"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt12_B_admission_01/trials.jsonl",
+    "sha256": "708a4cbad101bf700c82b922d47970267814f31ba60cb6565e0e7038f55ad163"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt12_B_admission_01/status.json",
+    "sha256": "5f029e3f9c39c4856ca284ca036429c7bd076b3328c08394a8cf3190375e5797"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt12_B_admission_01/manifest.json",
+    "sha256": "4d14d249d3db07696b16ba007f2f038e8e456f8f498d3dabc7c1b15e073868d3"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt12_B_admission_01/collector_snapshot.py",
+    "sha256": "5c607461f2e100fe67b3faccdce2367521133a6d44cf49b948cab210fa115b49"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt12_B_admission_01/calibration.jsonl",
+    "sha256": "0de1d5a368d8da6a71c45825ce77d6b06691d656955a8bfed87676c0d0dafdc2"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt12_B_main_01/status.json",
+    "sha256": "7e009912dd00cf79d124306cf3e843bc7afdba019699f3d056c4dc352f114ba1"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt12_B_main_01/manifest.json",
+    "sha256": "8a11a312f43ba73b502848f726822567c8218d9abce27a9c855a4b14c5690331"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt12_B_main_01/trials.jsonl",
+    "sha256": "d8af6352bdc59410af4c22a6ca0798e3fa658ef83a00e3ddccaf764d28ebee59"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt12_B_main_01/calibration.jsonl",
+    "sha256": "eece994bea667bc55205397956d0dfa037dc1ba83f24a1ddec40dbea1e18b96b"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt12_B_main_01/collector_snapshot.py",
+    "sha256": "5c607461f2e100fe67b3faccdce2367521133a6d44cf49b948cab210fa115b49"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW128_admission/status.json",
+    "sha256": "db422c3f2b6763b27f0d2f54668c3acffbd25fd2cc0d21cba16531fef4189182"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW128_admission/manifest.json",
+    "sha256": "d4162bdaa39b819c996eb42b20bc9fcccc4fe7cb9cc87034965b08153e071451"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW128_admission/calibration.jsonl",
+    "sha256": "01602566f2f503d88a1dd762ac89d64912d06750901e4a0bb214b9367d31762f"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW128_admission/collector_snapshot.py",
+    "sha256": "fcec282570a40cb3972394a6034059a167aa41f5e9b916cf4cd7fdbb3ea00cb1"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW128_admission/trials.jsonl",
+    "sha256": "46ad59f9b8cbebbbc6a87d223e06d585d7e7f297b9011e0decd005d897f1da9e"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW128_main/manifest.json",
+    "sha256": "ad804b1f1f668a7a7e41cf7157d349e72ede5f3a079960312bdadf5fa044c4e6"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW128_main/status.json",
+    "sha256": "68c76f3aee727288ab4735fff36fe896fe926c2386d797af686743c9ac6a8c3d"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW128_main/calibration.jsonl",
+    "sha256": "6667b720ed23ee7884a98af1246e441ca1f3307a4ae61ca342daabf08d0f5ff0"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW128_main/trials.jsonl",
+    "sha256": "20775bff43f7ba1a2c66a8d425ca5f3f4781e4e7a8c5ace29cbfb6ffb517be40"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW128_main/collector_snapshot.py",
+    "sha256": "fcec282570a40cb3972394a6034059a167aa41f5e9b916cf4cd7fdbb3ea00cb1"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW32_admission/manifest.json",
+    "sha256": "d4162bdaa39b819c996eb42b20bc9fcccc4fe7cb9cc87034965b08153e071451"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW32_admission/collector_snapshot.py",
+    "sha256": "fcec282570a40cb3972394a6034059a167aa41f5e9b916cf4cd7fdbb3ea00cb1"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW32_admission/status.json",
+    "sha256": "4efe760f4bbacd57b1fd910e2d52c566a603b5faeeddf18767a9cc263a2a6c07"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW32_admission/calibration.jsonl",
+    "sha256": "7530bd97db9d9e75cfa5c155119efd2318a4aabc3bdbc588bf0a926da9c7ba8f"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW32_admission/trials.jsonl",
+    "sha256": "2a862f410277d09d14882c0b39693ca87a9a9beabd9c52e5a84d4a74334ff0c7"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW32_main/calibration.jsonl",
+    "sha256": "75c5b464197048d4604f9812786d03dbcd30c9352bfe0b17832a2a03c3180c98"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW32_main/trials.jsonl",
+    "sha256": "3a59ca894a106b505d7ad35a4de9c6cdf49088bc7c12173aa62af5986972bc15"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW32_main/collector_snapshot.py",
+    "sha256": "fcec282570a40cb3972394a6034059a167aa41f5e9b916cf4cd7fdbb3ea00cb1"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW32_main/status.json",
+    "sha256": "950036bb42c7f21326b6c30ea1ba6b20db8bfc46824a1892fb6270d69b49b5a4"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW32_main/manifest.json",
+    "sha256": "ad804b1f1f668a7a7e41cf7157d349e72ede5f3a079960312bdadf5fa044c4e6"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW64_admission/trials.jsonl",
+    "sha256": "1fb730cb2c81708cade31193ce1d7394d180f2fb09ce6a04d27884961e429733"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW64_admission/status.json",
+    "sha256": "050b790a25bf771eea104f0b7495014eaccb61d5e73d9885e2a451e34deff740"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW64_admission/calibration.jsonl",
+    "sha256": "9d1a2195731dde9f76eecf178d572f84adb10bee6bdf9c5de2cb24a40277d65e"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW64_admission/manifest.json",
+    "sha256": "d4162bdaa39b819c996eb42b20bc9fcccc4fe7cb9cc87034965b08153e071451"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW64_admission/collector_snapshot.py",
+    "sha256": "fcec282570a40cb3972394a6034059a167aa41f5e9b916cf4cd7fdbb3ea00cb1"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW64_main/trials.jsonl",
+    "sha256": "a8f2441b48e691820f214417d3a5aeb40373b1b97e694f747caead2243b23b32"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW64_main/status.json",
+    "sha256": "4d5d290efbd98f2c7af1da3d4b6dbda95f7a1d245cafe82ae8824892d67d7cee"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW64_main/calibration.jsonl",
+    "sha256": "8896ca662b5344b0a6b49c471c1856b51c430104164b8c25f11db6b11050e0bd"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW64_main/collector_snapshot.py",
+    "sha256": "fcec282570a40cb3972394a6034059a167aa41f5e9b916cf4cd7fdbb3ea00cb1"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_A_WINDOW64_main/manifest.json",
+    "sha256": "ad804b1f1f668a7a7e41cf7157d349e72ede5f3a079960312bdadf5fa044c4e6"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW128_admission/trials.jsonl",
+    "sha256": "2337ffe2bd1f798aebd56efb4357e5381fa0476c934afee1e962b13fb7042057"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW128_admission/manifest.json",
+    "sha256": "03539d07a3f8eb8a6320476640c05e55b49888ae3264a6a0c7e726a36e0ab410"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW128_admission/status.json",
+    "sha256": "1132255b4809a06d3b33f61f595d34a2021701bdf4f11defc6ac2930cffdb811"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW128_admission/calibration.jsonl",
+    "sha256": "156b1d4e8174fa738c73e3fb4ae1862779911ed296e688543ebc4cb9bf7c7388"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW128_admission/collector_snapshot.py",
+    "sha256": "fcec282570a40cb3972394a6034059a167aa41f5e9b916cf4cd7fdbb3ea00cb1"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW128_main/collector_snapshot.py",
+    "sha256": "fcec282570a40cb3972394a6034059a167aa41f5e9b916cf4cd7fdbb3ea00cb1"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW128_main/calibration.jsonl",
+    "sha256": "520236df63684b0c4b26d044a566724d55934f23de9e4db2265cd5b020a16a0b"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW128_main/manifest.json",
+    "sha256": "8a11a312f43ba73b502848f726822567c8218d9abce27a9c855a4b14c5690331"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW128_main/trials.jsonl",
+    "sha256": "cc7949e9f42c445715d13fbd1854b2b31624cf7fe20e31235b04bc5923424d22"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW128_main/status.json",
+    "sha256": "b9c2024d93a0859a1df4908910d5bf3ef2977601ceca367829539fd723dcfeb4"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW32_admission/calibration.jsonl",
+    "sha256": "1f07c2b6e3f86e2d89412ee6dc352bb8b80ffb2be317dd7eb4fa304316eb03bf"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW32_admission/status.json",
+    "sha256": "4d23cceeff8715727c07f82a36d7f4d88e0fbe7bfd7b6eddd3ebb67c9f43fd9b"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW32_admission/trials.jsonl",
+    "sha256": "9a8ec07d639c8671923672571554146618017fa2d2f10461a65792aba8133884"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW32_admission/manifest.json",
+    "sha256": "03539d07a3f8eb8a6320476640c05e55b49888ae3264a6a0c7e726a36e0ab410"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW32_admission/collector_snapshot.py",
+    "sha256": "fcec282570a40cb3972394a6034059a167aa41f5e9b916cf4cd7fdbb3ea00cb1"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW32_main/trials.jsonl",
+    "sha256": "ac6df6d6a9be92a68814deec499f7930eeae4cd2a1c555ba0abce421e812eaf5"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW32_main/manifest.json",
+    "sha256": "8a11a312f43ba73b502848f726822567c8218d9abce27a9c855a4b14c5690331"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW32_main/collector_snapshot.py",
+    "sha256": "fcec282570a40cb3972394a6034059a167aa41f5e9b916cf4cd7fdbb3ea00cb1"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW32_main/status.json",
+    "sha256": "5df421a03757a67590d02fe22aa6f5e55169ba5443f9d0a2465227bbcfc9aef5"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW32_main/calibration.jsonl",
+    "sha256": "4ca8b6986d97f80a7d2e4de87667c76240c4296e67c3652cebf9d39dd4f6d80c"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW64_admission/collector_snapshot.py",
+    "sha256": "fcec282570a40cb3972394a6034059a167aa41f5e9b916cf4cd7fdbb3ea00cb1"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW64_admission/trials.jsonl",
+    "sha256": "7f1586fee468a64372968b00c71f0ec2652f5eddbc9a2724d393cbbd1f61b033"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW64_admission/calibration.jsonl",
+    "sha256": "f565cda79bbfe45b9a7b663e69553c2cb0e60b77b1bebc6c8660faa0a645c76e"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW64_admission/manifest.json",
+    "sha256": "03539d07a3f8eb8a6320476640c05e55b49888ae3264a6a0c7e726a36e0ab410"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW64_admission/status.json",
+    "sha256": "822997b1cc840e7ca2b2e49c0a8dc519e7f5b6eb781fc467d43aed023985e380"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW64_main/manifest.json",
+    "sha256": "8a11a312f43ba73b502848f726822567c8218d9abce27a9c855a4b14c5690331"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW64_main/status.json",
+    "sha256": "b9fc468fceb69c40a97f2fc67619bef5ecc3aaf45e823b40c506816a2a0ba2c2"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW64_main/calibration.jsonl",
+    "sha256": "83534bdcf065a0d62c969bd9eff77fcb0d1d5e4f18a2485a33f4a4cba1740024"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW64_main/collector_snapshot.py",
+    "sha256": "fcec282570a40cb3972394a6034059a167aa41f5e9b916cf4cd7fdbb3ea00cb1"
+  },
+  {
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/opt16_B_WINDOW64_main/trials.jsonl",
+    "sha256": "bad443d8f7c245ee7b54888f8432a77ec7e16869448cefa0ff014d1553f885f2"
+  }
+]

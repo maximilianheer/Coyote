@@ -1,0 +1,63 @@
+#!/usr/bin/python3 -I
+"""Privileged, read-only process inspection for the Coyote benchmark owner.
+
+Install as a root-owned local file. Never execute user-provided Python, read a
+request file, open a device, signal a process, or modify ownership/quarantine.
+Only process IDs and a pass/fail diagnostic are returned, never environment data.
+"""
+import json
+import os
+from pathlib import Path
+import pwd
+import re
+import socket
+import sys
+
+
+def inspect(token, owner_uid):
+    marker = ('COYOTE_BENCH_OWNER=' + token).encode()
+    observed = []
+    for process in Path('/proc').glob('[0-9]*'):
+        try:
+            if process.stat().st_uid != owner_uid:
+                continue
+            state = (process / 'stat').read_text().rsplit(')', 1)[1].split()[0]
+            if state == 'Z':
+                continue
+            if marker in (process / 'environ').read_bytes().split(b'\0'):
+                raise RuntimeError('Original reservation process remains alive: ' + process.name)
+            for descriptor in (process / 'fd').iterdir():
+                try:
+                    target = os.readlink(descriptor)
+                except FileNotFoundError:
+                    continue
+                if '/dev/coyote' in target:
+                    raise RuntimeError('Process holds a Coyote device: ' + process.name)
+            if '/dev/coyote' in (process / 'maps').read_text():
+                raise RuntimeError('Process retains a Coyote mapping: ' + process.name)
+            observed.append(int(process.name))
+        except FileNotFoundError:
+            # A process or descriptor may disappear during this read-only scan.
+            continue
+    return observed
+
+
+def main(arguments):
+    if len(arguments) != 1 or not re.fullmatch(r'[0-9a-f]{32}', arguments[0]):
+        raise ValueError('Expected exactly one 32-character hexadecimal reservation token')
+    if os.geteuid() != 0:
+        raise PermissionError('This fixed read-only inspector must run as root')
+    if socket.gethostname() != 'hacc-gpu-u55c-01.inf.ethz.ch':
+        raise RuntimeError('Wrong benchmark host')
+    owner_uid = pwd.getpwnam('sdeheredia').pw_uid
+    pids = inspect(arguments[0], owner_uid)
+    print('COYOTE_PROCESS_INSPECTION=' + json.dumps(
+        dict(status='passed', scope='read_only_proc', uid=owner_uid, pids=pids)))
+
+
+if __name__ == '__main__':
+    try:
+        main(sys.argv[1:])
+    except (OSError, RuntimeError, ValueError) as error:
+        print('Read-only inspection failed: ' + str(error), file=sys.stderr)
+        sys.exit(1)

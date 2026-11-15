@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "measured_trials": 9600,
+  "statistic_checks": 864,
+  "pages": 11,
+  "standalone_figures": 8,
+  "source_hashes": "matched",
+  "output_hashes": "matched",
+  "pdf_text_within_page": true,
+  "scientific_admission": "provisional",
+  "ordering_argument": "pending; this review is presentation/data reconciliation only"
+}

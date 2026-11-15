@@ -1,0 +1,362 @@
+[
+  {
+    "case_id": "synthetic_4194304",
+    "input_bytes": 4194304,
+    "input_sha256": "71ae6c2386d223ebb90d1ac1e8861740d305aefc9e7a2282d50e864e039736f5",
+    "variant": "NET FPGA \u00b7 OPT_12",
+    "measured_trials": 400,
+    "verdict_median_ms": 1.3918676800741099,
+    "verdict_p95_ms": 1.391868714576383,
+    "timing_origin": "first accepted network payload"
+  },
+  {
+    "case_id": "synthetic_4194304",
+    "input_bytes": 4194304,
+    "input_sha256": "71ae6c2386d223ebb90d1ac1e8861740d305aefc9e7a2282d50e864e039736f5",
+    "variant": "HBM FPGA \u00b7 OPT_10",
+    "measured_trials": 200,
+    "verdict_median_ms": 2.703277266551674,
+    "verdict_p95_ms": 2.7038974604184074,
+    "timing_origin": "accepted HBM arm"
+  },
+  {
+    "case_id": "synthetic_4194304",
+    "input_bytes": 4194304,
+    "input_sha256": "71ae6c2386d223ebb90d1ac1e8861740d305aefc9e7a2282d50e864e039736f5",
+    "variant": "HBM GPU_P2P \u00b7 OPT_11",
+    "measured_trials": 200,
+    "verdict_median_ms": 1.1147835498455934,
+    "verdict_p95_ms": 1.171383219271488,
+    "timing_origin": "accepted HBM arm"
+  },
+  {
+    "case_id": "real_5540996",
+    "input_bytes": 5540996,
+    "input_sha256": "51607d35fa6ebb6b255161c83cc4fa57bc4c70f34cb52d3a141d489e0321aafd",
+    "variant": "NET FPGA \u00b7 OPT_12",
+    "measured_trials": 400,
+    "verdict_median_ms": 1.3918676588041214,
+    "verdict_p95_ms": 1.3918687354864616,
+    "timing_origin": "first accepted network payload"
+  },
+  {
+    "case_id": "real_5540996",
+    "input_bytes": 5540996,
+    "input_sha256": "51607d35fa6ebb6b255161c83cc4fa57bc4c70f34cb52d3a141d489e0321aafd",
+    "variant": "HBM FPGA \u00b7 OPT_10",
+    "measured_trials": 200,
+    "verdict_median_ms": 2.679101488889562,
+    "verdict_p95_ms": 2.6800744792613127,
+    "timing_origin": "accepted HBM arm"
+  },
+  {
+    "case_id": "real_5540996",
+    "input_bytes": 5540996,
+    "input_sha256": "51607d35fa6ebb6b255161c83cc4fa57bc4c70f34cb52d3a141d489e0321aafd",
+    "variant": "HBM GPU_P2P \u00b7 OPT_11",
+    "measured_trials": 200,
+    "verdict_median_ms": 1.3270295507946952,
+    "verdict_p95_ms": 1.4090459813774787,
+    "timing_origin": "accepted HBM arm"
+  },
+  {
+    "case_id": "real_12004440",
+    "input_bytes": 12004440,
+    "input_sha256": "3ee2a1009ca2ead0cb4aac1afc83b60656b87d94aa3ceedfdc609ae2b6046aca",
+    "variant": "NET FPGA \u00b7 OPT_12",
+    "measured_trials": 400,
+    "verdict_median_ms": 1.3918676219843,
+    "verdict_p95_ms": 1.3918687339449114,
+    "timing_origin": "first accepted network payload"
+  },
+  {
+    "case_id": "real_12004440",
+    "input_bytes": 12004440,
+    "input_sha256": "3ee2a1009ca2ead0cb4aac1afc83b60656b87d94aa3ceedfdc609ae2b6046aca",
+    "variant": "HBM FPGA \u00b7 OPT_10",
+    "measured_trials": 200,
+    "verdict_median_ms": 3.0740656058449165,
+    "verdict_p95_ms": 3.075459592062181,
+    "timing_origin": "accepted HBM arm"
+  },
+  {
+    "case_id": "real_12004440",
+    "input_bytes": 12004440,
+    "input_sha256": "3ee2a1009ca2ead0cb4aac1afc83b60656b87d94aa3ceedfdc609ae2b6046aca",
+    "variant": "HBM GPU_P2P \u00b7 OPT_11",
+    "measured_trials": 200,
+    "verdict_median_ms": 2.1618537232770256,
+    "verdict_p95_ms": 2.3280607643676077,
+    "timing_origin": "accepted HBM arm"
+  },
+  {
+    "case_id": "synthetic_16777216",
+    "input_bytes": 16777216,
+    "input_sha256": "44fa594745908203fb86c31fb0696d412ca3ee6df59f34479b7d2c16cb24bd8c",
+    "variant": "NET FPGA \u00b7 OPT_12",
+    "measured_trials": 400,
+    "verdict_median_ms": 1.7987623903632604,
+    "verdict_p95_ms": 1.8052572977159884,
+    "timing_origin": "first accepted network payload"
+  },
+  {
+    "case_id": "synthetic_16777216",
+    "input_bytes": 16777216,
+    "input_sha256": "44fa594745908203fb86c31fb0696d412ca3ee6df59f34479b7d2c16cb24bd8c",
+    "variant": "HBM FPGA \u00b7 OPT_10",
+    "measured_trials": 200,
+    "verdict_median_ms": 2.749778801822198,
+    "verdict_p95_ms": 2.7522321775557557,
+    "timing_origin": "accepted HBM arm"
+  },
+  {
+    "case_id": "synthetic_16777216",
+    "input_bytes": 16777216,
+    "input_sha256": "44fa594745908203fb86c31fb0696d412ca3ee6df59f34479b7d2c16cb24bd8c",
+    "variant": "HBM GPU_P2P \u00b7 OPT_11",
+    "measured_trials": 200,
+    "verdict_median_ms": 2.7964997657131594,
+    "verdict_p95_ms": 2.837095384880974,
+    "timing_origin": "accepted HBM arm"
+  },
+  {
+    "case_id": "real_18876484",
+    "input_bytes": 18876484,
+    "input_sha256": "521d2745e73a87f74a951e751ac3d6f862bb0395afe99162f152e8390812011b",
+    "variant": "NET FPGA \u00b7 OPT_12",
+    "measured_trials": 400,
+    "verdict_median_ms": 2.022475471801441,
+    "verdict_p95_ms": 2.0349487952681,
+    "timing_origin": "first accepted network payload"
+  },
+  {
+    "case_id": "real_18876484",
+    "input_bytes": 18876484,
+    "input_sha256": "521d2745e73a87f74a951e751ac3d6f862bb0395afe99162f152e8390812011b",
+    "variant": "HBM FPGA \u00b7 OPT_10",
+    "measured_trials": 200,
+    "verdict_median_ms": 2.9189010672200166,
+    "verdict_p95_ms": 2.9247830089169353,
+    "timing_origin": "accepted HBM arm"
+  },
+  {
+    "case_id": "real_18876484",
+    "input_bytes": 18876484,
+    "input_sha256": "521d2745e73a87f74a951e751ac3d6f862bb0395afe99162f152e8390812011b",
+    "variant": "HBM GPU_P2P \u00b7 OPT_11",
+    "measured_trials": 200,
+    "verdict_median_ms": 3.076859135635676,
+    "verdict_p95_ms": 3.093484179674254,
+    "timing_origin": "accepted HBM arm"
+  },
+  {
+    "case_id": "real_30323588",
+    "input_bytes": 30323588,
+    "input_sha256": "e84994793a9c4c4820f53215bf46eacf54907218992c933022d07e1ba12ca2ba",
+    "variant": "NET FPGA \u00b7 OPT_12",
+    "measured_trials": 400,
+    "verdict_median_ms": 3.235301247103558,
+    "verdict_p95_ms": 3.2368184313278596,
+    "timing_origin": "first accepted network payload"
+  },
+  {
+    "case_id": "real_30323588",
+    "input_bytes": 30323588,
+    "input_sha256": "e84994793a9c4c4820f53215bf46eacf54907218992c933022d07e1ba12ca2ba",
+    "variant": "HBM FPGA \u00b7 OPT_10",
+    "measured_trials": 200,
+    "verdict_median_ms": 2.8851114697362656,
+    "verdict_p95_ms": 2.885827862652006,
+    "timing_origin": "accepted HBM arm"
+  },
+  {
+    "case_id": "real_30323588",
+    "input_bytes": 30323588,
+    "input_sha256": "e84994793a9c4c4820f53215bf46eacf54907218992c933022d07e1ba12ca2ba",
+    "variant": "HBM GPU_P2P \u00b7 OPT_11",
+    "measured_trials": 200,
+    "verdict_median_ms": 4.617996658129899,
+    "verdict_p95_ms": 4.67837809142437,
+    "timing_origin": "accepted HBM arm"
+  },
+  {
+    "case_id": "real_34162708",
+    "input_bytes": 34162708,
+    "input_sha256": "bb4e3cd2e788d07b875b660752b65e548ee1ed42afecd5f99b06f75c48fed347",
+    "variant": "NET FPGA \u00b7 OPT_12",
+    "measured_trials": 400,
+    "verdict_median_ms": 3.6427734008031116,
+    "verdict_p95_ms": 3.644070937199165,
+    "timing_origin": "first accepted network payload"
+  },
+  {
+    "case_id": "real_34162708",
+    "input_bytes": 34162708,
+    "input_sha256": "bb4e3cd2e788d07b875b660752b65e548ee1ed42afecd5f99b06f75c48fed347",
+    "variant": "HBM FPGA \u00b7 OPT_10",
+    "measured_trials": 200,
+    "verdict_median_ms": 2.9349969948033814,
+    "verdict_p95_ms": 2.9389881553606165,
+    "timing_origin": "accepted HBM arm"
+  },
+  {
+    "case_id": "real_34162708",
+    "input_bytes": 34162708,
+    "input_sha256": "bb4e3cd2e788d07b875b660752b65e548ee1ed42afecd5f99b06f75c48fed347",
+    "variant": "HBM GPU_P2P \u00b7 OPT_11",
+    "measured_trials": 200,
+    "verdict_median_ms": 5.137739803031632,
+    "verdict_p95_ms": 5.177680628348061,
+    "timing_origin": "accepted HBM arm"
+  },
+  {
+    "case_id": "real_41278872",
+    "input_bytes": 41278872,
+    "input_sha256": "28c3ec6e93431c5f337906d6ffa65c8bd253545b421270740ae9283d09cc0644",
+    "variant": "NET FPGA \u00b7 OPT_12",
+    "measured_trials": 400,
+    "verdict_median_ms": 4.396907919041179,
+    "verdict_p95_ms": 4.405528362534329,
+    "timing_origin": "first accepted network payload"
+  },
+  {
+    "case_id": "real_41278872",
+    "input_bytes": 41278872,
+    "input_sha256": "28c3ec6e93431c5f337906d6ffa65c8bd253545b421270740ae9283d09cc0644",
+    "variant": "HBM FPGA \u00b7 OPT_10",
+    "measured_trials": 200,
+    "verdict_median_ms": 2.807806189977252,
+    "verdict_p95_ms": 2.8112329560367177,
+    "timing_origin": "accepted HBM arm"
+  },
+  {
+    "case_id": "real_41278872",
+    "input_bytes": 41278872,
+    "input_sha256": "28c3ec6e93431c5f337906d6ffa65c8bd253545b421270740ae9283d09cc0644",
+    "variant": "HBM GPU_P2P \u00b7 OPT_11",
+    "measured_trials": 200,
+    "verdict_median_ms": 6.081208944771027,
+    "verdict_p95_ms": 6.1980130488894405,
+    "timing_origin": "accepted HBM arm"
+  },
+  {
+    "case_id": "real_48540364",
+    "input_bytes": 48540364,
+    "input_sha256": "6a2fcc47677532bb6f8c10720bacf8cbeeb99ae3225a0ecd8235286f0f890131",
+    "variant": "NET FPGA \u00b7 OPT_12",
+    "measured_trials": 400,
+    "verdict_median_ms": 5.166881784493992,
+    "verdict_p95_ms": 5.1682923137169565,
+    "timing_origin": "first accepted network payload"
+  },
+  {
+    "case_id": "real_48540364",
+    "input_bytes": 48540364,
+    "input_sha256": "6a2fcc47677532bb6f8c10720bacf8cbeeb99ae3225a0ecd8235286f0f890131",
+    "variant": "HBM FPGA \u00b7 OPT_10",
+    "measured_trials": 200,
+    "verdict_median_ms": 2.695013290520885,
+    "verdict_p95_ms": 2.6982376585651275,
+    "timing_origin": "accepted HBM arm"
+  },
+  {
+    "case_id": "real_48540364",
+    "input_bytes": 48540364,
+    "input_sha256": "6a2fcc47677532bb6f8c10720bacf8cbeeb99ae3225a0ecd8235286f0f890131",
+    "variant": "HBM GPU_P2P \u00b7 OPT_11",
+    "measured_trials": 200,
+    "verdict_median_ms": 7.057943806977699,
+    "verdict_p95_ms": 7.0939888689285935,
+    "timing_origin": "accepted HBM arm"
+  },
+  {
+    "case_id": "real_55676772",
+    "input_bytes": 55676772,
+    "input_sha256": "e2a084d7fcd9f32523e8f8f16eb99016e895294091e4a8831cec04e90338e750",
+    "variant": "NET FPGA \u00b7 OPT_12",
+    "measured_trials": 400,
+    "verdict_median_ms": 5.923538068703383,
+    "verdict_p95_ms": 5.926011151653597,
+    "timing_origin": "first accepted network payload"
+  },
+  {
+    "case_id": "real_55676772",
+    "input_bytes": 55676772,
+    "input_sha256": "e2a084d7fcd9f32523e8f8f16eb99016e895294091e4a8831cec04e90338e750",
+    "variant": "HBM FPGA \u00b7 OPT_10",
+    "measured_trials": 200,
+    "verdict_median_ms": 2.7501908751177817,
+    "verdict_p95_ms": 2.7534640428348265,
+    "timing_origin": "accepted HBM arm"
+  },
+  {
+    "case_id": "real_55676772",
+    "input_bytes": 55676772,
+    "input_sha256": "e2a084d7fcd9f32523e8f8f16eb99016e895294091e4a8831cec04e90338e750",
+    "variant": "HBM GPU_P2P \u00b7 OPT_11",
+    "measured_trials": 200,
+    "verdict_median_ms": 8.011896831928537,
+    "verdict_p95_ms": 8.066674118004926,
+    "timing_origin": "accepted HBM arm"
+  },
+  {
+    "case_id": "synthetic_67108864",
+    "input_bytes": 67108864,
+    "input_sha256": "d2e475137897c87411431defbd97a0ecf5bccd064a1a7a136316b0a7e3952c6b",
+    "variant": "NET FPGA \u00b7 OPT_12",
+    "measured_trials": 400,
+    "verdict_median_ms": 7.135031072014147,
+    "verdict_p95_ms": 7.13644096833653,
+    "timing_origin": "first accepted network payload"
+  },
+  {
+    "case_id": "synthetic_67108864",
+    "input_bytes": 67108864,
+    "input_sha256": "d2e475137897c87411431defbd97a0ecf5bccd064a1a7a136316b0a7e3952c6b",
+    "variant": "HBM FPGA \u00b7 OPT_10",
+    "measured_trials": 200,
+    "verdict_median_ms": 2.594450347686588,
+    "verdict_p95_ms": 2.5958583337652965,
+    "timing_origin": "accepted HBM arm"
+  },
+  {
+    "case_id": "synthetic_67108864",
+    "input_bytes": 67108864,
+    "input_sha256": "d2e475137897c87411431defbd97a0ecf5bccd064a1a7a136316b0a7e3952c6b",
+    "variant": "HBM GPU_P2P \u00b7 OPT_11",
+    "measured_trials": 200,
+    "verdict_median_ms": 9.530800530732257,
+    "verdict_p95_ms": 9.575577910389878,
+    "timing_origin": "accepted HBM arm"
+  },
+  {
+    "case_id": "synthetic_134217664",
+    "input_bytes": 134217664,
+    "input_sha256": "55a44d60e9f2d783e21b890160c679d812b859d0ec8c030bc8270a02af1212e6",
+    "variant": "NET FPGA \u00b7 OPT_12",
+    "measured_trials": 400,
+    "verdict_median_ms": 14.250511242921155,
+    "verdict_p95_ms": 14.251718665892025,
+    "timing_origin": "first accepted network payload"
+  },
+  {
+    "case_id": "synthetic_134217664",
+    "input_bytes": 134217664,
+    "input_sha256": "55a44d60e9f2d783e21b890160c679d812b859d0ec8c030bc8270a02af1212e6",
+    "variant": "HBM FPGA \u00b7 OPT_10",
+    "measured_trials": 200,
+    "verdict_median_ms": 2.3520827375248246,
+    "verdict_p95_ms": 2.3529297291479416,
+    "timing_origin": "accepted HBM arm"
+  },
+  {
+    "case_id": "synthetic_134217664",
+    "input_bytes": 134217664,
+    "input_sha256": "55a44d60e9f2d783e21b890160c679d812b859d0ec8c030bc8270a02af1212e6",
+    "variant": "HBM GPU_P2P \u00b7 OPT_11",
+    "measured_trials": 200,
+    "verdict_median_ms": 18.480826618046287,
+    "verdict_p95_ms": 18.56796780051205,
+    "timing_origin": "accepted HBM arm"
+  }
+]

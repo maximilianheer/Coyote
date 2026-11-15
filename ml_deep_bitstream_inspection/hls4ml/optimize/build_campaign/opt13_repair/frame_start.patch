@@ -1,0 +1,54 @@
+--- accepted09/hw/src/hdl/network_base.svh
++++ repaired/hw/src/hdl/network_base.svh
+@@ -17,6 +17,9 @@
+ logic store_request_ready, gpu_request_ready, gpu_request_valid;
+ logic arb_valid;
+ logic [127:0] arb_data;
++// start_frame clears frame accounting. No descriptor may enter the
++// non-cleared arbiter on that edge, or it escapes the frame counters.
++wire frame_running = busy && !start_frame && !frame_error;
+ wire request_bad = rq_wr.data.pid != config_words[3][PID_BITS-1:0] ||
+     rq_wr.data.vaddr != VADDR_BITS'(config_words[8] + requested_bytes) ||
+     rq_wr.data.len == 0 || requested_bytes + rq_wr.data.len > config_words[1];
+@@ -40,20 +43,20 @@
+ dual_reader_ring ring (
+     .clk(aclk), .rst_n(aresetn), .clear(start_frame),
+     .in_data({axis_rrsp_recv[0].tlast, axis_rrsp_recv[0].tkeep, axis_rrsp_recv[0].tdata}),
+-    .in_valid(axis_rrsp_recv[0].tvalid && busy && !frame_error), .in_ready(ring_ready),
++    .in_valid(axis_rrsp_recv[0].tvalid && frame_running), .in_ready(ring_ready),
+     .a_data(store_data), .a_valid(store_valid), .a_ready(store_ready),
+     .b_data(inspect_data), .b_valid(inspect_valid), .b_ready(inspect_ready),
+     .written(ring_written), .consumed_a(store_consumed), .consumed_b(inspect_consumed),
+     .high_water(ring_peak)
+ );
+-assign axis_rrsp_recv[0].tready = ring_ready && busy && !frame_error;
++assign axis_rrsp_recv[0].tready = ring_ready && frame_running;
+ assign axis_card_send[0].tvalid = store_valid;
+ assign axis_card_send[0].tdata = store_data[511:0];
+ assign axis_card_send[0].tkeep = store_data[575:512];
+ assign axis_card_send[0].tlast = store_data[576];
+ assign axis_card_send[0].tid = config_words[3][PID_BITS-1:0];
+ assign store_ready = axis_card_send[0].tready;
+-assign rq_wr.ready = store_request_ready && busy && !request_bad && !frame_error;
++assign rq_wr.ready = store_request_ready && frame_running && !request_bad;
+ 
+ req_t native_store, generated_gpu;
+ always_comb begin
+@@ -76,7 +79,7 @@
+ end
+ request_arbiter writes (
+     .clk(aclk), .rst_n(aresetn),
+-    .a_data(store_request), .a_valid(rq_wr.valid && busy && !request_bad && !frame_error),
++    .a_data(store_request), .a_valid(rq_wr.valid && frame_running && !request_bad),
+     .a_ready(store_request_ready), .b_data(gpu_request), .b_valid(gpu_request_valid),
+     .b_ready(gpu_request_ready), .out_data(arb_data), .out_valid(arb_valid), .out_ready(sq_wr.ready)
+ );
+@@ -155,7 +158,7 @@
+     always_comb axis_host_send[0].tie_off_m();
+ `else
+     assign descriptor_ready = 1;
+-    assign gpu_request_valid = busy && !frame_error && gpu_posted_bytes < config_words[1] &&
++    assign gpu_request_valid = frame_running && gpu_posted_bytes < config_words[1] &&
+         gpu_requests - gpu_completions < config_words[15];
+     assign axis_host_send[0].tvalid = inspect_valid;
+     assign inspect_ready = axis_host_send[0].tready;

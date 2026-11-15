@@ -1,0 +1,31 @@
+{
+  "scope": "Specific observed preopen failure, not a general cleanup bypass",
+  "image": "bc117a2c0afa8beac9c429584c97047c91c43a787ec0137cb23d0302ccbe199f",
+  "sources": {
+    "repeated.py": "47cf4488010e1a516a0c4a19474601554248d699b296b6e364e14cd152689c80",
+    "worker.py": "5891ad1d42201ecaf28b26133bc0912e2feb8ebc5927487b0d721fd7900919f7",
+    "native/transport.cpp": "df7b0911b3d2ac3f234631f4af7ffe87cdafa91a09992fa8c4b805346e0e0593",
+    "native/coyote_sw/src/cThread.cpp": "abdd0bcb72388fb1c9bb034abd6dabf891389252041d924aef6d1e2d166ebac8",
+    "native/coyote_sw/include/coyote/cDefs.hpp": "290b09742baa7935d952d6cc08cc2749f8874edbce630e238884bf989767aae8",
+    "adapter.py": "01ec5edb4e787db3b37e4f2d359c0c9e5607bbb56c584b90f4817d9f2f15844c",
+    "provisional.py": "e99455283dd7abbb73d4d5b9371fee9156fd4e8e3ceeae9f6e66e3e5c0b2b238",
+    "native/program.py": "5b879c5d7c9a8d6dd9965a8694bf7fa1a2dadf306703045344778a2971fdf20e",
+    "gpu.py": "367bec22327f2b5a93cc8ec5a4bbb56b0966efdd00ce8df412e02aeb0c327715",
+    "protocol.py": "4581ee4128633c7187123a647da9cc498f6efb8fd4ba611fdf0bd8ab652be2cc",
+    "native/mailbox.hpp": "b5dc92fff01a9f8f9d01c01fdb819a5dbccfbfd216833f8c2f30cb5740559587"
+  },
+  "proof_requirements": [
+    "Exact pre-open error, pinned sources and binaries; no CTID, transport mapping, GPU queue or frame arm reached",
+    "Normal preflight and programming exit; only safe GPU-only gate and failed changing_inputs present",
+    "Original watchdog termination, recorded PID/start/boot identities dead, no surviving original process groups or sessions",
+    "Three pristine CSR observations with advancing clock; no arm, transfer or event counters",
+    "Only matching generation retired and separate receipt; no original failure rewritten",
+    "Exact stale generation identity; kernel module reference count zero and no module holders before CSR open, zero after close"
+  ],
+  "ancestry": "opt17_recovery/qualification.json: same source pins; revised scoped ownership proof",
+  "expected_generation_state": {
+    "generation": 1794317102,
+    "active": true,
+    "owner": "b15b94422bf047f7aed6561c13d3ec2c"
+  }
+}

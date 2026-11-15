@@ -1,0 +1,146 @@
+[
+  {
+    "variant": "NET FPGA \u00b7 OPT_12",
+    "case_id": "real_5540996",
+    "measured_payload_bytes": 5540996,
+    "payload_GB_s": 4.352819320390011
+  },
+  {
+    "variant": "NET FPGA \u00b7 OPT_12",
+    "case_id": "real_12004440",
+    "measured_payload_bytes": 12004440,
+    "payload_GB_s": 9.209924714109748
+  },
+  {
+    "variant": "NET FPGA \u00b7 OPT_12",
+    "case_id": "real_18876484",
+    "measured_payload_bytes": 18876484,
+    "payload_GB_s": 9.571496577957646
+  },
+  {
+    "variant": "NET FPGA \u00b7 OPT_12",
+    "case_id": "real_30323588",
+    "measured_payload_bytes": 30323588,
+    "payload_GB_s": 9.520804601303166
+  },
+  {
+    "variant": "NET FPGA \u00b7 OPT_12",
+    "case_id": "real_34162708",
+    "measured_payload_bytes": 34162708,
+    "payload_GB_s": 9.509574574600713
+  },
+  {
+    "variant": "NET FPGA \u00b7 OPT_12",
+    "case_id": "real_41278872",
+    "measured_payload_bytes": 41278872,
+    "payload_GB_s": 9.496844068788437
+  },
+  {
+    "variant": "NET FPGA \u00b7 OPT_12",
+    "case_id": "real_48540364",
+    "measured_payload_bytes": 48540364,
+    "payload_GB_s": 9.486909639482445
+  },
+  {
+    "variant": "NET FPGA \u00b7 OPT_12",
+    "case_id": "real_55676772",
+    "measured_payload_bytes": 55676772,
+    "payload_GB_s": 9.47977186684632
+  },
+  {
+    "variant": "HBM FPGA \u00b7 OPT_10",
+    "case_id": "real_5540996",
+    "measured_payload_bytes": 4194304.0,
+    "payload_GB_s": 1.5900344459529114
+  },
+  {
+    "variant": "HBM FPGA \u00b7 OPT_10",
+    "case_id": "real_12004440",
+    "measured_payload_bytes": 4194304.0,
+    "payload_GB_s": 1.3830053621750684
+  },
+  {
+    "variant": "HBM FPGA \u00b7 OPT_10",
+    "case_id": "real_18876484",
+    "measured_payload_bytes": 4194304.0,
+    "payload_GB_s": 1.4575299421825885
+  },
+  {
+    "variant": "HBM FPGA \u00b7 OPT_10",
+    "case_id": "real_30323588",
+    "measured_payload_bytes": 4194304.0,
+    "payload_GB_s": 1.4748537668252206
+  },
+  {
+    "variant": "HBM FPGA \u00b7 OPT_10",
+    "case_id": "real_34162708",
+    "measured_payload_bytes": 4194304.0,
+    "payload_GB_s": 1.4494297963689062
+  },
+  {
+    "variant": "HBM FPGA \u00b7 OPT_10",
+    "case_id": "real_41278872",
+    "measured_payload_bytes": 4194304.0,
+    "payload_GB_s": 1.5160803849898064
+  },
+  {
+    "variant": "HBM FPGA \u00b7 OPT_10",
+    "case_id": "real_48540364",
+    "measured_payload_bytes": 4194304.0,
+    "payload_GB_s": 1.5805079096189538
+  },
+  {
+    "variant": "HBM FPGA \u00b7 OPT_10",
+    "case_id": "real_55676772",
+    "measured_payload_bytes": 4194304.0,
+    "payload_GB_s": 1.548348257398345
+  },
+  {
+    "variant": "HBM GPU_P2P \u00b7 OPT_11",
+    "case_id": "real_5540996",
+    "measured_payload_bytes": 5540996.0,
+    "payload_GB_s": 7.543685171527851
+  },
+  {
+    "variant": "HBM GPU_P2P \u00b7 OPT_11",
+    "case_id": "real_12004440",
+    "measured_payload_bytes": 12004440.0,
+    "payload_GB_s": 7.517297375149074
+  },
+  {
+    "variant": "HBM GPU_P2P \u00b7 OPT_11",
+    "case_id": "real_18876484",
+    "measured_payload_bytes": 18876484.0,
+    "payload_GB_s": 7.509619854772681
+  },
+  {
+    "variant": "HBM GPU_P2P \u00b7 OPT_11",
+    "case_id": "real_30323588",
+    "measured_payload_bytes": 30323588.0,
+    "payload_GB_s": 7.50786035970394
+  },
+  {
+    "variant": "HBM GPU_P2P \u00b7 OPT_11",
+    "case_id": "real_34162708",
+    "measured_payload_bytes": 34162708.0,
+    "payload_GB_s": 7.505246941756841
+  },
+  {
+    "variant": "HBM GPU_P2P \u00b7 OPT_11",
+    "case_id": "real_41278872",
+    "measured_payload_bytes": 41278872.0,
+    "payload_GB_s": 7.507077891726048
+  },
+  {
+    "variant": "HBM GPU_P2P \u00b7 OPT_11",
+    "case_id": "real_48540364",
+    "measured_payload_bytes": 48540364.0,
+    "payload_GB_s": 7.503957402970103
+  },
+  {
+    "variant": "HBM GPU_P2P \u00b7 OPT_11",
+    "case_id": "real_55676772",
+    "measured_payload_bytes": 55676772.0,
+    "payload_GB_s": 7.502505587222851
+  }
+]

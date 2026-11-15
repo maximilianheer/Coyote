@@ -1,11 +1,16 @@
 # Build orchestrator
 
+For future repeatable measurements and automatic reports, see
+[the benchmark runner](BENCHMARKS.md). `benchctl.py` consumes accepted build
+manifests, uses YAML plus device adapters, and stops/notifies on failures.
+Build recovery remains owned by `buildctl.py`; no historical campaigns are migrated.
+
 Implemented 2026-11-07. Build-only replacement for the earlier
 [cross-host orchestration proposal](../plans/2026-11-07_campaign_orchestration_spec.md).
 
 - One Python controller in tmux; existing build commands run in separate sessions.
 - A Markdown plan and CLI registration; JSON files are generated runtime state.
-- Up to **5 simultaneous jobs**, including validation and verification stages.
+- Up to **6 simultaneous jobs**, including validation and verification stages (default 5).
 - Check progress immediately and every **30 seconds through minute 5**, then hourly.
 - Check process completion every **10 seconds** throughout the run.
 - Invoke a background Codex agent for startup/progress, failures and acceptance.
@@ -34,6 +39,15 @@ within the approved scope is possible, explaining the external dependency or
 required change of scientific intent. An uncertain diagnosis alone is not a
 reason to give up. Malformed/unavailable agent runs get two additional agent
 attempts without spending another hardware-repair opportunity.
+
+For explicitly recovered work, `add --used-repairs N` carries prior correction
+history into the same three-correction budget. It does not adopt old processes
+or reset that budget. The agent prompt reports the remaining opportunities.
+
+Use `add --max-repairs N` to impose a smaller per-job budget (default 3).
+For a deliberately bounded physical implementation portfolio, zero gives each
+candidate one attempt and prevents independent retry trees. Keep the portfolio's
+shared history and any remaining targeted correction in the campaign plan.
 
 Model, clock, preprocessing semantics and acceptance requirements remain those
 in the plan. Register important files with `--invariant`; their hashes are

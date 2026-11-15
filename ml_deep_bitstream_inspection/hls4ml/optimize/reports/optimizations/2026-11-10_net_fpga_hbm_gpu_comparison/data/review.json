@@ -1,0 +1,12 @@
+{
+  "automated": "passed",
+  "pages": 9,
+  "titled_figures": 8,
+  "net_primary_trials": 4800,
+  "opt16_primary_trials": 14400,
+  "validated_clock_blocks": 1056,
+  "input_identity_check": "All 12 SHA-256 identities matched during generation",
+  "review_scope": "Counts, clock bounds, finite values, source/image hashes, timing intervals and exports",
+  "historical_qualifications_preserved": true,
+  "pdf_sha256": "9ea7ad70fe5ff9f8b22ecf1a082cbdfa68991fb63a34773cb6bdaaeb600242a3"
+}

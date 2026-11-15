@@ -1,0 +1,234 @@
+schema: 1
+name: net_gpu_repair
+revision: v1
+purpose: Fresh matched OPT12/OPT13 NET measurement after accounting repair.
+adapter:
+  root: adapter
+  entry: adapter.py
+environment:
+  require:
+    host: hacc-gpu-u55c-01.inf.ethz.ch
+    python: 3.10.12
+  device:
+    bdf: 0000:81:00.0
+    serial: XFL13BA4HVZYA
+    gpu_bdf: '0000:03:00.0'
+    nic: data1
+    nic_bdf: 0000:61:00.0
+  lease: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/gpu_fp32_20261018/board_device.lock
+  simulation: false
+  packages: {}
+  affinity:
+  - 64
+inputs:
+- id: real_18876484
+  group: real
+  path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/20261001_184524/jobs/H16/build/bitstreams/config_0/vfpga_c0_0.bin
+  sha256: 521d2745e73a87f74a951e751ac3d6f862bb0395afe99162f152e8390812011b
+  quantized_bits: 415a2800
+- id: synthetic_16777216
+  group: synthetic
+  path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/board_benchmark_20261008_130137/inputs/synthetic_16777216.bin
+  sha256: 44fa594745908203fb86c31fb0696d412ca3ee6df59f34479b7d2c16cb24bd8c
+  quantized_bits: 416cd800
+- id: real_5540996
+  group: real
+  path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/20261001_184524/jobs/HR/build/bitstreams/config_0/vfpga_c0_0.bin
+  sha256: 51607d35fa6ebb6b255161c83cc4fa57bc4c70f34cb52d3a141d489e0321aafd
+  quantized_bits: '42071000'
+- id: synthetic_4194304
+  group: synthetic
+  path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/board_benchmark_20261008_130137/inputs/synthetic_4194304.bin
+  sha256: 71ae6c2386d223ebb90d1ac1e8861740d305aefc9e7a2282d50e864e039736f5
+  quantized_bits: 41ab3c00
+- id: real_41278872
+  group: real
+  path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/upload_dataset/full_dataset_it2/artifacts/bitstreams/config_105/vfpga_c105_0.bin
+  sha256: 28c3ec6e93431c5f337906d6ffa65c8bd253545b421270740ae9283d09cc0644
+  quantized_bits: '40136000'
+- id: real_30323588
+  group: real
+  path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/upload_dataset/full_dataset_it1/artifacts/bitstreams/config_027/vfpga_c027_0.bin
+  sha256: e84994793a9c4c4820f53215bf46eacf54907218992c933022d07e1ba12ca2ba
+  quantized_bits: c09d5800
+- id: synthetic_134217664
+  group: synthetic
+  path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/board_benchmark_20261008_130137/inputs/synthetic_134217664.bin
+  sha256: 55a44d60e9f2d783e21b890160c679d812b859d0ec8c030bc8270a02af1212e6
+  quantized_bits: 41684c00
+- id: real_12004440
+  group: real
+  path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/20261001_184524/jobs/H4/build/bitstreams/config_0/vfpga_c0_0.bin
+  sha256: 3ee2a1009ca2ead0cb4aac1afc83b60656b87d94aa3ceedfdc609ae2b6046aca
+  quantized_bits: 41b2be00
+- id: real_34162708
+  group: real
+  path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/upload_dataset/full_dataset_it1/artifacts/bitstreams/config_109/vfpga_c109_0.bin
+  sha256: bb4e3cd2e788d07b875b660752b65e548ee1ed42afecd5f99b06f75c48fed347
+  quantized_bits: c0a6d000
+- id: real_55676772
+  group: real
+  path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/upload_dataset/full_dataset_it4_big_ro/artifacts/bitstreams/config_075/vfpga_c075_0.bin
+  sha256: e2a084d7fcd9f32523e8f8f16eb99016e895294091e4a8831cec04e90338e750
+  quantized_bits: 4115e000
+- id: real_48540364
+  group: real
+  path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/upload_dataset/full_dataset_it4_big_ro/artifacts/bitstreams/config_050/vfpga_c050_0.bin
+  sha256: 6a2fcc47677532bb6f8c10720bacf8cbeeb99ae3225a0ecd8235286f0f890131
+  quantized_bits: 41710c00
+- id: synthetic_67108864
+  group: synthetic
+  path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/board_benchmark_20261008_130137/inputs/synthetic_67108864.bin
+  sha256: d2e475137897c87411431defbd97a0ecf5bccd064a1a7a136316b0a7e3952c6b
+  quantized_bits: 41b54000
+variants:
+- id: OPT12
+  label: FPGA_HLS4ML
+  settings:
+    python: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/gpu_fp32_20261018/venv/bin/python
+    transport_directory: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/software/build
+    r06_reference: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/gpu_runtime_investigation_20261021_030038/hardware_xla_concrete
+    admission_manifest: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/admission_word_aligned.tsv
+    driver: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/hbm_benchmark_20261108/software/driver/build/coyote_driver.ko
+    device_index: 0
+    clock_hz: 200000000
+    resource_leases: &id001
+    - /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/gpu_fp32_20261018/gpu0.lock
+    - /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/gpu_fp32_20261018/net_data1.lock
+    variant: 12
+- id: OPT13
+  label: GPU_P2P
+  settings:
+    python: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/gpu_fp32_20261018/venv/bin/python
+    transport_directory: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/software/build
+    r06_reference: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/gpu_runtime_investigation_20261021_030038/hardware_xla_concrete
+    admission_manifest: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/admission_word_aligned.tsv
+    driver: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/hbm_benchmark_20261108/software/driver/build/coyote_driver.ko
+    device_index: 0
+    clock_hz: 200000000
+    resource_leases: *id001
+    variant: 13
+assets:
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/artifacts_layer7_ext/cnn_small_hls_opt_img256/notebook_float/res256_layers7_WfloatAfloat_P0_RFbase_929720764c5b/fold_0/final_weights.weights.h5
+  sha256: 86451b282cb358dc4217e46bd762f9b760446f5721bf72b5a6a73ca20c9379b9
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/20261001_184524/jobs/H16/build/bitstreams/config_0/vfpga_c0_0.bin
+  sha256: 521d2745e73a87f74a951e751ac3d6f862bb0395afe99162f152e8390812011b
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/20261001_184524/jobs/H4/build/bitstreams/config_0/vfpga_c0_0.bin
+  sha256: 3ee2a1009ca2ead0cb4aac1afc83b60656b87d94aa3ceedfdc609ae2b6046aca
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/20261001_184524/jobs/HR/build/bitstreams/config_0/vfpga_c0_0.bin
+  sha256: 51607d35fa6ebb6b255161c83cc4fa57bc4c70f34cb52d3a141d489e0321aafd
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/board_benchmark_20261008_130137/diagnostics/constants/raw_0.bin
+  sha256: de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/board_benchmark_20261008_130137/diagnostics/constants/raw_128.bin
+  sha256: 086317bd0c9bcd77537c8a6cfe66f8e7dd84ded162673903b29f9b3f5e5ea244
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/board_benchmark_20261008_130137/diagnostics/constants/raw_255.bin
+  sha256: 71189f7fb6aed638640078fba3a35fda6c39c8962e74dcc75935aac948da9063
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/board_benchmark_20261008_130137/inputs/smoke_0.bin
+  sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/board_benchmark_20261008_130137/inputs/smoke_4194240.bin
+  sha256: 0947dd0845b07ce21b8435dc8afce4a35d52fc8eb0cc6e67da0011fc9f66164f
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/board_benchmark_20261008_130137/inputs/smoke_64.bin
+  sha256: 8667e718294e9e0df1d30600ba3eeb201f764aad2dad72748643e4a285e1d1f7
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/board_benchmark_20261008_130137/inputs/smoke_65536.bin
+  sha256: e73a4da1fc087dc2791da3835e36bf1944df1274ba79c76d6d6065f0e22652bd
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/board_benchmark_20261008_130137/inputs/synthetic_134217664.bin
+  sha256: 55a44d60e9f2d783e21b890160c679d812b859d0ec8c030bc8270a02af1212e6
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/board_benchmark_20261008_130137/inputs/synthetic_16777216.bin
+  sha256: 44fa594745908203fb86c31fb0696d412ca3ee6df59f34479b7d2c16cb24bd8c
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/board_benchmark_20261008_130137/inputs/synthetic_4194304.bin
+  sha256: 71ae6c2386d223ebb90d1ac1e8861740d305aefc9e7a2282d50e864e039736f5
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/board_benchmark_20261008_130137/inputs/synthetic_67108864.bin
+  sha256: d2e475137897c87411431defbd97a0ecf5bccd064a1a7a136316b0a7e3952c6b
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/gpu_runtime_investigation_20261021_030038/hardware_xla_concrete/software/gpu_runtime/benchmark.py
+  sha256: 2b1d7bc24128ee9d48950fc227a2aaf0d7247e92f87b506f4426ec89a75fb700
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/gpu_runtime_investigation_20261021_030038/hardware_xla_concrete/software/gpu_runtime/fp32_model.py
+  sha256: ee89f83386a5195a7c3d9f24fd760d04f9b7839d1d5dda8bef48d7489ec2e68c
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/gpu_runtime_investigation_20261021_030038/hardware_xla_concrete/software/gpu_runtime/model_config.json
+  sha256: 2359b41a617c6be45e15dc1cc6574d2c7111cae5d6778e9d2286870cdc976a92
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/gpu_runtime_investigation_20261021_030038/hardware_xla_concrete/software/gpu_runtime/model_reference.json
+  sha256: 9a4196e5b1ef31ab20df7d2b665faf12ca4e9fcc7700da0c3f6ad9b0033f69fc
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/gpu_runtime_investigation_20261021_030038/hardware_xla_concrete/software/gpu_runtime/validate_runtime.py
+  sha256: e3a95d8bd0dc8db238d6270981560eb4bcc48137f9cbb332603170474e4d558e
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/gpu_runtime_investigation_20261021_030038/hardware_xla_concrete/software/gpu_runtime/xla_runtime.py
+  sha256: 68a954eb5c6b43cec0432fc8aa6b61faef81ad0ef99695496c87153c755eac68
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/hbm_benchmark_20261108/software/driver/build/coyote_driver.ko
+  sha256: 73801025edabbe874b835c1cdcfb8eeeafc6a6a136e5637595341278a8731f09
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/admission_word_aligned.tsv
+  sha256: f01ea03e8d6e5c891173e564504620413fc5da868b473cabf554216970518be4
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/software/build/coyote/libcoyote.so
+  sha256: f2be3c0c9a7f1c3f4c957d36dc9fffb31b0ac1b7d39a1646f049d1fd2ed6bfc5
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/net_benchmark_20261109_235616/software/build/net_transport.cpython-310-x86_64-linux-gnu.so
+  sha256: 6d2d94a88410d9c3ff812c358bd636389f8e07068c7295d178fe5684a05507c2
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/upload_dataset/full_dataset_it1/artifacts/bitstreams/config_027/vfpga_c027_0.bin
+  sha256: e84994793a9c4c4820f53215bf46eacf54907218992c933022d07e1ba12ca2ba
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/upload_dataset/full_dataset_it1/artifacts/bitstreams/config_109/vfpga_c109_0.bin
+  sha256: bb4e3cd2e788d07b875b660752b65e548ee1ed42afecd5f99b06f75c48fed347
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/upload_dataset/full_dataset_it2/artifacts/bitstreams/config_105/vfpga_c105_0.bin
+  sha256: 28c3ec6e93431c5f337906d6ffa65c8bd253545b421270740ae9283d09cc0644
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/upload_dataset/full_dataset_it4_big_ro/artifacts/bitstreams/config_050/vfpga_c050_0.bin
+  sha256: 6a2fcc47677532bb6f8c10720bacf8cbeeb99ae3225a0ecd8235286f0f890131
+- path: /pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/upload_dataset/full_dataset_it4_big_ro/artifacts/bitstreams/config_075/vfpga_c075_0.bin
+  sha256: e2a084d7fcd9f32523e8f8f16eb99016e895294091e4a8831cec04e90338e750
+protocol:
+  rounds: 2
+  warmups: 20
+  repetitions: 200
+  reverse_alternate_rounds: true
+  timeout_seconds: 18000
+metrics:
+  verdict_ms:
+    unit: ms
+    start: First accepted NET payload
+    end: FPGA verdict available
+    residency: NET input arriving at FPGA
+    required: true
+  reception_ms:
+    unit: ms
+    start: First accepted NET payload
+    end: Entire NET input received
+    residency: NET input arriving at FPGA
+    required: true
+  hbm_storage_ms:
+    unit: ms
+    start: First accepted NET payload
+    end: Entire input stored in HBM
+    residency: NET input arriving at FPGA
+    required: true
+  deployment_complete_ms:
+    unit: ms
+    start: First accepted NET payload
+    end: Verdict available and HBM storage complete
+    residency: NET input arriving at FPGA
+    required: true
+  gpu_forward_span_ms:
+    unit: ms
+    start: First GPU input write
+    end: Last GPU input write
+    residency: NET input arriving at FPGA
+    required: false
+  gpu_framework_ms:
+    unit: ms
+    start: R06 framework invocation
+    end: Synchronized output export
+    residency: NET input arriving at FPGA
+    required: false
+  poll_ready_to_verdict_ms:
+    unit: ms
+    start: FPGA sees matching GPU ready
+    end: FPGA verdict available
+    residency: NET input arriving at FPGA
+    required: false
+report:
+  primary_metric: verdict_ms
+  baseline: OPT12
+  recipes:
+  - kind: metric_bars
+    metric: reception_ms
+    title: Entire network input reception
+  - kind: metric_bars
+    metric: hbm_storage_ms
+    title: Full input HBM storage
+  - kind: metric_bars
+    metric: deployment_complete_ms
+    title: Verdict and stored-input completion
+notifications: true

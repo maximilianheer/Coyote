@@ -78,11 +78,17 @@ def locked(root):
         yield
 
 
-def event(root, state, key, message):
+def event(root, state, key, message, action_required=False):
     if key in state['notifications']:
         return
+    if message.startswith('[BUILD AGENT] '):
+        message = message[len('[BUILD AGENT] '):]
+    if action_required and not message.startswith('ACTION REQUIRED'):
+        message = 'ACTION REQUIRED: ' + message
+    if not message.startswith('[BUILD AGENT]'):
+        message = '[BUILD AGENT] ' + message
     record = {'id': key, 'message': message, 'at': time.time(), 'tries': 0,
-              'delivered': False, 'next_try': 0}
+              'action_required': action_required, 'delivered': False, 'next_try': 0}
     state['notifications'][key] = record
     with (root / 'events.jsonl').open('a') as output:
         output.write(json.dumps(record) + '\n')
@@ -92,6 +98,8 @@ def notify_due(root, state, now, sender=None):
     for record in state['notifications'].values():
         if record['delivered'] or now < record['next_try']:
             continue
+        if not record['message'].startswith('[BUILD AGENT]'):
+            record['message'] = '[BUILD AGENT] ' + record['message']
         if sender is None:
             try:
                 result = subprocess.run(
@@ -240,9 +248,10 @@ def finish_failure(root, state, job, reason):
     attempt = job['attempts'][-1]
     attempt.update(status='failed', error=reason)
     job['error'] = reason
-    job['phase'] = 'repair_pending' if job['repairs'] < MAX_REPAIRS else 'needs_attention'
+    job['phase'] = 'repair_pending' if job['repairs'] < job.get('max_repairs', MAX_REPAIRS) else 'needs_attention'
     event(root, state, f'{job["id"]}:{attempt["number"]}:failed',
-          f'Build {job["id"]} attempt {attempt["number"]} failed: {reason}. {attempt["path"]}')
+          f'Build {job["id"]} attempt {attempt["number"]} failed: {reason}. {attempt["path"]}',
+          action_required=job['phase'] == 'needs_attention')
 
 
 def agent_prompt(root, state, job, purpose, candidate):
@@ -253,11 +262,13 @@ Read attempt logs and events in {root}; other campaigns are read-only.
 Never launch builds yourself, signal other processes, program boards, run
 benchmarks, change machine settings or modify prior attempts. The controller
 owns build dispatch and retries. Preserve model, clock, precision, correctness
-tolerances and the plan's scientific intent. Invariants: {job['invariants']}.
+tolerances and the plan's scientific intent. Read the registered invariants
+and complete job record from jobs[{job['id']!r}] in the state file above.
 For a repair, implement ONE plausible fix in the owned input directory. You do
 not need certainty about the root cause. Explain the hypothesis and change;
-try a different plausible correction informed by earlier outcomes. There are
-THREE repair opportunities after the initial build, not two. Do not give up
+try a different plausible correction informed by earlier outcomes. The total
+budget is {job.get('max_repairs', MAX_REPAIRS)} corrections, including imported history. This job has used
+{job['repairs']}; {job.get('max_repairs', MAX_REPAIRS) - job['repairs']} remain. Do not give up
 just because a cause is uncertain; only report needs_attention early when no
 in-scope correction is possible (e.g. external access or required intent change).
 The controller runs the registered validation before any retry. Do not change
@@ -271,7 +282,8 @@ Read observations.jsonl for the 30-second startup observations. Reviews are
 coalesced while an agent is busy; do not sleep waiting for new observations.
 Quiet logs alone are not failure. Return the requested JSON decision with
 action, explanation and hypothesis. Never fabricate test results.
-Current job details: {json.dumps(job, indent=2)}
+Source manifests remain in the state file; inspect them there. They are not
+embedded in this command argument because real projects exceed OS argv limits.
 '''
 
 
@@ -325,7 +337,8 @@ def complete_agent(root, state, result):
             if decision['action'] == 'needs_attention' and decision['explanation'].strip():
                 job.update(phase='needs_attention', error=decision['explanation'])
                 event(root, state, f'{job["id"]}:cannot_repair',
-                      f'{job["id"]}: no in-scope repair available: {decision["explanation"]}. {root}')
+                      f'{job["id"]}: no in-scope repair available: {decision["explanation"]}. {root}',
+                      action_required=True)
             else:
                 if decision['action'] != 'retry' or not decision['hypothesis'].strip():
                     raise ValueError('A repair requires retry and a recorded hypothesis')
@@ -369,7 +382,8 @@ def complete_agent(root, state, result):
             if task['purpose'] in ('repair', 'terminal'):
                 job['phase'] = 'needs_attention'
             job['review_pending'] = False
-            event(root, state, f'{job["id"]}:agent_blocked', f'Agent needs attention: {job["id"]}: {error}. {root}')
+            event(root, state, f'{job["id"]}:agent_blocked',
+                  f'Agent needs attention: {job["id"]}: {error}. {root}', action_required=True)
         job['agent_error'] = str(error)
 
 
@@ -468,10 +482,19 @@ def tick(root, state, now):
         else:
             try:
                 artifacts = sealed_artifacts(job)
+                if artifacts['verification'].get('status') != 'passed':
+                    raise ValueError('Registered artifact/timing verification did not pass')
                 save(Path(job['attempts'][-1]['path']) / 'artifact_manifest.json', artifacts)
-                job['phase'] = 'terminal_review'
-                event(root, state, f'{job["id"]}:{len(job["attempts"])}:review',
-                      f'{job["id"]} build/verification completed; agent review pending. {root}')
+                if state.get('execution_policy', 'strict') == 'iterative':
+                    job['phase'] = 'passed'
+                    job.pop('error', None)
+                    job['attempts'][-1]['status'] = 'passed'
+                    event(root, state, f'{job["id"]}:accepted',
+                          f'Build accepted by automated checks: {job["id"]}. {job["attempts"][-1]["path"]}')
+                else:
+                    job['phase'] = 'terminal_review'
+                    event(root, state, f'{job["id"]}:{len(job["attempts"])}:review',
+                          f'{job["id"]} build/verification completed; agent review pending. {root}')
             except (ValueError, OSError) as error:
                 finish_failure(root, state, job, str(error))
     if not (root / 'PAUSED').exists():
@@ -482,7 +505,8 @@ def tick(root, state, now):
             dependencies = [state['jobs'][name]['phase'] for name in job['depends']]
             if any(value in TERMINAL - {'passed'} for value in dependencies):
                 job.update(phase='blocked', error='Required dependency did not pass')
-                event(root, state, f'{job["id"]}:blocked', f'{job["id"]}: blocked by failed dependency. {root}')
+                event(root, state, f'{job["id"]}:blocked',
+                      f'{job["id"]}: blocked by failed dependency. {root}', action_required=True)
                 continue
             if active >= state['max_jobs'] or any(value != 'passed' for value in dependencies):
                 continue
@@ -563,8 +587,9 @@ def main():
     init = sub.add_parser('init')
     init.add_argument('root', type=Path)
     init.add_argument('--plan', type=Path, required=True)
-    init.add_argument('--jobs', type=int, choices=range(1, 6), default=5)
+    init.add_argument('--jobs', type=int, choices=range(1, 7), default=5)
     init.add_argument('--codex', default='codex')
+    init.add_argument('--execution-policy', choices=['iterative', 'strict'], default='iterative')
     add = sub.add_parser('add')
     add.add_argument('root', type=Path)
     add.add_argument('--id', required=True)
@@ -574,6 +599,10 @@ def main():
     add.add_argument('--artifact', action='append', required=True)
     add.add_argument('--invariant', action='append', default=[])
     add.add_argument('--depends', action='append', default=[])
+    add.add_argument('--used-repairs', type=int, choices=range(MAX_REPAIRS + 1), default=0,
+                     help='Corrections already used in an explicitly recovered campaign')
+    add.add_argument('--max-repairs', type=int, choices=range(MAX_REPAIRS + 1), default=MAX_REPAIRS,
+                     help='Bound retries for a job; zero gives a single portfolio candidate')
     add.add_argument('--timeout', type=float, default=24 * 3600)
     for name in ['run', 'start', 'status', 'pause', 'resume', 'cancel']:
         command = sub.add_parser(name)
@@ -587,7 +616,8 @@ def main():
         shutil.copyfile(args.plan, root / 'PLAN.md')
         save(root / 'monitor_state.json', {'host': socket.gethostname(), 'status': 'planned',
              'plan_sha256': digest(root / 'PLAN.md'), 'max_jobs': args.jobs,
-             'codex': args.codex, 'jobs': {}, 'notifications': {}, 'sequence': 0})
+             'codex': args.codex, 'execution_policy': args.execution_policy,
+             'jobs': {}, 'notifications': {}, 'sequence': 0})
         return
     if args.action == 'run':
         return run(root)
@@ -621,6 +651,8 @@ def main():
     with locked(root):
         state = read(root / 'monitor_state.json')
         if args.action == 'add':
+            if args.used_repairs > args.max_repairs:
+                raise ValueError('Used repairs cannot exceed the job repair budget')
             if state['status'] != 'planned' or not re.fullmatch(r'[A-Za-z0-9_-]+', args.id):
                 raise ValueError('Register valid IDs before starting the campaign')
             if args.id in state['jobs'] or any(dep not in state['jobs'] for dep in args.depends):
@@ -647,7 +679,8 @@ def main():
                 contained(source, name)
             target.parent.mkdir(exist_ok=True)
             copy_inputs(source, target)
-            state['jobs'][args.id] = dict(id=args.id, phase='queued', repairs=0, attempts=[],
+            state['jobs'][args.id] = dict(id=args.id, phase='queued', repairs=args.used_repairs, attempts=[],
+                max_repairs=args.max_repairs,
                 depends=args.depends, timeout=args.timeout, artifacts=args.artifact,
                 invariants=invariants, template_hashes=tree_hashes(target), **commands)
             save(root / 'monitor_state.json', state)

@@ -1,0 +1,106 @@
+{
+  "OPT12_CONTROL": {
+    "files": {
+      "build/reports/shell_utilization_hierarchical.rpt": {
+        "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/hbm_network_20261107/OPT_12_NET_STREAMING/attempt_07/build/reports/shell_utilization_hierarchical.rpt",
+        "sha256": "c2200b22670272d85ca9796169e7c169381abb7e4cf70d60814f32f73a4d4f8f"
+      },
+      "build/reports/shell_utilization.rpt": {
+        "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/hbm_network_20261107/OPT_12_NET_STREAMING/attempt_07/build/reports/shell_utilization.rpt",
+        "sha256": "a619d365514df405463e1f6237a89d62ad8fc1826af0f6d6947fabf4087c4959"
+      },
+      "build/bitstreams/cyt_top.bit": {
+        "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/hbm_network_20261107/OPT_12_NET_STREAMING/attempt_07/build/bitstreams/cyt_top.bit",
+        "sha256": "1dcce96f9a5e02d06b51943718cc16b0cb24094003c94e5e953a5e1dbe042181"
+      },
+      "build/bitstreams/shell_top.bin": {
+        "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/hbm_network_20261107/OPT_12_NET_STREAMING/attempt_07/build/bitstreams/shell_top.bin",
+        "sha256": "7ab610b42b1bab459897518011610c3d517c68fa277be4e4fff98cbf1620e040"
+      },
+      "build/reports/shell_timing_summary.rpt": {
+        "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/hbm_network_20261107/OPT_12_NET_STREAMING/attempt_07/build/reports/shell_timing_summary.rpt",
+        "sha256": "1d7ab3e3a87bc0d9a6dcf2228ad90a0ee68863a28c4007fad82b7c5e62c3df0d"
+      },
+      "config.json": {
+        "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/hbm_network_20261107/OPT_12_NET_STREAMING/attempt_07/config.json",
+        "sha256": "09b86791e503b4d3d125424a1733fc31b0eee1b808b6adddec5b7632186b5955"
+      },
+      "source_hashes.json": {
+        "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/hbm_network_20261107/OPT_12_NET_STREAMING/attempt_07/source_hashes.json",
+        "sha256": "73087d00977883cc1b733332d0fdf0bff5685b19c95283b2d3c25403b9216146"
+      },
+      "tool_identity.json": {
+        "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/hbm_network_20261107/OPT_12_NET_STREAMING/attempt_07/tool_identity.json",
+        "sha256": "8b6b09b76a96ae2911f1fad4186fb65ff22e27b461b17a6a73839993787f4fc5"
+      },
+      "continuation_identity.json": {
+        "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/hbm_network_20261107/OPT_12_NET_STREAMING/attempt_07/continuation_identity.json",
+        "sha256": "031fecc9102a300312bfc552a1cb22c61c947a3f1ae5348d51f067bc5a488126"
+      },
+      "build/reports/user_clock_audit/result.json": {
+        "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/hbm_network_20261107/OPT_12_NET_STREAMING/attempt_07/build/reports/user_clock_audit/result.json",
+        "sha256": "a5ddae3b16f1d441c4e7d661e855438589b66ebd8ee37c2e9e8f2c1e7d69ae6d"
+      },
+      "build/reports/user_clock_audit/verify.tcl": {
+        "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/hbm_network_20261107/OPT_12_NET_STREAMING/attempt_07/build/reports/user_clock_audit/verify.tcl",
+        "sha256": "d426ef828654ccfdc58883f29c6c33ebc48deba98a0c74cf023359b2b12ab2fc"
+      },
+      "build/reports/user_clock_audit/stdout.log": {
+        "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/hbm_network_20261107/OPT_12_NET_STREAMING/attempt_07/build/reports/user_clock_audit/stdout.log",
+        "sha256": "6a31ceecbff306ae138356b2ed038c19b894d3847a42493e8a3a439a0b469556"
+      },
+      "build/reports/user_clock_audit/vivado.jou": {
+        "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/hbm_network_20261107/OPT_12_NET_STREAMING/attempt_07/build/reports/user_clock_audit/vivado.jou",
+        "sha256": "384bda88fcec93de58ade738d5665701325b5ada59dd9cf5465ac744c2b93ff0"
+      },
+      "build/reports/user_clock_audit/vivado.log": {
+        "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/hbm_network_20261107/OPT_12_NET_STREAMING/attempt_07/build/reports/user_clock_audit/vivado.log",
+        "sha256": "14d9be854699936319ab15d5f645f415ba3996e9c29326033f29cda8502377dd"
+      }
+    },
+    "verification": {
+      "status": "passed",
+      "board_validated": false,
+      "image_sha256": "1dcce96f9a5e02d06b51943718cc16b0cb24094003c94e5e953a5e1dbe042181",
+      "clocks_mhz": {
+        "application": 200,
+        "user": 200,
+        "network": 250,
+        "hbm_axi": 350
+      },
+      "wns_ns": 0.032,
+      "whs_ns": 0.009,
+      "resources": {
+        "CLB LUTs": {
+          "used": 375708.0,
+          "available": 1303680.0,
+          "utilization_percent": 28.82
+        },
+        "CLB Registers": {
+          "used": 672923.0,
+          "available": 2607360.0,
+          "utilization_percent": 25.81
+        },
+        "Block RAM Tile": {
+          "used": 491.5,
+          "available": 2016.0,
+          "utilization_percent": 24.38
+        },
+        "DSPs": {
+          "used": 648.0,
+          "available": 9024.0,
+          "utilization_percent": 7.18
+        },
+        "URAM": {
+          "used": 79.0,
+          "available": 960.0,
+          "utilization_percent": 8.23
+        }
+      },
+      "all_artifact_and_source_hashes_reverified": true,
+      "cnn": "OPT6 preserved; no repeat FIFO profiling"
+    },
+    "board_validated": false,
+    "ancestry": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/hbm_network_20261107/OPT_12_NET_STREAMING/attempt_07/artifacts.json"
+  }
+}

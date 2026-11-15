@@ -65,7 +65,9 @@ class OrchestratorTests(unittest.TestCase):
         (self.template / 'build.py').write_text(TOY_BUILD)
         (self.template / 'validate.py').write_text(
             "from pathlib import Path\nassert Path('hardware.json').read_text() == 'frozen'\n")
-        (self.template / 'verify.py').write_text("print('Toy verification passed')\n")
+        (self.template / 'verify.py').write_text(
+            "import json\nfrom pathlib import Path\n"
+            "Path('verification.json').write_text(json.dumps({'status': 'passed'}))\n")
         (self.template / 'hardware.json').write_text('frozen')
         self.options()
         agent = self.base / 'fake_codex'
@@ -73,7 +75,7 @@ class OrchestratorTests(unittest.TestCase):
         agent.chmod(0o755)
         plan = self.base / 'plan.md'
         plan.write_text('Toy builds only. Try three plausible fixes. Never run real tools.\n')
-        self.cli('init', '--plan', str(plan), '--codex', str(agent))
+        self.cli('init', '--plan', str(plan), '--codex', str(agent), '--execution-policy', 'strict')
 
     def tearDown(self):
         # On assertion failures, clean up only the test supervisors we created.
@@ -139,6 +141,17 @@ class OrchestratorTests(unittest.TestCase):
         self.assertEqual(artifact['sha256'], ctl.digest(Path(artifact['path'])))
         self.assertIn('passed', (self.root / 'BUILD_SUMMARY.md').read_text())
 
+    def test_iterative_build_does_not_wait_for_terminal_agent_review(self):
+        state = ctl.read(self.root / 'monitor_state.json')
+        state['execution_policy'] = 'iterative'
+        save(self.root / 'monitor_state.json', state)
+        self.add()
+        state = self.advance()
+        self.assertEqual(state['jobs']['toy']['phase'], 'passed')
+        decisions = self.root / 'agent_decisions.jsonl'
+        if decisions.exists():
+            self.assertNotIn('"task": "terminal"', decisions.read_text())
+
     def test_three_plausible_fixes_then_success(self):
         self.options(required=3)
         self.add()
@@ -152,6 +165,19 @@ class OrchestratorTests(unittest.TestCase):
             self.assertIn('Uncertain root cause', attempt['hypothesis'])
         original = Path(job['attempts'][0]['path']) / 'input' / 'tuning.json'
         self.assertEqual(ctl.read(original)['level'], 0)
+
+    def test_portfolio_candidate_has_no_automatic_hardware_retry(self):
+        self.options(required=1)
+        self.cli('add', '--id', 'candidate', '--template', str(self.template),
+                 '--validate', f'{sys.executable} validate.py',
+                 '--build', f'{sys.executable} build.py',
+                 '--verify', f'{sys.executable} verify.py',
+                 '--artifact', 'image.bit', '--max-repairs', '0')
+        state = self.advance()
+        job = state['jobs']['candidate']
+        self.assertEqual(job['phase'], 'needs_attention')
+        self.assertEqual(job['repairs'], 0)
+        self.assertEqual(len(job['attempts']), 1)
 
     def test_budget_exhaustion_blocks_dependent_only(self):
         self.options(required=4)

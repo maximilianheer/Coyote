@@ -1,0 +1,17 @@
+{
+  "automated": "passed",
+  "visual": "pending",
+  "accepted_trials": 9600,
+  "figures": [
+    "01_latency",
+    "02_speedup",
+    "03_sessions",
+    "04_distributions",
+    "custom_00",
+    "custom_01",
+    "custom_02"
+  ],
+  "execution": "passed",
+  "correctness": "passed",
+  "repeatability": "reported_not_thresholded"
+}

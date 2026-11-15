@@ -1,0 +1,18 @@
+{
+  "scope": "Specific observed preopen failure, not a general cleanup bypass",
+  "image": "bc117a2c0afa8beac9c429584c97047c91c43a787ec0137cb23d0302ccbe199f",
+  "sources": {
+    "repeated.py": "47cf4488010e1a516a0c4a19474601554248d699b296b6e364e14cd152689c80",
+    "worker.py": "5891ad1d42201ecaf28b26133bc0912e2feb8ebc5927487b0d721fd7900919f7",
+    "native/transport.cpp": "df7b0911b3d2ac3f234631f4af7ffe87cdafa91a09992fa8c4b805346e0e0593",
+    "native/coyote_sw/src/cThread.cpp": "abdd0bcb72388fb1c9bb034abd6dabf891389252041d924aef6d1e2d166ebac8",
+    "native/coyote_sw/include/coyote/cDefs.hpp": "290b09742baa7935d952d6cc08cc2749f8874edbce630e238884bf989767aae8"
+  },
+  "proof_requirements": [
+    "Exact failing source and binaries",
+    "Failing node2 absent, sole Coyote bound BDF81:00.0 and driver node0",
+    "No original owner processes or open Coyote handles",
+    "Three read-only CSR snapshots with pristine defaults, no arm/events/payload and advancing clock",
+    "Only matching software generation retired; original failure preserved"
+  ]
+}

@@ -1,0 +1,46 @@
+schema: 1
+name: simulated_example
+revision: v1
+purpose: Demonstrate repeatable experiments without FPGA or GPU activity.
+adapter:
+  root: simulated
+  entry: adapter.py
+environment:
+  require:
+    host: hacc-build-03.inf.ethz.ch
+  device: simulated-device-only
+  lease: /tmp/benchctl-simulated-device.lock
+  simulation: true
+  packages: {}
+variants:
+  - id: reference
+    label: Simulated reference
+    settings: {scale: 2}
+  - id: candidate
+    label: Simulated candidate
+    settings: {scale: 1}
+inputs:
+  - id: example
+    path: simulated/input.txt
+    group: primary
+protocol:
+  rounds: 2
+  warmups: 2
+  repetitions: 10
+  timeout_seconds: 30
+metrics:
+  verdict_ns:
+    unit: ns
+    start: Simulated accepted start
+    end: Simulated verdict
+    residency: Simulated resident input
+report:
+  primary_metric: verdict_ns
+  baseline: reference
+  recipes:
+    - kind: timeline
+      title: Simulated candidate activity
+      variant: candidate
+      input: example
+      unit: ns
+notifications: false

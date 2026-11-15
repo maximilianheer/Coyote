@@ -1,0 +1,10 @@
+[
+  {
+    "variant": "OPT17_GPU_VALIDATION",
+    "input": "validation_suite",
+    "session_medians": [
+      72.274810088
+    ],
+    "range_percent_of_min": 0.0
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "recipes": [],
+  "experiment_sha256": "c335ce038fd4bc6b5760440e83fffce04725bb2b1ea17fee1dd779fdbccab763",
+  "renderer_sha256": "dd7c1749ba20118bc835193d8b53ba281124910c898a51e4797bf1a009a7ab47",
+  "numpy": "1.26.4",
+  "matplotlib": "3.10.8"
+}

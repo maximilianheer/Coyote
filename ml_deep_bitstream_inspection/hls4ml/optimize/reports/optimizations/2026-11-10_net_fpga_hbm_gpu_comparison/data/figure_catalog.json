@@ -1,0 +1,42 @@
+[
+  {
+    "id": "01_deployment_paths",
+    "title": "1 \u00b7 Three deployment paths; different input residency",
+    "caption": "U55C device2 (81:00.0); MI210 GPU0 (03:00.0); ConnectX-5 data1 (61:00.0), 100 GbE. The host supplies NIC traffic or emulates the integrated CPU that preloads HBM; no embedded CPU or PR enforcement is implemented. GPU inference is host dispatched, optimized with XLA compilation + ConcreteFunction FP32. File access, HBM preload, compilation and warmup are outside these intervals."
+  },
+  {
+    "id": "02_real_latency",
+    "title": "2 \u00b7 Real bitstreams: time until verdict is available at FPGA",
+    "caption": "Bars: median; black ticks: p95. NET pools 200 measured trials from each of two independently programmed rounds; HBM bars retain the 200-trial historical primary program. Green ranges show the medians of three OPT_10 programming states (200 / 200 / 20 trials), not confidence intervals. NET starts at first accepted payload; HBM starts at accepted arm with input already resident. This compares deployment paths, not isolated accelerator speed or equal-start network delivery."
+  },
+  {
+    "id": "03_real_speedup",
+    "title": "3 \u00b7 Verdict-time ratios relative to HBM GPU_P2P",
+    "caption": "Above 1\u00d7: the FPGA path has a shorter timed interval. Below 1\u00d7: HBM GPU_P2P is shorter. The blue ratios include NET payload reception; the green ratios start with the input in HBM. They are ratios of the declared deployment intervals, not an inference-only speedup. Black ranges retain the historical OPT_10 programming-state sensitivity."
+  },
+  {
+    "id": "04_overlap_timelines",
+    "title": "4 \u00b7 R8 (53.10 MiB): observed work and overlap",
+    "caption": "Each panel uses one actual trial nearest its path\u2019s median. Lanes overlap and must not be summed. CNN input span is the time over which pixels enter the CNN, not isolated CNN compute time. GPU framework work includes CPU dispatch, preprocessing, inference and synchronization; it is not a kernel-only span. Polling overlaps framework work. Host clock events use the archived affine mapping; network lanes use FPGA ticks. Dashed line: verdict available at FPGA. Full successful drain was checked separately."
+  },
+  {
+    "id": "05_transport",
+    "title": "5 \u00b7 Full-stream reception versus selective HBM reads",
+    "caption": "NET rate = complete raw bytes / first-to-last accepted application payload interval. HBM rate = requested payload bytes / first-to-last HBM return interval. These are interface payload rates, not physical HBM-wire bandwidth or link-capacity measurements. All real OPT_10 cases request 4 MiB, while NET and GPU process the entire raw input. Small NET inputs are backpressured by the streaming checker; large NET inputs reach about 9.5 GB/s. Smaller transfer volume alone does not remove individual-read overhead."
+  },
+  {
+    "id": "06_resources",
+    "title": "6 \u00b7 Routed FPGA resource usage",
+    "caption": "Full design counts from the accepted images, with device utilization on the right axes and on each bar. GPU_P2P still consumes FPGA resources for HBM transport and autonomous polling; GPU device resources and power are not included. BRAM uses 36-Kib tile equivalents. Network-shell overhead and the different clock targets prevent attributing the complete resource difference to the CNN alone."
+  },
+  {
+    "id": "07_synthetic_latency",
+    "title": "7 \u00b7 Synthetic inputs: complete deployment intervals",
+    "caption": "Bars: median; black ticks: p95. NET pools 200 measured trials from each of two independently programmed rounds; HBM bars retain the 200-trial historical primary program. Green ranges show the medians of three OPT_10 programming states (200 / 200 / 20 trials), not confidence intervals. NET starts at first accepted payload; HBM starts at accepted arm with input already resident. This compares deployment paths, not isolated accelerator speed or equal-start network delivery."
+  },
+  {
+    "id": "08_opt16_windows",
+    "title": "8 \u00b7 OPT_16: does more outstanding-read capacity help?",
+    "caption": "Fresh OPT_16 measurements: windows 32, 64 and 128; two independently programmed rounds, reverse order in round B; 20 warmups + 200 measurements per input/configuration/round. All 3,120 admission checks and 14,400 primary trials passed. Bars pool both rounds; ticks show p95. Native clocks remain 250 MHz application / 450 MHz HBM. Increasing the window reached the configured outstanding count but did not materially improve verdict latency."
+  }
+]

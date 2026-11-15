@@ -132,7 +132,7 @@ def prepare(old, new, narrow, resume=False):
     print(new, flush=True)
 
 
-def run(root):
+def run(root, validated=False):
     config = json.loads((root / 'config.json').read_text())
     repair = json.loads((root / 'repair_identity.json').read_text())
     state = {'id': config['id'], 'pid': os.getpid(), 'status': 'running',
@@ -163,10 +163,17 @@ def run(root):
         sources = json.loads((root / 'source_hashes.json').read_text())
         for name, digest in sources.items():
             assert sha(root / name) == digest, name
-        command('validate', [sys.executable, str(root / 'tooling/validate.py'), str(root)], root)
         vivado = '/tools/Xilinx/Vivado/2024.2/bin/vivado'
-        command('project_probe', [vivado, '-mode', 'batch', '-source',
-                                 str(root / 'recovery_project_probe.tcl'), '-notrace'], root)
+        if validated:
+            gate = json.loads((root / 'orchestrator_validation.json').read_text())
+            assert gate['status'] == 'passed'
+            assert gate['source_manifest_sha256'] == sha(root / 'source_hashes.json')
+            assert json.loads((root / 'validation.json').read_text())['status'] == 'passed'
+            assert 'RECOVERY_PROJECT_VALIDATION_PASSED' in (root / 'project_probe.log').read_text()
+        else:
+            command('validate', [sys.executable, str(root / 'tooling/validate.py'), str(root)], root)
+            command('project_probe', [vivado, '-mode', 'batch', '-source',
+                                     str(root / 'recovery_project_probe.tcl'), '-notrace'], root)
         with permit(progress):
             progress(implementation_started_at=time.time())
             build = root / 'build'
@@ -204,10 +211,11 @@ if __name__ == '__main__':
     parser.add_argument('--narrow-window', action='store_true')
     parser.add_argument('--resume-preparation', action='store_true')
     parser.add_argument('--run', type=Path)
+    parser.add_argument('--validated', action='store_true')
     args = parser.parse_args()
     if args.prepare:
         prepare(*(path.resolve() for path in args.prepare), args.narrow_window, args.resume_preparation)
     else:
         with (args.run.resolve() / 'worker.lock').open('a') as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            run(args.run.resolve())
+            run(args.run.resolve(), args.validated)

@@ -1,0 +1,24 @@
+{
+  "recipes": [
+    {
+      "kind": "metric_bars",
+      "metric": "reception_ms",
+      "title": "Entire network input reception"
+    },
+    {
+      "kind": "metric_bars",
+      "metric": "hbm_storage_ms",
+      "title": "Full input HBM storage"
+    },
+    {
+      "kind": "metric_bars",
+      "metric": "deployment_complete_ms",
+      "title": "Verdict and stored-input completion"
+    }
+  ],
+  "scientific_admission": "provisional",
+  "experiment_sha256": "6650dafdbb815773f23abd238b6acd4ab3a7ede2c13af64530db733dd034cf20",
+  "renderer_sha256": "caaa19210b0b5a5977c91ac13bffe4d66a420594451652de17152d7b6316121f",
+  "numpy": "1.26.4",
+  "matplotlib": "3.10.8"
+}

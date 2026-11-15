@@ -1,4 +1,804 @@
+### OPT12/OPT17 shared correction accounting — 2026-11-11
+
+- User order `b9c97e835b6d588c37050ed345d821f1` supersedes the separate
+  two-recovery-correction limit for campaign
+  `2026-11-10_130442_OPT12_OPT17_NET_PROVISIONAL_20261110_a10069`.
+  Recovery-script corrections share its existing 20-total allowance.
+- Maintained `campaign_budget.py` imported five campaign repairs plus two prior
+  recovery corrections once. `postprogram_lifecycle_v2` was correction **8/20**,
+  queued as `recover_2602e491959778ba9a6d`. Original histories remain intact;
+  read current totals from state rather than treating this snapshot as live usage.
+- Supplemental receipt stage `recover_bb2bfd3e7e0fa5467a01` is uncharged; it
+  completes the already-charged lifecycle, not a new corrective attempt.
+  GPU owns runtime/recovery validation and execution. Preserve booking deadlines,
+  device ownership, numerical checks and provisional status. No new FPGA build
+  or reboot is authorized by the shared allowance.
+
+### OPT17 recovery engine-coverage correction — 2026-11-11 02:28 CET
+
+- GPU review evidence: `hls4ml/optimize/runs/experiment_queue/agents/gpu/inbox/`
+  `a7f35ce03e395d3e8d4f0d0d55c50ebf/turns/003/`. See
+  `reconciled_recovery_evidence.json` and the three independent review folders.
+- Accepted OPT17 has **three XDMA channels**; channel2 C2H carries writeback.
+  Driver `n_fpga_chan=2` limits both engine-status reads and `remove_engines()`
+  to channels0/1. Prior four idle readings are valid but **not all-engine idle**.
+  Ordinary unload frees coherent writeback storage before engine shutdown.
+- Booked passive diagnostic `diagnose_2a171f4d66990f8f5a1b` passed; three static
+  channel2 samples show17132 requests/completions/beats, H2C0. Stable balanced
+  counters do not prove engine2 idle, future issuance exclusion or external drain.
+- Independent B1/B2 reviews still reject issuance/external-retirement proof.
+  AMDGPU identity is verified, but queue and BO-cleanup return values are ignored;
+  empty KFD inventory is insufficient. No hardware mutation or cleanup receipt.
+- B3 accepts a user-only containment design: direct Vivado, then existing hotplug
+  with captured errors and positive topology/health gates before driver reload.
+  Implementation/live acceptance remains pending. Offline tests show the current
+  outer wrapper continues after Vivado failure and hotplug masks all eight errors.
+- Revision004 seals (322files),33 validation artifacts and contract verified.
+  Budget remains **5/20**; booking deadline05:39:47 CET, cleanup05:24:47.
+  `fallback_proposal.json` proposes a coordinated host reboot requiring explicit
+  user authorization; it is not executed. Preserve quarantine for attempt54466f49.
+
+### Granular status and early OPT17 transport diagnosis — 2026-11-11 00:44 CET
+
+- `bench status` now renders `campaign_progress.py`: completed checkpoints and
+  local timestamps/ages, reset/trace results, validated measurement counts, trial
+  activity, and prominent native failures distinct from supervisor liveness.
+  CLI reads maintained shared code; no running-worker restart needed.
+- Revision003 OPT17 admission16trials, trace and reset PASSED (reset00:38:34).
+  First measurement warmup failed00:39:21: NIC completion transport retry counter
+  exceeded vendor129; four posts, zero completions, zero FPGA first-input tick.
+  `measurements/status.json=failed_holding_mappings`; guardian remains active.
+- Read-only inspection `recovery_tasks/inspect_97b27a38707d10870dce` queued.
+  Build-side diagnosis started under `tasks/003_round_01_OPT17/early_diagnosis/`;
+  future repair context saved in that task. No resets, unmapping or budget changes.
+  Do not mistake the still-refreshing collect heartbeat for active measurements.
+
+### Retry limit raised and OPT17 reset repair requeued — 2026-11-11
+
+- User explicitly authorized six total corrective attempts (previous limit3,
+  used3). Campaign state limit6, history preserved; authorization stored under
+  active provisional campaign `authorizations/2026-11-11_retry_limit_6.json`.
+  Historical source specs/seals unchanged; active scheduling uses the authorized
+  state limit. No new FPGA build or expanded scientific scope authorized.
+- Requeued repair_pending with exact reset-tool failure and qualification/cleanup
+  evidence in `tasks/002_round_01_OPT17/REPAIR_CONTEXT.md`.
+- User booked two extra hours; instructed `bench renew --for 2h` on GPU host.
+  Do not infer a new worker/reservation until its shared status appears.
+
+### User-only recovery PASSED; benchmarks resumed — 2026-11-10 17:03 CET
+
+- GPU worker executed `recovery_tasks/recover_300875320a70ce7281eb` successfully.
+  Scoped ownership/termination, exact generation1794317102, module reference
+  checks and three pristine hardware CSR observations passed. Full evidence
+  retained; original failure status/cleanup were not rewritten.
+- Framework retired matching generation and released only this attempt's
+  quarantine. No reset, DMA, new privileged helper or system installation used.
+- Reviewed source: `recovery_followups/user_only_revision/validated_02`;43
+  independent tests passed. Rejected validated_01 and findings remain preserved.
+- Revision002 automatically resumed OPT12 round1 on renewed worker
+  `2026-11-10_154613_bb307c88`; OPT17 and second rounds remain scheduled.
+  Provisional scientific status and all operational admission gates unchanged.
+- Booking ends20:46:13 CET, cleanup20:31:13. Prior repair counters unchanged;
+  user explicitly authorized this replacement user-only recovery.
+
+### User-only recovery implementation — 2026-11-10 17:00 CET
+
+- User renewed booking and worker: `2026-11-10_154613_bb307c88`, deadline
+  20:46:13 CET (four-hour booking). Do not extend it automatically.
+- New narrow recovery source: `orchestration/adapters/opt17_preopen_recovery/`.
+  No root helper, sudoers change or user-wide environ/fd scan. Original native
+  exception is pinned to failed open before CTID/mappings/Runtime/queue.
+- Checks original watchdog terminal evidence and exact supervisor/guardian/four
+  stage PID/start/boot identities, plus surviving original groups/sessions;
+  exact generation1794317102/owner; existing image, driver, source/binary pins;
+  sysfs Coyote module refcnt0 and no holders before read-only CSR inspection;
+  three pristine CSR samples and postclose refcnt0. Qualified receipt alone may
+  retire matching ownership. No old failure status rewritten.
+- Candidate `recovery_followups/user_only_revision/validated_02` addresses
+  review findings in preserved validated_01.12 targeted tests passed; independent
+  review and actual GPU-host execution still pending. Previous repair counters
+  remain unchanged; this is the user's explicitly requested replacement method.
+
+### User-only recovery requirement — 2026-11-10 16:36 CET
+
+- User rejected any administrator/system-wide inspector installation. The
+  `bench install-inspector` proposal is withdrawn; do not ask for sudoers changes
+  or install root helpers. This overrides earlier installation instructions.
+- The active reviewed-helper handoff is preserved but superseded, not runnable.
+  New queue policy: `recovery_installation_policy=user_only`. Existing quarantine
+  and budgets are unchanged; no recovery/benchmark success is claimed.
+- Inspector is recovery scaffolding, not an inference dependency. The overly broad
+  scan hit a same-UID non-dumpable process unrelatedness not yet established.
+- Exact pinned source shows this startup exception at the failed Coyote open,
+  before IOCTL_REGISTER_CTID, host/GPU mappings, Runtime creation and GPU queueing.
+  Prefer a narrowly qualified pre-acquisition failure receipt plus the worker's
+  own PID/start/boot/lease/lifecycle evidence over scanning every UID process.
+  Historical watchdog termination/ownership must still be checked on GPU host;
+  do not infer physical quiescence merely from source inspection or clear markers.
+- Revision002 already corrects the device index and records typed pre-device
+  failures. No new FPGA image is required for this orchestration issue.
+
+### Recovery monitoring complete — 2026-11-10 16:21 CET
+
+- Completed the requested30-minute supervision (15:50:53–16:20:53 CET).
+  Both controllers stayed healthy; reviewed correction remains awaiting the
+  administrator-installed inspector. No hardware recovery or new OPT17 timings
+  claimed. The persistent coordinator continues polling for installation readiness.
+
+### Recovery correction reviewed; administrator prerequisite — 2026-11-10 16:11 CET
+
+- The automatic investigation verified the missing privilege; no source change
+  can grant that permission. A constrained local root-owned process inspector is
+  now prepared. Administrator command on GPU host: `bench install-inspector`.
+  It grants access only to the fixed read-only helper, not arbitrary Python/shell.
+- The reviewed second recovery correction is under the active provisional
+  campaign's `recovery_followups/002/`. Separate review accepted it with45
+  independent device-free checks (`review/verification.json`). Main tests:
+  30 recovery/follow-up +7 helper +21 campaign +12 renewal checks passed.
+- Active coordinator: `experiment_queue/coordinator_489599e9`. It waits for a
+  matching `host_readiness/<GPU host>/process_inspector.json`, then seals/queues
+  the reviewed recovery automatically. A readiness file is never a cleanup
+  receipt; the worker rechecks helper identity and actual process/FPGA state.
+- Current follow-up status `awaiting_prerequisite`, used2/max2; retain that
+  history. Benchmark-source repairs remain3/max3. No silent budget reset.
+- Worker remains alive; no new OPT17 measurements. Current booking16:50:18,
+  cleanup16:35:18; after16:05:18 a new30-minute session does not fit. User must
+  book additional time and use `bench renew --for <booked duration>` to resume
+  measurements. No booking extension or privileged installation performed here.
+
+### Automatic failed-recovery follow-up — 2026-11-10 16:01 CET
+
+- `campaign_recovery_loop.py` now lets the persistent build coordinator consume
+  failed recovery jobs: isolated source correction, regression evidence, separate
+  read-only review, then a sealed task for the booked GPU worker. Two automatic
+  corrections per recovery episode; this does not reset benchmark/build budgets.
+- Source qualification hashes, scientific contract, ownership/quiescence gates,
+  reservation deadlines and quarantine remain binding. Only the existing worker
+  receipt path releases matching quarantine. Source tests are not board evidence.
+- Coordinator reloaded to `experiment_queue/coordinator_0423dc8e`; no hardware
+  processes stopped. The first investigation started automatically under the
+  provisional campaign's `recovery_followups/001/`.
+- Current actual blocker: same-UID `/proc/58273/environ` denies inspection; the
+  attempted privileged Python inspection returned `sudo: a password is required`.
+  Preserve `recover_00a7d2f7346220e78357`, `recover_90a8d4cd488f3ae6133b` and
+  `recover_9c4fa049e923063001ad` evidence. Do not skip inaccessible processes.
+- GPU worker `2026-11-10_144721_aa57da54` remains available, reservation expires
+  16:50:18 CET, cleanup starts 16:35:18. No OPT17 primary measurements yet.
+- Targeted recovery/follow-up tests:26 passed;21 campaign integration tests passed.
+  Thirty-minute supervision window:15:50:53–16:20:53 CET, observations under
+  the provisional experiment's `main_supervision_20261110_155053/`.
+
 # Optimization project memory
+
+## Recovery channel implemented; GPU bootstrap pending — 2026-11-10 15:04 CET
+
+- User authorized fixing the system and resuming benchmarks. Maintained
+  orchestration now has `campaign_recovery.py`: a separate sealed NFS queue for
+  read-only inspection and qualified recovery. Unsafe sessions queue diagnostics
+  and source repair; updated workers retain their control loop instead of STOP.
+  Recovery cannot run during an active benchmark, with old owned processes alive,
+  with another attempt's lease, or inside the booking cleanup window.
+- `bench recover` is installed through the existing shared symlink. It bootstraps
+  a stopped legacy worker only within its existing booking and leaves quarantine
+  intact. It requires previous watchdog termination evidence. User was asked to
+  run this one command on GPU host; no new reservation or verified SSH is available
+  from the build host. Do not claim hardware recovery or resumption until receipts
+  and new task heartbeats exist.
+- Diagnostic: `recovery_tasks/inspect_2555d4d9411aa286f64e`.
+  Qualified action: `recovery_tasks/recover_00a7d2f7346220e78357` under experiment_queue.
+  The latter verifies the exact failed sources/binaries, accepted image/driver,
+  old process absence, unique bound FPGA/node0 and absent node2, then reads three
+  pristine user-CSR snapshots without registering a CTID or submitting DMA. It
+  retires only the matching software generation; framework records a new recovery
+  receipt and releases only this attempt's matching markers. No reboot, driver
+  reload, reset, GPU operation or process signal. The receipt is NOT a benchmark
+  or scientific acceptance. Any failed check retains quarantine.
+- OPT17 source repair in revision001/repair passed80 CPU checks (24 new) and
+  reverified8 unchanged RTL regression records. It resolves driver identity from
+  singleton PCI binding and sysfs/device major/minor metadata, checks access before
+  generation acquisition, distinguishes resource-free initialization from unknown
+  native failures, and revalidates reset identity. Native/model/scientific contract
+  unchanged. Revision002 is being sealed; used3/max3 repair history retained.
+- Framework tests:55 integration tests passed, then15 targeted recovery/bootstrap
+  tests plus the unsafe-session-to-diagnostic regression passed. No GPU-host
+  validation of the recovery handler yet. Existing snapshots remain immutable;
+  older guardians can still emit their historical ACTION REQUIRED wording.
+- Source repair/recovery artifacts remain under the active provisional experiment
+  `2026-11-10_130442_OPT12_OPT17_NET_PROVISIONAL_20261110_a10069`. NFS sealing finished;
+  revision002 is ready. Coordinator reloaded safely as `coordinator_4ebbdbf2` after
+  the old controller reached an idle lock boundary. At15:05 the diagnostic and
+  recovery tasks are queued and the GPU worker has not been bootstrapped yet.
+
+## Recovery-dispatch gap investigated — 2026-11-10 14:39 CET
+
+- OPT17 revision001's admission child held after the device-open error; its
+  adapter hit the600second subprocess timeout. Cleanup then required absent
+  `changing_inputs/cleanup.json`, so the guardian marked the session unsafe.
+  Shared reservation `2026-11-10_115018_a2652d65/status.json` reports stopped
+  at14:35:05 CET, before the16:50 booking deadline. This is no longer an idle
+  worker able to take normal queued work. Remote surviving processes remain
+  unverified. STOP normally starts a15minute watchdog termination allowance;
+  that is process supervision, not proof of hardware drain.
+- Why no GPU-host follow-up ran: campaignctl.session_tick routes safe failures
+  to repair_pending but unsafe failures directly to needs_attention.
+  campaign_worker.execute_task returnsFalse on unsafe; run touches STOP and
+  exits. next_task only accepts ready experiment sessions and excludes quarantined
+  devices. There is no diagnostic/recovery task type or persistent control listener
+  independent of blocked benchmark execution. Main agent saved a read-only script
+  and issued ntfy, but did not dispatch an executable GPU-host recovery task.
+- A RECOVER marker only retries the unchanged cleanup function; it cannot repair
+  missing lifecycle evidence. Do not fabricate cleanup.json, remove quarantine,
+  or call bench start/renew as a substitute for reconciliation.
+- Proposed architecture (NOT implemented): booked local supervisor keeps polling
+  a separate NFS diagnostic/recovery inbox while normal work is quarantined;
+  read-only process/device inspection can run before bounded evidence-based
+  recovery. Build-side source repair proceeds independently. Typed lifecycle
+  journals distinguish before-open, registered, mapped, armed, drained, closed.
+  Release only matching ownership after verified recovery; preserve original
+  booking deadline, unrelated processes, images and repair budget. Escalate only
+  after autonomous diagnostics establish an actual human/access/booking need.
+- Current next step is GPU-host process/device inspection, followed by a narrowly
+  validated startup recovery and device-index correction; no FPGA rebuild or
+  reboot is currently indicated. Existing frozen/stopped worker has no inbox
+  hook, so a one-time GPU-host bootstrap is needed to install the missing channel.
+
+## NET supervision and device-index startup failure — 2026-11-10 14:30 CET
+
+- Active provisional comparison: `experiment_queue/experiments/2026-11-10_130442_OPT12_OPT17_NET_PROVISIONAL_20261110_a10069/`.
+  OPT12 round1 passed in revisions000 and001 (2400 measured+240 warmups each).
+  OPT17 revision000 failed native compilation; the coordinator automatically
+  launched its repair agent, without a manual launch from the main agent.
+- Revision001 pins integrated CXX compilation to `/opt/rocm/bin/hipcc`.
+  56 source tests passed; actual GPU-host compilation and GPU-only validation
+  subsequently passed. Existing accepted images retained; no FPGA rebuild.
+- OPT17 `attempt_3d2b2bfe` then failed integrated initialization at14:25:
+  `ERROR: cThread instance could not be obtained, vfid: 0`. Both `worker.py`
+  and `repeated.py` call `Transport(134217728, 2)`, confusing hdev inventory
+  slot2 with Coyote driver index0 (the latter works in OPT12 on the same BDF
+  and driver). The exact exception is thrown when opening the character device,
+  before IOCTL_REGISTER_CTID and HPF/GPU allocations. Native initialization
+  did not return; generic exception handling nevertheless enters hold_mappings.
+- At14:30 the session still reports running/admit but is NOT doing useful work;
+  its child status is failed_holding_mappings. Do not treat its heartbeat as
+  progress or blindly clear quarantine/active generation. Inspect remote process
+  handles and compiled source identity before safe reconciliation. No reboot or
+  driver recovery is authorized. Correct all device-index/reset paths and add
+  preallocation device checks, preserving unknown-drain quarantine behavior.
+- Diagnosis and read-only GPU-host diagnostic:
+  `main_supervision_20261110_141121/device_open_finding.json` and
+  `inspect_gpu_host.py` within the experiment. This script reads device nodes and
+  owned process handles/maps; it never opens devices, kills processes or clears
+  leases. Source syntax checked; not executed on the GPU host yet.
+- Direct read-only SSH failed host-key verification; no bypass attempted.
+  Requested moving this conversation to GPU host or enabling verified SSH.
+  ACTION REQUIRED notification queued with BENCHMARK AGENT prefix. Repair budget
+  remains used2/max3; preserve it and all existing attempts. Current booking
+  ends16:50 CET. Scientific results remain provisional.
+
+## Provisional NET comparison launched — 2026-11-10 14:07 CET
+
+- Experiment `experiment_queue/experiments/2026-11-10_130442_OPT12_OPT17_NET_PROVISIONAL_20261110_a10069/`
+  imports accepted OPT12 and OPT17 images; no new FPGA builds. Source preparation
+  passed 53 tests and reverified eight unchanged RTL regression records.
+- Existing GPU worker `reservations/2026-11-10_115018_a2652d65` claimed
+  `000_round_01_OPT12`; session `attempt_b576bc62` reached setup after preflight.
+  This is startup, not completed measurements or board acceptance.
+- Same12 workloads, two rounds/variant,20 warmups and200 measurements/input/round;
+  finite OPT17 batches of20; session scheduling bound1800seconds. All observations
+  and reports remain provisional, excluded from primary scientific results.
+- The notification “Build agent queued additional investigation” referred to
+  independent PCIe research follow-up `preparations/2026-11-10_125953_aba1efdb`,
+  NOT a dependency of this comparison and NOT a new hardware build. Do not
+  reinstate its unresolved ordering proof as a provisional collection prerequisite.
+- Persistent coordinator `coordinator_e26349e6` monitors the campaign; the current
+  GPU booking ends16:50 CET, with cleanup beginning16:35. User need not restart it.
+
+## User authorized provisional NET measurements — 2026-11-10 13:37 CET
+
+- User explicitly overrides waiting for PCIe ordering proof: run NET FPGA OPT12
+  versus prequeued NET GPU OPT17 now; scientific admission can be decided later
+  from correctness evidence. This overrides earlier plans' mandatory precollection
+  proof requirement for this provisional campaign only. Do not invent a passed
+  ordering attestation or continue treating that prerequisite as a launch blocker.
+- Preparation `experiment_queue/preparations/2026-11-10_124019_00172d39/`, plan
+  `hls4ml/optimize/plans/2026-11-10_opt12_opt17_provisional_benchmarks.md`, is active
+  at high priority. Extends OPT17's admission-only runner to actual bounded batches;
+  uses accepted OPT12/OPT17 images, same12 inputs,2 rounds,20 warmups+200 measured
+  trials/input/round. No FPGA builds. Existing GPU worker remains available.
+- Use explicit waiver bound to image/campaign at integrated entry points. Retain
+  byte/numerical/sequence/transport evidence and safe drain/ownership/quarantine.
+  Do not require exhaustive fault injection before provisional collection. No
+  unsafe cleanup, automatic reboot or driver recovery.
+- Framework report.scientific_admission=provisional plus waiver_reason records
+  eligibility separately: operational session success is not scientific admission;
+  primary eligibility remains false and final phase is complete_provisional.
+  Reports/standalone figures must say PROVISIONAL. Original artifacts unchanged.
+- PCIe proof research can continue in parallel but cannot block this explicit
+  provisional comparison. No further user launch approval is required.
+
+## Thirty-minute supervision completed — 2026-11-10 13:36 CET
+
+- Main agent monitored through13:36 after the user's ~13:05 request. GPU-only
+  validation was queued, executed and accepted; report-only issues were repaired
+  without recollection. PCIe investigation `2026-11-10_120809_163ad8ba` remains
+  active, not proven complete. Booked GPU worker is healthy/waiting until16:50 CET.
+- Persistent coordinator `coordinator_67d6026e` continues10s polling. Current
+  preparation has two bounded autonomous follow-ups available, without changing
+  its no-new-build scope. Labels confirmed delivered through ntfy. Main monitoring
+  summary: `hls4ml/optimize/runs/opt17_gpu_validation_20261110_1306/monitor_summary.json`.
+- Do not misinterpret partial/overapproximated SAT countermodels as observed
+  hardware defects. Selected header/SOP FIFO control consistency was proved,
+  but complete packet ordering and physical integrated acceptance remain open.
+
+## OPT17 GPU-only experiment accepted — 2026-11-10 13:27 CET
+
+- GPU-only experiment `2026-11-10_120703_OPT17_GPU_ONLY_VALIDATION_20261110_1306_de6005`
+  is complete, including independent report review. Actual GPU gate: two21-request
+  batches plus11 negative cases; safe cleanup; no FPGA/NIC access. Integrated
+  acceptance and OPT12-versus-OPT17 performance remain pending PCIe ordering.
+- Final corrected diagnostic summary:
+  `reports/optimizations/2026-11-10_1322_OPT17_GPU_ONLY_VALIDATION_scope_corrected/`.
+  Its pinned corrected renderer was invoked directly. `benchctl report` intentionally
+  uses the measurement's original renderer, so invoking a newer benchctl alone did
+  not apply the first correction. Both old reports/reviews are preserved.
+- Maintained queue/watchdog/notification tests35 passed; report/session tests10
+  passed. Buildctl tests passed in the earlier52-test combined run (one notification
+  expectation failed then was corrected and covered by the35-test rerun).
+
+## OPT17 GPU validation passed; persistent follow-ups — 2026-11-10 13:18 CET
+
+- Booked GPU worker picked up `OPT17_GPU_ONLY_VALIDATION_20261110_1306` through
+  the normal shared queue. All actual GPU checks and cleanup passed in72.2748s
+  including compilation/full suite, NOT inference latency. No FPGA programming,
+  FPGA DMA or NIC traffic. Experiment `experiments/2026-11-10_120703_OPT17_GPU_ONLY_VALIDATION_20261110_1306_de6005/`.
+- Independent source investigation `preparations/2026-11-10_120809_163ad8ba/`
+  continues packet-conditioned PCIe ordering proof. Integrated admission remains
+  blocked; GPU-only passing is not a substitute. Its request opts into two bounded
+  autonomous follow-ups, preserving original no-new-build scope and repair budget.
+- Maintained coordinator now polls and supplies stopped preparations with fresh
+  follow-up plans containing predecessor evidence and shared benchmark results.
+  New preparations get two such follow-ups. Historical campaigns are not adopted.
+  Integrity errors, unresolved device safety and exhausted budgets still escalate.
+- Build-side coordinator reloaded as `coordinator_67d6026e`; only the verified idle
+  scheduler was signalled. Active source agents and GPU workers were preserved.
+- Notifications now start `[BUILD AGENT]` or `[BENCHMARK AGENT]`, followed by
+  `ACTION REQUIRED:` only when appropriate. Updated maintained emitters/delivery
+  and new snapshots; historical already-sent messages/snapshots remain unchanged.
+- GPU diagnostic report initially failed visual review for generic latency and
+  programming labels and singleton ECDF visibility, despite17 numerical checks
+  passing. Corrected renderer, preserved old report/review, generated new report
+  `2026-11-10_131704_OPT17_GPU_ONLY_VALIDATION_report_bf071f8a`, resumed independent
+  review. No recollection. Single session cannot establish repeatability.
+
+## Explicit benchmark booking renewal — 2026-11-10
+
+- `bench renew --for 5h` is now implemented in maintained campaign_worker.py;
+  the installed shared-NFS `bench` symlink already uses it. Run on the booked
+  GPU host only. This command declares a new manual booking, not a website action.
+- It requests STOP and waits for the old watchdog/owned processes to exit before
+  launching a fresh reservation. Keep SSH open until `Worker detached` appears.
+  The new deadline starts at command invocation (cleanup time counts), <=5h.
+  Old deadlines, snapshots, ownership tokens and records remain unchanged.
+- Missing/forced cleanup, surviving owned processes, unsafe/unresolved task
+  results and resource quarantine block renewal with ACTION REQUIRED notification.
+  No quarantine clearing, driver reset, reboot or unrelated process termination.
+- Ordinary start still cannot extend an existing booking. Renewal preserves
+  predecessor identity and works after clean expiry as well as before it.
+- 28 device-free tests passed: 12 renewal unit tests and 16 queue/watchdog tests,
+  including real idle-worker replacement and unrelated-process preservation.
+  Production worker was not renewed or stopped during implementation.
+
+## OPT17 ordering investigation resumed — 2026-11-10 12:32 CET
+
+- Previous runtime preparation ended blocked at12:25: 25 CPU tests and wire RTL
+  passed, but accepted PCIe write requester/TC/RO/IDO evidence remains missing.
+  The GPU worker was idle; no automatic investigation remained active.
+- New bounded preparation `experiment_queue/preparations/2026-11-10_113201_fbb9ac53/`
+  uses plan `hls4ml/optimize/plans/2026-11-10_opt17_ordering_resolution.md`.
+  Trace packet header construction beyond the previously inspected RQ FIFO,
+  preserve exact accepted-image evidence and do not invent ordering guarantees.
+- Separate GPU compilation/GPU-only validation from the integrated ordering gate;
+  preserve that gate before FPGA programming/arming. No new FPGA builds. Board
+  visibility and safe cleanup remain required. Manual next booking after readiness.
+
+## OPT17 comparison priority — 2026-11-10 12:00 CET
+
+- User explicitly requested benchmarking OPT17 against the NET FPGA checker,
+  OPT12. Primary follow-on comparison is fresh matched OPT12 versus OPT17 after
+  integrated ABI7 admission passes. OPT13 remains an additional host-dispatched
+  GPU control; it must not replace the NET FPGA comparator.
+- Reuse accepted images; no new FPGA build is required for this comparison.
+  Keep the same aligned real/synthetic inputs and two independent programming
+  rounds per variant. Measure NET first accepted payload to FPGA verdict, with
+  reception/storage/forwarding/readiness/compute/poll/drain breakdowns where
+  instrumented. Exclude and separately report prequeue/compile/warmup setup.
+- Active preparation remains admission-only; its control trials are not the
+  matched performance campaign. Preserve its pinned plan and source snapshots.
+
+## OPT17 software error-drain candidate — 2026-11-10 11:54 CET
+
+- The suppressed-publication case remains an error/ownership-retention path,
+  not an accepted inference. A software-only supervisor recovery candidate now
+  passed unchanged real-wrapper RTL tests: after all GPU work and input writes
+  drain, a deliberately invalid NaN CVR4 payload with the matching full trial
+  stops the poller, drains its accepted read, accepts no verdict, and retains
+  busy/failed ownership. Zero/nonzero payloads and opposite data/CQ orderings pass.
+- Evidence under accepted review root `mailbox_error_drain_probe/finding.json`,
+  both testbenches and logs. No RTL changed and no FPGA programmed. Physical
+  cleanup is still unqualified; this source proof does not claim board safety.
+- Narrow runtime preconditions include CSR63=0 before recovery, poisoned result
+  marker before arm, suppressed GPU publication, all queued GPU work joined and
+  complete NET/HBM/GPU/readiness drain. After supervisor error publication,
+  require a new final-payload-completion tick and all remaining pinned-source
+  quiescence proofs before unmapping. Other failure classes retain quarantine.
+- Active implementation/admission preparation:
+  `experiment_queue/preparations/2026-11-10_105242_21adfe1e/`.
+  Plan `hls4ml/optimize/plans/2026-11-10_opt17_runtime_error_drain.md`.
+  Supersedes the first blocked scaffold (preserved, not submitted). It must
+  implement the actual missing ABI7 runtime, reuse passed source tests, then
+  queue physical qualification through the GPU worker. No FPGA builds authorized.
+- Shared queue coordinator reloaded as `coordinator_cc61d4bb` to apply maintained
+  notification fixes. Only the scheduler was restarted; preparation agents and
+  unrelated build controllers were preserved. ACTION REQUIRED applies to live
+  new outcome notifications. GPU worker remains booked through12:49:53 CET.
+
+## OPT17 reviews accepted; ABI7 admission preparation — 2026-11-10 11:47 CET
+
+- Both OPT17 terminal acceptance reviews passed using the existing artifacts.
+  Recovery root: `hls4ml/optimize/runs/opt17_review_recovery_2026-11-10_103043/`.
+  Its `artifact_manifest.json` is accepted and hash checked. Original attempts,
+  engines and logs were preserved. No synthesis, FIFO profiling or FPGA build ran.
+- Baseline image SHA256 `bc117a2c0afa8beac9c429584c97047c91c43a787ec0137cb23d0302ccbe199f`;
+  WNS +0.044 ns, WHS +0.009 ns. Placement image SHA256
+  `bef65d04a24178bb715a590c8d9cef2062c04e06e080666573c7abd95de3828c`;
+  WNS +0.021 ns, WHS +0.009 ns. Both app/user200, NET250, HBM350 MHz.
+- Original experiment state reconciled to `built_pending_benchmark`, both builds
+  accepted, board_validated false. Existing repair history remains preserved.
+- User requested locating/reusing ABI7 tests, otherwise running missing checks.
+  Existing GPU feasibility `finding.json` explicitly has
+  final_opt17_board_admission_passed=false. It used an earlier OPT12 shell path.
+  Matching RTL/GPU-mechanism evidence exists; final NET ABI7 runtime/admission does not.
+- Approved runtime/admission preparation queued:
+  `experiment_queue/preparations/2026-11-10_103528_29932524/`.
+  Plan: `hls4ml/optimize/plans/2026-11-10_opt17_integrated_admission.md`.
+  Only accepted-image job OPT17_ACCEPTED is permitted; no FPGA build. Pending
+  runtime source must pass preparation before automatic GPU-worker dispatch.
+- Preparation reproduced a concrete timeout fault case in the real wrapper:
+  GPU suppresses publication; after control timeout, poll requests increase
+  from1 to110 with busy=1, failed=1, poll_active=1. Evidence:
+  preparation work/evidence/suppressed_publication/xsim.log. There is no exposed
+  CSR cancel/drain handshake. This is not board validation and does not prove
+  a physical reset/unmap procedure safe. Do not bypass admission or claim the
+  runtime is ready. Check preparation decision for its final outcome.
+
+## Codex host handoff repaired — 2026-11-10
+
+- Shared NFS home lost `.codex/app-server-control/app-server-control.sock` while
+  the build-host managed daemon PID3089122 remained live. Native start spawned
+  another process, which failed binding the occupied host-local Unix socket.
+- Host-aware helper source: `tools/agent_host_handoff/codex_host_handoff.py`.
+  Installed at `/home/sdeheredia/.local/lib/codex-host-handoff.py`; shortcuts
+  `/home/sdeheredia/.local/bin/codex-up` and `codex-down`, aliases in `.bashrc`.
+- Up discovers the current user's local managed server via /proc socket identity,
+  atomically restores the shared public link and verifies the control handshake.
+  It reuses a healthy local daemon. Down retains native graceful-stop behavior.
+  No CODEX_HOME, sessions, credentials or configuration were relocated.
+- Six regressions passed. Actual `codex-up --check`, native daemon version and
+  agent command center all succeeded; test client exited, original daemon stayed
+  running. Native live-daemon stop was not tested because active sessions exist.
+- Existing shells: `source ~/.bashrc`, then `codex-up`. Wrapper files are on NFS
+  and discover the current host's endpoint independently. Backup:
+  `/home/sdeheredia/.local/state/codex-host-handoff/backups/20261110_114034/`.
+
+## Repaired NET benchmarks completed — 2026-11-10 11:20 CET
+
+- Corrected worker campaign `experiment_queue/experiments/2026-11-10_095716_net_gpu_repair_tty_20261110_026e02/`
+  completed all four OPT12/OPT13 sessions: two independent programs per variant,
+  4,800 measured trials + 1,520 admission calls each (9,600 measured total).
+- Repaired OPT13 image SHA256:
+  `079311a25911502455cb03c1d1fe6d6962ac51356f8fa444f03382455cba866a`.
+  Exact changing-input GPU-byte comparisons, FP32 parity, mailbox/stale-result
+  checks, request windows 1/4 and full drain passed in both programs. The old
+  zeros failure did not recur. Native four-byte-aligned scope only; odd-length
+  RoCE and the historical kernel fault remain separate limitations.
+- All sessions are eligible/safe; no quarantine remains. Final board is OPT12.
+  Kernel log after both GPU rounds contains no BUG/Oops/NULL-pointer/Call-Trace
+  matches. Full evidence: `experiment_queue/recovery_20261110_tty/benchmark_outcome.json`.
+- Automatic report initially mistook `native_collect/trials.jsonl` for a second
+  primary collection beside `03_collect/trials.jsonl`. Maintained report code now
+  selects the sole declared collect-stage request, validates its trials and
+  rejects duplicate canonical stages. New regression passed. No data recollected.
+- Regenerated nine-page report in
+  `hls4ml/optimize/reports/optimizations/2026-11-10_111957_net_gpu_repair_report_normalized_collection_1aea95d8/`.
+  New analysis engine and source identity are pinned in that folder; original
+  measurement engines, raw data and failed report folders remain unchanged.
+  Independent visual/numeric review was resumed; inspect queue state for outcome.
+- Worker remains available until original **12:49:53 CET** cutoff. The old failed
+  pilot is explicitly superseded. ACTION REQUIRED notification for OPT17's
+  separate acceptance-review recovery was delivered. No new FPGA build launched.
+
+## Benchmark worker terminal repair — 2026-11-10 11:01 CET
+
+- First queued OPT12/13 pilot failed before programming: detached `sudo -n`
+  needs a controlling terminal on this host. Cleanup quarantined the device
+  because a programming directory existed; no native collector had started.
+- Maintained NET adapter now runs the unchanged programming helper through
+  `/usr/bin/script --quiet --return --command ... /dev/null`. Exit codes,
+  ownership tokens and the independent watchdog remain effective.
+- Host boot changed from `2127c8b7-53a4-4e74-98f2-26df31493222` to
+  `3dd607d4-f674-4426-ac4b-e9c8fd0490de`. No old process, loaded Coyote driver,
+  or competing resource lease remained. Archived only the three matching old
+  quarantine markers with evidence in `experiment_queue/recovery_20261110_tty/`.
+- New experiment: `experiment_queue/experiments/2026-11-10_095716_net_gpu_repair_tty_20261110_026e02/`.
+  Reuses accepted OPT12 and repaired OPT13 images, preserves the scientific
+  contract, two programming rounds, 20 warmups + 200 repetitions, byte/parity/
+  timestamp/full-drain gates. Repair history carried forward (used revisions 2).
+- Worker reservation `2026-11-10_095736_e41b750b` resumes the existing booking;
+  hard deadline remains **12:49:53 CET**, cleanup begins 12:34:53 CET. No extension.
+  OPT12 programming succeeded and admission is running. Inspect live state for
+  final results; this entry does not claim completed measurements.
+- Notifications needing intervention use **ACTION REQUIRED:**. Routine progress
+  and automatically repairable failures remain ordinary messages. New engine
+  snapshots include this change; archived engines and logs remain untouched.
+- 46 orchestration tests passed; targeted terminal/notification regression 2/2.
+- Separate OPT17 blocker: RTL/build verification completed, but its frozen
+  build controller cannot start the terminal review: a 335,248-byte prompt
+  exceeds the per-argument OS limit. Maintained `buildctl.agent_prompt` now references the full state/invariant
+  manifests rather than embedding them in argv; targeted large-manifest test
+  passed. Build-host review recovery with a fresh engine is still needed; do not
+  alter sealed snapshots, consume an HDL repair, or rerun synthesis for this.
+
+## OPT17 submission and queue recovery — 2026-11-10 03:16 CET
+
+- Source preparation completed: 353 positive RTL frames and both negative controls,
+  903 source hashes verified. Snapshot submission initially omitted a pinned vendor
+ memlib.pyc; preserve that failed partial experiment as evidence. Copier fixed;
+ new experiment: `hls4ml/optimize/runs/experiment_queue/experiments/2026-11-10_021128_OPT17_NET_GPU_PREQUEUED_20261110_edba95/`.
+- Both OPT17_BASELINE/PLACEMENT are launched into validation under the shared
+ permits. Full synthesis/route acceptance remains pending; no board acceptance.
+- Ordinary queue lock contention previously exited coordinator/idle worker.
+ Shared scheduling locks now wait; singleton/device ownership locks stay exclusive.
+ GPU worker restarted and heartbeat confirmed, preserving the 07:51 CET reservation end.
+ An unexpired reservation cannot be extended by retrying bench start.
+- 14 campaign tests passed after repairs (plus 30 existing runner tests). Evidence:
+ `experiment_queue/validation/queue_recovery_20261110.json` and matching log.
+- OPT15 recovery accepted (image dd94dfc5d953c936ce682b47cbf7bef70536c45c339f48cdbe08eafb4a98a455);
+ OPT14 exhausted its repair budget with routed WNS -0.940 ns, no accepted image.
+ Existing three OPT13 physical jobs remain active and untouched.
+
+
+## Shared experiment queue and phone worker — 2026-11-10
+
+- New maintained interface: `hls4ml/optimize/orchestration/campaignctl.py`;
+  operating guide: `hls4ml/optimize/orchestration/CAMPAIGNS.md`.
+- Shared queue: `hls4ml/optimize/runs/experiment_queue/`. Coordinator is running
+  on hacc-build-03. Existing OPT13/HBM build owners and processes were not changed.
+- Phone workflow after manual booking: SSH to hacc-gpu-u55c-01, then
+  `bench start` (or `bench start --for 3h`), `bench status`, `bench stop`.
+  Launcher installed at `/home/sdeheredia/.local/bin/bench` on NFS home.
+  No booking/SSH automation; startup asserts the requested reservation is held.
+- Five hours is a HARD maximum, including idle/build waiting. Last15minutes are
+  cleanup. Independent local-disk watchdog TERM/KILLs only benchmark-owned
+  processes, including guardians. No deadline extension on repeated start.
+  Unproven drain retains quarantine; process death does not establish safe DMA.
+  No automatic reboot or driver reload recovery. Build server work continues.
+- OPT13 vs fresh OPT12 pilot is submitted as
+  `experiments/2026-11-10_014545_net_gpu_repair_pilot_9f35ce` beneath the queue.
+  It imports accepted OPT12 evidence and waits for the existing OPT13 portfolio
+  owner to finish. No benchmark launched on the build host. Real NET adapter
+  admission is still pending; offline replay passed2640 calibrated OPT12 trials.
+- OPT17 GPU feasibility handoff was read and source preparation is running as
+  `preparations/2026-11-10_014317_06530373`. Requested two builds are
+  OPT17_BASELINE and OPT17_PLACEMENT, same ABI7 functional source, app200/NET250/
+  HBM350MHz,4tool threads. These remain behind actual ABI7 RTL/source gates;
+  mechanism feasibility is not integrated hardware acceptance. The coordinator
+  submits the prepared bundle automatically after source validation, then every
+  build reruns its gates under buildctl. Existing builds are not interrupted.
+- For NEW work, submit self-contained campaign bundles. Managed builds share
+  existing six implementation permits and have no nested independent repair
+  budget. Three corrective revisions/candidate span builds and board failures;
+  imported history counts. Runtime/RTL/scientific contracts remain frozen.
+- Software verification: original30orchestrator tests plus12new campaign tests
+  passed; new tests cover queue claims, identity/hash gates, deadlines, detached
+  child termination, unrelated-process survival, repair revisions/budgets and
+  report generation. Hardware qualification requires the next booked-host run.
+- An imported-image-only pilot cannot automatically edit its absent HDL source:
+  source repair must supply a qualified recipe. The agent records this blocker
+  rather than inventing a source lineage or reusing defective attempt09.
+
+
+## OPT17 GPU-host feasibility passed — 2026-11-10 02:10 CET
+
+- GPU fork tested on **hacc-gpu-u55c-01**, MI210 GPU0 at03:00.0, ROCm7.2.0,
+  TensorFlow ROCm2.18.1. Shared handoff:
+  `hls4ml/optimize/runs/net_gpu_prequeued_20261110_0142/gpu_feasibility_20261110_0150/HANDOFF.md`;
+  machine-readable `finding.json` and parent `gpu_feasibility_handoff.json`.
+- **Actual unchanged R06 XLA+ConcreteFunction can be HIP-graph captured**:
+  23kernel nodes per tested shape, no host callbacks. Bounded GPU acquire wait
+  on fine-grained memory → captured graph → GPU publication works. No custom CNN.
+- Two8-request batches passed changing data/lengths0–60MiB, one reused input
+  buffer, CPU FP32 parity. Another two8-request batches completed while **all
+  runtime CPU threads were SIGSTOPed**; a CPU-only supervisor observed the
+  GPU-written result witness. API/kernel traces preserved.
+- Coyote DMA-BUF mapping passed. **12 real FPGA HBM→GPU deliveries** released
+  prequeued byte validation, R06 inference and publication, without a host GPU
+  fence/dispatch. All publications finished before terminal host synchronization.
+  Used existing OPT12 shell migration, no programming or application arm.
+  Physical tests prequeued N=1 at a time; GPU-emulated batches used N=8.
+- Native HIP stream wait works for8synthetic sequences, but its8-byte signal
+  allocation cannot export as DMA-BUF (HSA4100); choose bounded wait kernel on
+  exportable fine-grained GPU memory. Wrong sequence/length/bytes suppress results.
+- This passes **GPU mechanism feasibility**, not full build/board acceptance.
+  Build agent still owns new ABI7 RTL/source/ordering gates. Integrated NET
+  readiness writer, matching FPGA result polling and board admission remain.
+  Preserve existing odd-length RoCE limitation and unresolved driver cleanup
+  issue. Probe cleanup succeeded; kernel log access unavailable. No FPGA builds
+  launched by this fork; GPU processes finished and board lease released.
+
+## Prequeued NET GPU priority — 2026-11-10 (latest user direction)
+
+- Authorized new **OPT_17_NET_GPU_PREQUEUED**, reserved **ABI7**; not built and
+  GPU feasibility unproven. Plan/reservation:
+  `hls4ml/optimize/runs/net_gpu_prequeued_20261110_0142/`.
+- Target concurrency supersedes the three-OPT13 portfolio:2original OPT13
+  (BASELINE+PLACEMENT),2new OPT17,and2existing HBM; total6,4threads/job.
+  OPT13_PHYSICAL is to be deferred with evidence/checkpoints preserved.
+  **Scheduling change is pending:** current buildctl only has campaign-wide
+  pause/cancel; add a tested per-job defer before stopping the selected job.
+  Do not touch unrelated workers or leave a paused process holding a permit.
+- Hold expensive OPT17 builds until a GPU-host probe proves a complete finite
+  prequeued wait→actual R06 preprocessing/inference→publish sequence with no
+  per-request host dispatch/callback/sync. Placeholder compute is insufficient.
+  This build host has ROCm headers but no observed KFD/render device; use shared
+  GPU-host handoff. HIP stream-wait signal memory/P2P compatibility needs testing.
+- Base on corrected OPT13 source (all349 positive RTL frames passed); preserve
+  app/user200,NET250,HBM350MHz,model/tolerances,HBM storage,ring→GPU,polling,
+  existing timestamps. Sequence/length/slot0 descriptor; one request in flight;
+  prove ordering and safe reuse. RoCE odd lengths remain unqualified.
+- Paper scope: finite **prequeued GPU execution**, not indefinite service or
+  whole-benchmark CPU elimination; sender/NIC credits may still be host-driven.
+  Record batch N, preparation cost, host activity and separate clock domains.
+  Existing host-dispatched R06 is a distinct baseline. No paper edits yet.
+
+## OPT_13 board-admission repair portfolio — 2026-11-10
+
+- User authorized priority OPT13 repair using extra slots, with existing OPT14/15
+  left running. New buildctl campaign:
+  `hls4ml/optimize/runs/opt13_priority_repair_20261110_0122/` (current).
+  Plan: `hls4ml/optimize/plans/2026-11-10_opt13_priority_repair.md`.
+- Preparation/evidence:
+  `hls4ml/optimize/runs/opt13_priority_preparation_20261110_0105/`;
+  maintained adapter/regression: `build_campaign/opt13_repair/`.
+- Parent accepted OPT13 attempt09; unchanged shell/static/project cache attempt08.
+  All776 original source files match both ancestors. One changed source:
+  `hw/src/hdl/network_base.svh`. Gate GPU and network descriptors during
+  start_frame so the non-cleared arbiter cannot accept uncounted transactions.
+  Payload ingress explicitly uses the same condition; ring already gates clear.
+  No arbiter reset, model/poller/timestamp/ABI/clock change.
+- XSim2024.2 integrated actual-wrapper/native-interface regression passes66frames:
+  zero/nonzero transitions, changing lengths/data,64KiB boundaries,windows1/4,
+  independent output stalls, delayed accepted-request acknowledgements, stale
+  ready mailbox, exact addresses/lengths/payloads, drain and idle reset/rearm.
+  Original RTL fails the same regression. Original supplied reproducer gives
+  2issued/1counted, repaired1issued/1counted. Full board root cause still unproven.
+- Initial0115campaign stopped after successful user synthesis because adapter
+  matched an echoed Tcl CERR handler. Corrected anchored error parser; regression
+  checks actual errors still fail. Fresh0122continuation reuses the verified new
+  user DCP; no HDL change, no physical attempt consumed, no synthesis repeated.
+  Evidence/diagnosis: preparation/adapter_repair_journal.json. The old source,
+  checkpoint, logs and failed controller state remain preserved.
+- Additional post-launch transfer tests pass283 addressed GPU/HBM
+  memory frames (plus original66boundary frames), with poison,20empty→all255,
+  high48-bit addresses,2MiB boundary crossings,1MiB and ring wraparound,
+  sender64KiB chunking,windows1/4 and independent stalls. Fault injection drops
+  a GPU write and correctly rejects byte0=00 instead offf before publication.
+  Large60MiB/max128MiB-minus64B tests also pass, followed by small-frame rearm. See transfer_validation.json.
+  These are RTL/external-memory-model tests, not physical DMA/GPU visibility.
+- At01:37CET all three physical jobs started in current0122campaign; frontend
+  synthesis/link accepted (not a bitstream). Ntfy launch/monitor notifications
+  delivered. Shared permits0/3/4; original HBM controller retains its own jobs.
+  Physical source identity is identical across all three; only implementation
+  strategy differs. ETA4–7h after physical launch, subject to routed timing.
+- Pipeline: OPT13_FRONTEND resynthesizes only the repaired user wrapper and links
+  cached platform; three dependent lanes BASELINE/PHYSICAL/PLACEMENT then route
+  simultaneously. Each keeps Ethernet padding-control replication. Newcontroller
+  cap3, shared cap6, fourthreads/job; no independent retry trees. One further
+  targeted physical correction remains reserved if needed after evidence review.
+- `buildctl add --max-repairs N` now supports bounded portfolio jobs (default3,
+  zero=single attempt); existing running controllers/jobs not modified.20offline
+  orchestrator tests pass including no-retry candidate and default-three-repair tests.
+- Keep clocks app/user200MHz,network250MHz,HBM350MHz; ABI5 and R06 FP32 XLA+
+  cached ConcreteFunction. Native RoCE odd logical lengths still unqualified.
+  Kernel cleanup fault remains separate/unresolved. No FPGA programming here;
+  changing-input byte/parity/mailbox/full-drain admission required before timings.
+
+## Build interruption investigation — 2026-11-10
+
+- **New evidence supersedes the earlier unknown-host-interruption summary for
+  November 9:** `last -x reboot shutdown` on hacc-build-03 records shutdown at
+  **2026-11-09 06:57 CET** and boot at **07:04 CET**. User journal from the prior
+  boot records user-session shutdown at **06:56:56**. Kernel changed from
+  5.15.0-202 to 5.15.0-203; current boot ID45a47823-fdc1-427a-bffa-f5a34607c9c0.
+  The reboot explains loss of any surviving tmux/controllers/workers. Exact
+  individual process stop times and the shutdown initiator remain unverified.
+- Do not treat the06:36 last controller heartbeat as the process-death time:
+  OPT14 attempt04 `validation/pixels.log` reports158 passing cases and has
+  mtime06:39:44.779. The old status remained in validation without periodic
+  heartbeat; OPT15 pixel log remained empty. These are not routed HDL failures.
+- Maintenance attribution is **unproven**. Another shutdown/boot occurred at
+  the same06:57/07:04 Monday window onNov2. A daily05:45 unattended-upgrade timer
+  exists, but visible APT automatic reboot isfalse and cron reboot isdisabled.
+  Kernel203 was installedNov7. Root-only service script/system journal require
+  credentials unavailable in this session; do not claim automatic updates or
+  OOM as the confirmed termination initiator.
+- The separate **Nov8 06:54:03** interruption occurred on hacc-gpu-u55c-01,
+  confirmed by its original buildctl host binding. OPT14/15/16 synthesis logs
+  end with make `Terminated` within36ms, without normal runner exits. Exact
+  trigger remains unknown; do not attribute it to the Nov9 build-host reboot.
+  Short/FQDN SSH attempts currently fail host-key verification; trust was not
+  bypassed. Earlier Vivado samples reported about400GiB free memory, but those
+  samples precede termination and do not rule out later OOM.
+- Genuine timing failures remain separate: OPT14 attempt03 WNS-0.092ns in
+  HBM450 read-adapter control; OPT15 attempt03 WNS-0.234ns in wide reader-window
+  arithmetic plus a separate HBM adapter path. OPT13 attempt08 met routed timing
+  but failed an overly specific clock-name checker; attempt09 fixed the audit
+  and accepted the same routed design. Its later board-admission request-count
+  defect is a separate functional problem requiring a new hardware image.
+
+## Repeatable future experiments — implemented 2026-11-10
+
+- Use `hls4ml/optimize/orchestration/benchctl.py` for **future** experiment
+  definitions and measurements. Guide: `orchestration/BENCHMARKS.md`; YAML and
+  device-free adapter example: `orchestration/examples/simulated.yaml`.
+- User chose YAML + adapter, explicit start on the booked host followed by
+  automatic analysis/reporting, and **stop-and-notify on every failure**.
+  No automatic benchmark retry or code repair. Build repair stays in buildctl.
+- Commands: prepare, run, status, resume, repeat, derive, report, notify.
+  Repeat freezes the same definition/adapter/framework into a fresh dated run;
+  derive records a new revision and definition diff. No old campaigns migrated.
+- Accepted build manifests pin image hashes; adapters provide real-device
+  identity, admission, collection, score/event validation and safe cleanup.
+  Default protocol: two reversed programming rounds,20warmups+200measurements.
+  Partial failed sessions remain excluded; explicit resume repeats the whole
+  interrupted programming session and keeps completed session evidence intact.
+- Detached session guardians hold the shared device lease. Unsafe cleanup keeps
+  the lease until explicit recovery; a persistent quarantine marker also blocks
+  other benchctl runs. Legacy tools do not understand that marker. No automatic
+  reboot recovery or remote scheduling; use the existing shared board lease.
+- Reports include CSV/JSON, PDF, titled PNG/SVG/PDF, latency/speedup/session and
+  distribution figures plus optional metric/resource/timeline recipes. Numerical
+  checks and visual-review status are separate; visual review remains pending.
+- Use `ml_baseline/.venv/bin/python` (PyYAML/NumPy/Matplotlib). No ReportLab
+  dependency. Simulated execution/recovery tests passed; real-device integration
+  awaits a future experiment-specific adapter. No FPGA/GPU actions were performed.
+
+## Build orchestration — latest instruction, 2026-11-09
+
+- Use `hls4ml/optimize/orchestration/buildctl.py` for all future launches,
+  monitoring, bounded repairs and acceptance. Do not restart the legacy reader
+  monitors or networking priority scheduler alongside it.
+- New reader recovery campaign is recorded in
+  `hls4ml/optimize/runs/hbm_reader_recovery_20261108/orchestrator_handoff.json`.
+  Fresh host-bound source-only templates; six concurrent jobs maximum and four
+  Vivado threads per job. Existing accepted images and old attempts remain intact.
+- OPT14/15 attempt_04 validators disappeared during an execution interruption
+  after 06:36 CET on November 9. No new hardware work or image was produced.
+  Exact external initiator is unknown. Old running states were reconciled;
+  these are not observed HDL failures.
+- Recovered repairs retain original history: one corrective opportunity used,
+  two remaining. OPT14 physical continuation reuses its routed checkpoint;
+  OPT15 user synthesis tests bounded reader-window arithmetic against original
+  RTL cycle by cycle. Reuse verified HLS/IP/component caches, no FIFO profiling.
+- Immutable acceptance: OPT6 CNN/weights/RFs/FIFOs, preprocessing, ABI6,
+  application250/HBM450MHz, one card stream, cache orders10/9 and original
+  validation/verification plus strengthened OPT15 differential tests.
+- Production networking OPT12/13, fallback diagnostic, stock RDMA control and
+  reader OPT16 are already build-accepted. Native application-HBM networking
+  control remains unresolved at native clocks. All new images need board checks.
+- First buildctl registration was stopped before hardware dispatch because a
+  preflight import added Python bytecode to sealed templates. Its evidence is
+  preserved; clean registration uses unchanged source-only inputs. Disable
+  bytecode writes for any future preflight import into registered templates.
 
 ## Networking priority — latest user instruction, 2026-11-08
 
@@ -978,3 +1778,305 @@
 - 19,200 primary measurements, 33,600 measured calls including diagnostics; eight real + four established synthetic inputs. Two reversed independent process sessions, each20warmups +200measurements/cell, balanced pooling. Cold medians vary by up to **14.1%** across sessions; retain session identity, no proven physical cause. Separate stage diagnostics are not additive fused-total components.
 - Native INT8 conversion retained separately under campaign `int8_conversion/`:26/26 verdict agreement, but five clipped scores and maximum absolute score error18.237. Authoritative `review.json` says `diagnostic_only`; no native INT8 latency is claimed. Earlier rounding-sensitive preprocessing attempt was rejected, replaced with exact float32 normalization LUT, and both models passed26-case admission.
 - Historical HBM comparison is appendix context only: different host/timing origins/arithmetic. No FPGA/GPU activity or build/network campaign changes were required. See report `REVIEW.md`, machine `data/review.json` and campaign `package_manifest.json` for evidence and provenance.
+
+## NET benchmarks and OPT16 follow-up on GPU host — 2026-11-10
+
+- Active benchmark fork: `hls4ml/optimize/runs/net_benchmark_20261109_235616/`.
+  Check `schedule_status.json`, `status.json`, individual stage statuses and final
+  `net_summary.json`/`opt16_summary.json`; this entry initially records work in
+  progress. Do not start a competing board campaign.
+- Device2 U55C `81:00.0` / `XFL13BA4HVZYA`, GPU0 MI210 `03:00.0`, sender
+  ConnectX-5 `data1`/`mlx5_0` on CPU2. The benchmark controller owns the shared
+  `gpu_fp32_20261018/board_device.lock`; its children inherit the lease FD.
+- New runtime and gated benchmark schedule: `build_campaign/net/`. The new
+  build orchestrator remains build-only; no FPGA builds launched by this fork.
+  Runtime uses ordinary libibverbs RC WRITE, UDP4791, discovered IPv4 RoCEv2
+  GID3, 4096-byte RDMA MTU, four 64KiB downstream-consumption credits (CSR55),
+  actual Coyote QPN>=2 and separate NIC CQ bounds. No NIC/fabric policy changes.
+- **Physical NIC→FPGA→HBM validated:** diagnostic attempt09 passed 28 transfers,
+  lengths1..128MiB−64B, one/four outstanding chunks, exact raw bytes, protection
+  beyond the private final64B word. FPGA RoCE RX/TX counters increased; initial
+  probes showed no PSN drops/retransmissions. NIC loopback is no longer the only
+  network evidence. Preserve diagnostic_full_01/02 failures as well as _03 pass.
+- **Important native RoCE tail limitation:** a1-byte WRITE exposes4 valid bytes
+  at the application ingress; padded-byte counters differ from the logical RETH
+  length. Also the native card store owns a complete final64B word; bytes within
+  its private padded tail may change, so the protected guard starts at the next
+  word. Primary report inputs are all4B aligned. Seven odd-length production
+  admission cases remain unqualified; do not claim full26-case/520-call NET
+  admission. The declared aligned admission is19cases×20=380calls per round.
+  Production RTL currently counts tkeep bytes against raw length; a firmware
+  repair to trim/count wire padding may be needed. No repair image built here.
+- Accepted NET images: OPT12 attempt07 SHA
+  `1dcce96f9a5e02d06b51943718cc16b0cb24094003c94e5e953a5e1dbe042181`,
+  OPT13 attempt09 SHA
+  `28dd8968dd71188e61e26b64a3f65cec28c607e443340a997dfdd45c0b6427b2`.
+  **Application200MHz, network250MHz, HBM350MHz**; use5ns application ticks.
+  NET primary scope is first accepted application payload→FPGA verdict, separate
+  reception/HBM-store completion and sender-clock observations. Exclude file,
+  allocation/QP setup and R06 compilation/warmup; GPU R06 remains XLA + cached
+  ConcreteFunction FP32 with autonomous FPGA mailbox polling.
+- OPT12 first programming round passed380-call aligned admission, then2400
+  primary measurements (12inputs×200, plus20warmups each);132 calibration blocks
+  passed against5ns. Subsequent NET order is13A→13B→12B, independently programming
+  each round. Preserve source/runtime snapshots and all per-round evidence.
+- User additionally requested OPT16 benchmarking **after NET**. Accepted reader
+  image: `hbm_reader_recovery_20261108/OPT_16_HBM_GATHER_OUTSTANDING128/attempt_03`,
+  SHA `8c26c5d942c048efe3dfd17536cac060037f10ca6e33bc6ca0db1db8b8f66e3c`.
+  Two independent programming rounds, windows32/64/128 (reverse order inB), full
+  520-call admission/config/round and12 standard inputs×200 measured/config/round.
+  Existing reader collector/runtime and parity/counter gates reused. OPT16 scope
+  remains HBM-resident accepted-arm→verdict at250MHz; do not pool NET timing with
+  it or silently substitute a host-fed control. No fresh OPT10/11 control requested.
+- Durable tmux: `net_benchmark_controller`, `net_benchmark_schedule`, filtered
+  `net_benchmark_hw_server`. Stage/failure/final ntfy topic unchanged. Schedule
+  stops enqueueing on failure; live-DMA error paths retain mappings for supervised
+  drain/reset. Planned final board state is accepted OPT12.
+
+### NET GPU admission / host reboot update — 2026-11-10 00:19 CET
+
+- Overrides earlier optimistic scheduling notes: OPT13 changing-input admission
+  FAILED after20zero-input calls; next64B input255 read back as GPU zeros despite
+  application completion counters. Only isolated smoke64×3 passed. No GPU
+  primary measurements accepted. Later stages were stopped automatically.
+- Suspected production RTL issue: GPU request arbitration is allowed while
+  start_frame clears bookkeeping; a request may escape counting and remain
+  queued. Needs actual integrated RTL reproduction before claiming root cause.
+- Existing static JTAG VIO reset successfully stopped polling before held-memory
+  cleanup. Native Coyote cleanup then generated a kernel null-pointer fault in
+  tlb_put_user_pages_ctid. Normal rmmod fails because module remains in use;
+  failed process190299 has residual zombie/thread state. Kernel log preserved.
+- **User explicitly said Reboot.** Campaign state and exact resume instructions:
+  `net_benchmark_20261109_235616/RESUME_AFTER_REBOOT.md`, reboot_state.json.
+  No GPU rerun until the rejected byte gate is explained. Continue unaffected
+  OPT12B and OPT16 after host recovery; do not blindly restart the old scheduler.
+
+### Post-reboot recovery and confirmed OPT13 RTL defect — 2026-11-10
+
+- Reboot succeeded; new boot ID `2127c8b7-53a4-4e74-98f2-26df31493222`.
+  Old driver/process fault cleared. Isolated recovery queue:
+  `net_benchmark_20261109_235616/recovery_20261110_0033/`. Reuses completed
+  OPT12A; runs OPT12B, then OPT16 windows32/64/128 in two programming rounds.
+  Original queue and rejected GPU evidence preserved. No OPT13 timing admitted.
+- Actual accepted OPT13 wrapper RTL simulation reproduces **two GPU write
+  descriptors for one64B frame, while gpu_requests counts one**. The request
+  arbiter accepts a descriptor during start_frame counter clearing. Isolated
+  `!start_frame` guard yields one issued/one counted descriptor. Evidence, source
+  hashes, testbench, logs and candidate patch under `gpu_arm_rtl_reproduction/`
+  in the benchmark run. This proves the RTL discrepancy; the full board failure
+  mechanism and kernel cleanup fault remain separately unproven. No image built.
+- New benchmark orchestration support appeared in `orchestration/benchctl.py`
+  during recovery. Its documentation excludes migrating historical campaigns.
+  Existing benchmark recovery retains its exclusive lease/controller; future
+  independent experiments should use benchctl with a validated real adapter.
+
+### NET / OPT16 benchmarks completed with qualifications — 2026-11-10
+
+- Definitive result: `net_benchmark_20261109_235616/campaign_outcome.json`;
+  the original failed GPU scheduler and its logs remain preserved.
+- OPT12: two independent programs, 760 aligned admission calls, 4,800 measured
+  primary trials; all passed. Max per-input round drift0.01655%. Real medians
+  1.392–5.924ms, timed first accepted application payload to FPGA verdict.
+- OPT16: windows32/64/128, two independent programming rounds, 3,120 admission
+  calls and14,400 measured trials; all passed. Max round drift2.19275%. Raising
+  outstanding capacity did not materially improve latency (within first round,
+  differences <0.03%). `opt16_analysis/` and `opt16_summary.json` retain counters.
+- OPT13 remains rejected by GPU byte admission; no accepted primary timing.
+  The actual RTL request-accounting defect and isolated guard reproduction are
+  saved; a repaired hardware image is still needed. Seven odd-length NET
+  production cases also remain unqualified. No new FPGA builds launched here.
+- Restored accepted OPT12, passed three smoke calls, released the shared board
+  lease. No new Coyote kernel errors observed after reboot. Offline analyzer
+  import-name collision repaired; no measurement recollection was necessary.
+- User requested a full comparison report. New9-page report +8 titled standalone
+  figures: `reports/optimizations/2026-11-10_net_fpga_hbm_gpu_comparison/` under
+  `hls4ml/optimize`. Compares freshNET12 to historical HBM10 and HBM GPU11, with
+  OPT16 appendix. All12input hashes match. Distinct timing origins/clocks and
+  historical OPT10's9.825% programming variation are explicit. Prior reports
+  preserved; all9pages visually reviewed and automated evidence checks passed.
+
+## Build / benchmark dashboard — 2026-11-11
+
+- User requested a single-user UI for both sides, including historical builds,
+  measurements/reports and public agent activity. Implemented in maintained
+  `hls4ml/optimize/orchestration/dashboard.py`, `dashboard_data.py`,
+  `campaign_actions.py`, and `dashboard_static/`; entrypoint is `bench ui`.
+- Runs on build-host loopback port 8765. User opens its private URL through
+  `ssh -N -L 8765:127.0.0.1:8765 sdeheredia@hacc-build-03`. Token/process/log are
+  user-only under `/tmp/coyote-dashboard-UID/`. No root installation or public
+  endpoint. `bench ui --stop` stops only the UI; `--read-only` disables writes.
+- Shows Builds/Benchmarks, active/history, attempts, report PDFs/figures/data,
+  worker stage/booking/heartbeat and separate agent messages/commands/decisions.
+  Report acceptance, build acceptance and device validation remain separate.
+  Early native failure must override optimistic stage labels: a guardian can
+  remain alive in `collect` while a failed task retains mappings.
+- Controls: audited pause/resume dispatch, campaign retry and total retry-limit
+  increase, with optimistic version checks and queue lock. Preserve used counts,
+  failed attempts, frozen sources, leases, quarantine and all scientific gates.
+  No arbitrary commands, worker renewal, reset, process killing or agent chat.
+  Standalone build budgets cannot be safely edited behind an in-memory controller.
+- Reads live NFS state without adopting/restarting campaigns. Historical unknown
+  formats are read-only. Discovery is bounded; no generated work-tree crawl.
+  See `orchestration/CAMPAIGNS.md` for access, limits and maintenance. Dashboard
+  Python changes require restarting only the UI, not the campaign coordinator.
+## Two-host autonomous agents — 2026-11-11
+
+- Control-lifecycle follow-up: task timeout formerly wrote booking-wide STOP, and
+  watchdog worker-exit handling shut down the diagnostic agent too. Maintained
+  timeout handling now requests task-only cleanup. New watchdogs allow three
+  control restarts within the same deadline, with a control-only dispatch fence
+  until failed tasks have matching safety receipts. Explicit stop/expiry still
+  terminate owned work. Restart counts carry across same-booking recovery.
+- `bench recover` can detach a local, bounded waiter while an old watchdog retires;
+  it resumes maintained control after actual terminal evidence, without clearing
+  quarantine or extending either wall/monotonic deadline. If the GPU channel is
+  already stopped and SSH is unavailable, the initial command must run there once.
+- GPU-host diagnosis obtained actual VIO IP/MAC mismatches, strengthening the
+  missing post-reset network restoration diagnosis. Revision004 runtime correction
+  is prepared; post-DMA safety remains unproven. The GPU agent queued a separate
+  passive CSR diagnostic, `diagnose_5e69961c5ae9a2e8809d`, with 14 source tests.
+
+- User approved a GPU-local reasoning agent owning the benchmark loop: diagnose,
+  source-test, repair runtime/host code and restart through existing gates. Only
+  new FPGA-image work is forwarded to the build agent. No build-side approval for
+  routine GPU runtime repairs; build agent remains persistent and handles reports.
+- Maintained `hls4ml/optimize/orchestration/campaign_agents.py` supplies NFS inboxes,
+  public conversation events, bounded turns, GPU repair begin/publish and scoped
+  recovery polling. `bench agents start` attaches to an existing booking; future
+  `bench start` starts worker and agent. `bench tell --agent gpu '...'` sends orders;
+  `bench logs --agent gpu --follow` streams messages/tools. Dashboard conversations
+  now support sending authenticated, audited orders (the earlier view-only plan
+  is superseded). Existing booking/deadline, scientific and safety gates remain.
+- Agent turns use `codex exec --ephemeral` with explicit conversation context and
+  host-local SQLite/log directories under `/tmp/coyote-agents-UID/`; do not share
+  writable Codex runtime databases between hosts. NFS remains the durable record.
+- Cleanup failure is automatic investigation/recovery work, not itself a user
+  action. Keep quarantine until a matching receipt proves safe recovery. Actual
+  reservation expiry, unavailable credentials, exhausted authorized budgets or
+  a necessary reboot can still require the user. Never promise arbitrary recovery.
+- Found a stale-receipt bug: an old successful pre-open recovery could clear the
+  current post-DMA `recovery_required` flag. Now require matching failed-attempt
+  identity and preserve predecessor episode/budget history separately.
+- Current OPT17 revision003 passed changing-input checks then failed first main
+  warmup after reset (NIC retry, zero successful completions). Source diagnosis:
+  reset omitted FPGA IP/MAC restoration; driver IP is cached. Actual post-reset
+  addressing/QP evidence remains required; not proven hardware causality.
+- Migration preserves the already-running revision003 legacy repair (fifth of six
+  authorized corrections), device tasks and builds. GPU agent must not race it.
+  Current campaign is explicitly GPU-owned through `agent_policy.json`.
+- A current worker uses an immutable old engine. One initial `bench agents start`
+  on the GPU host is needed when remote SSH is unavailable. Do not bypass SSH host
+  verification to attach it. Never claim GPU startup/benchmark success from only
+  build-host tests or a queued instruction.
+- Recovery lifecycle update (2026-11-11): task timeout now stops the task only;
+  the maintained watchdog permits three control restarts within the same booking.
+  Legacy `bench recover` can detach a bounded waiter for the old watchdog. If the
+  user has booked more time, `bench recover --for 2h` explicitly declares two hours
+  from invocation, including waiting. Replacement control retains unsafe prior
+  tasks and quarantine; it cannot dispatch measurements until matching recovery
+  receipts exist. This is not a server reservation or proof of device drain.
+- Snapshot engines now resolve the actual repository root for agent working
+  directories instead of treating the reservation tree as the project workspace.
+- 2026-11-11: user authorized controlled full accepted OPT17 reprogramming now,
+  and prefers full reprogramming after ordinary FPGA cleanup fails in future.
+  Use the booked GPU agent, sealed recovery queue, exact image/device identity,
+  coordinated driver/PCIe lifecycle and matching post-recovery receipt. Partial
+  reconfiguration and VIO reset do not provide equivalent XDMA coverage. Full
+  programming cancels FPGA-local state but is not alone evidence of external
+  transaction, GPU or OS cleanup. No automatic reboot, forced unload or new build.
+  Current authorization: experiment_queue/experiments/
+  2026-11-10_130442_OPT12_OPT17_NET_PROVISIONAL_20261110_a10069/authorizations/
+  2026-11-11_full_reprogram_recovery.json under hls4ml/optimize/runs/.
+  GPU order d646c3594d4a43be49284e5faf3216e8 requests execution then revision004
+  admission; it is queued, not evidence that programming or recovery succeeded.
+- Notification policy (2026-11-11): user reported repeated "GPU-host inspect
+  completed" and "Queued passive GPU diagnostics" alerts. ntfy history showed
+  distinct diagnostic events, each delivered once, sometimes completion before
+  queueing due to unsorted outbox iteration. These routine templates are now
+  activity-log only, with suppression receipts preserved. Failures, recovery
+  outcomes, milestones and ACTION REQUIRED stay enabled. campaign_notifications.py
+  owns notify.lock on the build host, applying maintained delivery policy to old
+  engine outboxes without restarting GPU work. Its supervisor restarts the sender;
+  shared health is experiment_queue/notification_dispatcher/status.json.
+- 2026-11-11: user explicitly adopted an iterative execution policy across builds
+  and benchmarks, including the current OPT12/OPT17 campaign. Basic checks and a
+  short changing-input correctness smoke precede measurements; investigate actual
+  failures, repair within the budget and retry. Separate GPU-only qualification,
+  exhaustive admission, HIP traces/protocol proofs, postcollection qualification
+  and independent success reviews are deferred rather than mandatory gates.
+  Preserve existing numerical tolerances, ordinary per-trial completion checks,
+  booking/ownership and practical cleanup. This supersedes older mandatory-review
+  and exhaustive-preflight policy. Full accepted-image reprogramming remains the
+  preferred recovery after ordinary cleanup fails.
+- Maintained orchestration defaults new definitions to execution_policy=iterative;
+  old sealed definitions retain strict behavior. campaign_policy.py migrates the
+  idle current campaign in a fresh revision, without changing accepted FPGA images,
+  workload/model/metric contracts, provisional labels or the 5/20 repair history.
+  No new FPGA build is required for this runtime/policy migration.
+- Migration activated in OPT12/OPT17 revision005 on 2026-11-11: preserved revision004
+  and root engine/contract seals; added a separately sealed policy engine and only
+  four adapter-file changes. Coordinator replacement is
+  experiment_queue/coordinator_iterative_20261111_0232 (directory label; actual
+  launch timestamp is in intent.json). GPU workers and existing builds were not
+  restarted. Recovery remains tied to failed revision003 attempt_54466f49;
+  policy migration alone does not establish device recovery or benchmark success.
+- Repeated reboot alerts (2026-11-11) came from separate old mailbox turns, not
+  repeated HTTP delivery. Old needs_user work revived on campaign-state changes
+  and oldest-first user scheduling delayed newer corrections. Maintained agent
+  scheduling now prioritizes newest user orders and includes their context even
+  when command logs crowd the conversation. Explicit supersession receipts retire
+  old reboot requests without interrupting active turns or changing device state.
+  GPU event894 reports preparation of buffer-retaining full-image programming;
+  this is work in progress, not proof that programming or recovery succeeded.
+- 2026-11-11 notification follow-up: old status was being emitted under fresh
+  agent-turn keys, including repeated build-side evidence acknowledgements.
+  campaign_common delivery now uses notification_policy.py: routine agent-turn
+  summaries are activity-only; superseded/obsolete turn requests are suppressed;
+  equivalent reboot approval requests across both agents deduplicate per failed
+  attempt episode. Unknown action requests require exact text equality. Dedicated
+  lifecycle events (including genuinely new failed recovery attempts) still send.
+  Sender policy_version=2 is active under the existing supervisor; GPU workers,
+  device work and builds were not restarted. Earlier delivered phone notifications
+  cannot be recalled. Tests cover distinct episodes/actions and preserved failures.
+- Maintained agent dependency signatures now ignore bookkeeping fields, and
+  prompts request done for routine acknowledgements. Existing frozen controllers
+  retain their imports until upgraded; the central sender filtering already covers
+  their events, so this does not depend on restarting the active GPU agent.
+- Recovery-alert follow-up: identical generic "did not establish scoped quiescence"
+  alerts at 02:34 and 02:41 CET hid different receipt errors (missing current
+  kernel_log versus PCI transaction remains pending). Sender policy_version=3
+  includes actual receipt error, recovery stage, task ID and event time. Identical
+  error/stage retries for the same original failed benchmark attempt are activity-
+  only; a changed cause or new original incident notifies again. Recovery queue
+  acknowledgements are activity-only; completion and user-action alerts remain.
+  No recovery receipts, device guards or benchmark sources were changed by this fix.
+- 2026-11-11 controller crash loop: failure observation used the absolute task
+  path as request_id, exceeding the 200-character API limit. This crashed both
+  the shared coordinator and GPU controller; the legacy worker relaunched GPU
+  controllers about every two seconds. Internal failure IDs now hash the path.
+  Maintained controller startup has 30-second backoff and a three-rapid-exit cap;
+  explicit bench recover/bench agents start resumes after a source repair.
+  Per-role autostart switches preserve build-side control while legacy global
+  autostart stays disabled, preventing the old GPU worker from launching its
+  defective snapshot. GPU bootstrap must use maintained `bench recover` locally;
+  build-host SSH still fails host-key verification. No booking extension implied.
+  Focused controller/recovery regressions: 23 passed.
+
+- 2026-11-11: validated OPT12/OPT17 NET repeat revision008 completed all four
+  sessions, 9,600 measured trials; short changing-input/numerical/byte acquisition
+  checks passed and cleanup passed. Scientific labels remain provisional pending
+  the broader ordering argument. User authorized a separate ordering verification
+  follow-up, not a new FPGA build or benchmark gate. NFS orders: GPU
+  b0483889879ad2dadf496f97c4f2549e and build
+  6e824bf4807fd0ad48bd9baf20ff166e. User started a GPU booking; reservation
+  2026-11-11_151220_28c7bdb3 expires 18:12 CET. Do not infer future extensions.
+  Build-side finding: agents/build/inbox/6e824bf4807fd0ad48bd9baf20ff166e/turns/001/
+  ordering_finding.json within experiment_queue. Distinguish application sequence,
+  emitted PCIe ordering and external-DMA/GPU visibility; stress tests alone are
+  not universal proof. GPU agent owns device checks within the booked worker.
+- Polished validated NET report: hls4ml/optimize/reports/optimizations/
+  2026-11-11_net_validated_presentation/net_validated_benchmarks.pdf. Preserves
+  prior reports; reuses archived HBM layout, eight standalone figures, eleven
+  pages. Source/statistic review passed 864 checks against 9,600 measured trials;
+  all pages rendered and visually reviewed. Report generation must preserve
+  scientific labels and distinguish actual validation from waived/deferred checks.

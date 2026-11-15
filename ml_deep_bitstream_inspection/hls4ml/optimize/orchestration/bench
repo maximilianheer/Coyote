@@ -1,0 +1,6 @@
+#!/bin/sh
+# Installed as a symlink in ~/.local/bin; resolve the shared repository once.
+SCRIPT=$(readlink -f "$0")
+DIR=$(dirname "$SCRIPT")
+REPO=$(dirname "$(dirname "$(dirname "$DIR")")")
+exec "$REPO/ml_baseline/.venv/bin/python" "$DIR/campaign_worker.py" "$@"

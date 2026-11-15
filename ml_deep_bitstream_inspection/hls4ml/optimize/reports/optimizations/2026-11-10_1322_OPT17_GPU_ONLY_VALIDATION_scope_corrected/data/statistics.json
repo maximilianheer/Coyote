@@ -1,0 +1,26 @@
+[
+  {
+    "variant": "OPT17_GPU_VALIDATION",
+    "input": "validation_suite",
+    "metric": "validation_wall_seconds",
+    "round": "1",
+    "count": 1,
+    "median": 72.274810088,
+    "p95": 72.274810088,
+    "min": 72.274810088,
+    "max": 72.274810088,
+    "unit": "s"
+  },
+  {
+    "variant": "OPT17_GPU_VALIDATION",
+    "input": "validation_suite",
+    "metric": "validation_wall_seconds",
+    "round": "pooled",
+    "count": 1,
+    "median": 72.274810088,
+    "p95": 72.274810088,
+    "min": 72.274810088,
+    "max": 72.274810088,
+    "unit": "s"
+  }
+]

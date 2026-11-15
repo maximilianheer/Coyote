@@ -1,0 +1,26 @@
+[
+  {
+    "trial_id": "attempt_ca167d66:gpu_correctness_suite",
+    "variant": "OPT17_GPU_VALIDATION",
+    "input": "validation_suite",
+    "input_sha256": "aa0b6d6ac44d9ca0b8b4edd0f18f9a65e33bd75bdd3fb62fb9c504608c10dbe8",
+    "round": 1,
+    "attempt": "attempt_ca167d66",
+    "warmup": false,
+    "valid": true,
+    "captured_wall_time_ns": 1794312539671740373,
+    "metrics": {
+      "validation_wall_seconds": 72.274810088
+    },
+    "raw": {
+      "scope": "Compilation and full GPU correctness suite; NOT inference latency",
+      "gpu_gate": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/experiment_queue/experiments/2026-11-10_120703_OPT17_GPU_ONLY_VALIDATION_20261110_1306_de6005/revisions/000/measurements/2026-11-10_130720_OPT17_GPU_ONLY_VALIDATION_9b8041e7/sessions/round_01_OPT17_GPU_VALIDATION/attempt_ca167d66/gpu_validation/gpu_only/gpu_gate.json"
+    },
+    "calibration": {
+      "clock": "host monotonic_ns",
+      "integrated_admission": "not_evaluated"
+    },
+    "source": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/experiment_queue/experiments/2026-11-10_120703_OPT17_GPU_ONLY_VALIDATION_20261110_1306_de6005/revisions/000/measurements/2026-11-10_130720_OPT17_GPU_ONLY_VALIDATION_9b8041e7/sessions/round_01_OPT17_GPU_VALIDATION/attempt_ca167d66/03_collect/trials.jsonl",
+    "session": "round_01_OPT17_GPU_VALIDATION"
+  }
+]

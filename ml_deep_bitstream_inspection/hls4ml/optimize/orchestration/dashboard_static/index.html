@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experiment monitor · Coyote</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+  <script src="/agents.js" defer></script>
+</head>
+<body>
+  <header><div><span class="eyebrow">COYOTE / EXPERIMENTS</span><h1>Experiment monitor</h1></div><div id="connection" role="status">Connecting…</div></header>
+  <section id="login" hidden class="login card"><h2>Private dashboard</h2><p>Run <code>bench ui</code> on the build host and open its private URL through your SSH tunnel.</p><form id="login-form"><label>Dashboard token<input id="token" type="password" autocomplete="off" required></label><button type="submit" class="primary">Connect</button></form><p id="login-error" role="alert"></p></section>
+  <main id="app" hidden>
+    <section id="summary" class="summary" aria-label="System overview"></section>
+    <div id="warnings" role="status"></div>
+    <details id="agents-panel" class="agents-panel card" hidden>
+      <summary>Message the agents <span class="muted">· queued instructions and replies</span></summary>
+      <nav id="agent-roles" class="tabs" aria-label="Agent to message">
+        <button type="button" data-role="build" class="selected">Build agent</button>
+        <button type="button" data-role="gpu">GPU agent</button>
+      </nav>
+      <p id="conversation-status" role="status" class="muted">Open to load agent status.</p>
+      <label>Show
+        <select id="conversation-filter">
+          <option value="messages" selected>Messages only</option>
+          <option value="agents">Agent messages only</option>
+          <option value="all">All activity, including tool calls</option>
+        </select>
+      </label>
+      <div id="conversation" class="conversation" aria-label="Agent conversation"></div>
+      <button type="button" id="conversation-more">Refresh / load more</button>
+      <form id="message-form">
+        <label>Campaign context
+          <select id="message-campaign"><option value="">General instruction</option></select>
+        </label>
+        <label>Message
+          <textarea id="message-text" rows="3" maxlength="4000" required placeholder="Ask for status or give an instruction within your approved experiment. Do not include passwords or credentials."></textarea>
+        </label>
+        <div class="message-actions">
+          <p class="muted">Messages are queued. GPU work requires a booked worker. Ownership, deadlines and validation gates still apply.</p>
+          <button type="submit" id="message-send" class="primary">Queue message</button>
+        </div>
+        <p id="message-status" role="status"></p>
+      </form>
+    </details>
+    <section class="workspace">
+      <aside class="list-panel">
+        <nav id="categories" class="tabs" aria-label="Work type"><button data-category="builds" class="selected">Builds</button><button data-category="benchmarks">Benchmarks</button></nav>
+        <div class="filters"><input id="search" type="search" placeholder="Search variant, campaign or report" aria-label="Search experiments"><div id="filters" class="segments"><button data-filter="active" class="selected">Active</button><button data-filter="history">History</button><button data-filter="all">All</button></div></div>
+        <div class="list-heading"><span id="count">Loading</span><span>Latest activity first</span></div>
+        <div id="rows" aria-label="Experiments"></div>
+      </aside>
+      <section id="detail" class="detail"><div class="empty"><h2>Your experiment trail, in one place.</h2><p>Select a campaign, build or report to see its work, evidence and results.</p></div></section>
+    </section>
+    <footer>Shared NFS evidence · status refresh 5 s · archive discovery 60 s · viewing never starts hardware work</footer>
+  </main>
+  <dialog id="action-dialog"><form id="action-form"><h2 id="action-title"></h2><p id="action-explanation"></p><label id="limit-label" hidden>New total retry limit<input id="new-limit" type="number" min="1" max="100"></label><label>Reason for the audit history<textarea id="reason" required minlength="3" maxlength="1000" rows="3"></textarea></label><p id="action-error" role="alert"></p><div class="dialog-actions"><button type="button" id="cancel-action">Cancel</button><button type="submit" class="primary">Confirm</button></div></form></dialog>
+</body>
+</html>

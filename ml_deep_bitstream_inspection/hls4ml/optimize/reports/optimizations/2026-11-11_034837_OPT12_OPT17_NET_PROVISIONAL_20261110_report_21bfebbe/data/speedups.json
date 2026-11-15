@@ -1,0 +1,74 @@
+[
+  {
+    "baseline": "OPT12",
+    "candidate": "OPT17",
+    "input": "real_18876484",
+    "ratio": 0.6857859415121327
+  },
+  {
+    "baseline": "OPT12",
+    "candidate": "OPT17",
+    "input": "synthetic_16777216",
+    "ratio": 0.6800983211833537
+  },
+  {
+    "baseline": "OPT12",
+    "candidate": "OPT17",
+    "input": "real_5540996",
+    "ratio": 1.4225515665081894
+  },
+  {
+    "baseline": "OPT12",
+    "candidate": "OPT17",
+    "input": "synthetic_4194304",
+    "ratio": 1.7959689720232632
+  },
+  {
+    "baseline": "OPT12",
+    "candidate": "OPT17",
+    "input": "real_41278872",
+    "ratio": 0.7073904081821665
+  },
+  {
+    "baseline": "OPT12",
+    "candidate": "OPT17",
+    "input": "real_30323588",
+    "ratio": 0.7022452890277625
+  },
+  {
+    "baseline": "OPT12",
+    "candidate": "OPT17",
+    "input": "synthetic_134217664",
+    "ratio": 0.745009415233451
+  },
+  {
+    "baseline": "OPT12",
+    "candidate": "OPT17",
+    "input": "real_12004440",
+    "ratio": 0.7177273538997827
+  },
+  {
+    "baseline": "OPT12",
+    "candidate": "OPT17",
+    "input": "real_34162708",
+    "ratio": 0.7017539296718655
+  },
+  {
+    "baseline": "OPT12",
+    "candidate": "OPT17",
+    "input": "real_55676772",
+    "ratio": 0.7175604202691096
+  },
+  {
+    "baseline": "OPT12",
+    "candidate": "OPT17",
+    "input": "real_48540364",
+    "ratio": 0.7128243199946448
+  },
+  {
+    "baseline": "OPT12",
+    "candidate": "OPT17",
+    "input": "synthetic_67108864",
+    "ratio": 0.7284098380235392
+  }
+]

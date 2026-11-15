@@ -1,0 +1,21 @@
+{
+  "at": 1794305997.8658216,
+  "parent_run": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/experiment_queue/experiments/2026-11-10_095716_net_gpu_repair_tty_20261110_026e02/revisions/000/measurements/2026-11-10_105732_net_gpu_repair_3045803f",
+  "correction": "Select declared normalized collection stage; retain raw native files as evidence",
+  "measurements_changed": false,
+  "execution_engine_unchanged": true,
+  "analysis_engine": {
+    "bench_common.py": "c12a1ce4c3df86a64a5ec0785ef30e50aec1532fc954fa2d91852681147244db",
+    "bench_report.py": "48d352f5bf688106f03e04f675e5c2f77e9a2262ccc0fe852bc0877151bbc0ac",
+    "bench_session.py": "caa24ee79332c58905dd47255f7972ebfed0e36ab4da90a67ae66a23ee0bd27d",
+    "benchctl.py": "96ed12f0ed498982ba18544e0e765023ef6df503c4c1cba2aba3028ae92d02ab",
+    "buildctl.py": "93741d851e24b50e240c03bb69543a7c8a657a52fd6ba5315173b721c9b9cad4",
+    "campaign_build.py": "43b6b3d8c0571e11f5479db4c5d45a54e90d37a94d08f65b57e58ebc70816da1",
+    "campaign_common.py": "13c337ba520c0f8834ed0842e9bf5c5a764756d81a6a712785cca5674a165223",
+    "campaign_session.py": "ba5f72e20db3e0aa93ff4bbf5a1ef55d10a9fa918d61d219008fa23b12a2c352",
+    "campaign_watchdog.py": "ce89a5bac5ff5fcd5c0df06b98a241db98b9cfccecc097d84858de2bb280c9b9",
+    "campaign_worker.py": "de50c0a0937846191f9eb169e68d67077d8436c6e1f8ed2bb9437fc0e5a62b1d",
+    "campaignctl.py": "1a56731999a24c7a416334a306928b0be3b98c30cdb668fca9ade0033532a7cd",
+    "runner.py": "489c537f3162647a763f5a47b38ca6837ad0f8186f757389acc8d76b92db600c"
+  }
+}

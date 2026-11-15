@@ -1,0 +1,23 @@
+{
+  "README.md": "976b52a7e4e6dc108a657bc33e58ae9b684f73afa70f4707ad38dcec9d5f740c",
+  "data/evidence_manifest.json": "52601b05a8f4559e065b58d0c5fbae2b7a353ed6721cfa073c622c0899fec2fb",
+  "data/repeatability.json": "47beb156c5661f3a444259c5d9b15065c4037dae16d16b766af7471c997b473c",
+  "data/representative_trials.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "data/review.json": "2cfedd0ad2c58560a7e61637affcc6b0fe6f007555901792345d9b45272dc9ab",
+  "data/speedups.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "data/statistics.csv": "caf5d507ccc1aeb1fb8d4c8c2f312f80d2d260de644f3e7eea51ddcfb3770a0c",
+  "data/statistics.json": "9b05b06f0cfa31f4d9e79a4c6e06dbe02621e18e057a1843fc3c2a80985009c2",
+  "data/trials.csv": "541944fac73e8d681a872118d8ee2bafd6f63501995160dde2db2a4a40a01511",
+  "data/trials.json": "6b44124a00b106a693e86a644e24cde8830e94217160a63fecadadc1114c45a5",
+  "figures/01_latency.pdf": "61f0d7e4a336414d4d5fc826afbf7af87d55f6139ed55783ea2b5d20a34d2dbf",
+  "figures/01_latency.png": "36da6d668a282d327803697468f6a40d87736fb5055afef9e51a504a7a5c014d",
+  "figures/01_latency.svg": "2e27d6c05b7fd017d14df4764fe77e33646e9d545a4e9223ea4c541a57ce1e4a",
+  "figures/03_sessions.pdf": "67a94e8f71446513b2b64a2a839d6af4cf0706c48b0b58b6f4ce5538d39336d8",
+  "figures/03_sessions.png": "67374734596a365af3c7a405f4fcc9221ee8311ee2b17a161784c26c46b06939",
+  "figures/03_sessions.svg": "28224edf8fafaef82b6a18c573393a6eadcfdc2d6160e4e6dfd9862adaa23496",
+  "figures/04_distributions.pdf": "1f1fc05b62e6c4dda774166db83e27ae802bfdfb02cd83204d382988a23ec014",
+  "figures/04_distributions.png": "284bb5f11fa93d3364cb54bf7748cfa0167ff0e09adc48f3e2b8a5bceab5a735",
+  "figures/04_distributions.svg": "cb2283ee68867ca05e4a711025863e2a58bef41ab10070f44f9d5ab60bc696c1",
+  "report.pdf": "041ab927dd2c64c50b381489dccc2694762ed9af4adec5f07a9c7613ea16971c",
+  "report_definition.json": "141d1c18b13e1ff7f6a2c9dccd241753cf1db493afec7ad07bb305cb0a41d641"
+}
