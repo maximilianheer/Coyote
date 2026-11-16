@@ -1,3 +1,25 @@
+## Current research direction and related work — 2026-11-15
+
+- **Focus on the network builds and benchmarks.** The deployment model we
+  advocate does not require a dedicated host CPU for each FPGA: bitstreams
+  arrive over the network for FPGA-resident inspection and eventual deployment.
+  This motivates prioritizing the NET variants over a model where a local host
+  feeds each FPGA through PCIe. PCIe can still serve the FPGA–GPU P2P comparison.
+  Existing host-assisted benchmark setup/control is not evidence that a fully
+  hostless deployment or PR enforcement has already been implemented.
+- **Position this work within existing research.** There is substantial prior
+  work on network-attached, hostless FPGA services. Relevant background examples
+  supplied by the user are
+  [fRAC — Remote Accelerator Calls on Hostless FPGAs](<related_work/fRAC - Remote Accelerator Calls on Hostless FPGAs.pdf>)
+  and [Strega — An HTTP Server for FPGAs](<related_work/Strega - An HTTP Server for FPGAs.pdf>).
+  Consult these when motivating the deployment model and discussing prior work.
+- **Papers and presentations have moved to `related_work/`.** Use repository-
+  relative paths so references work across the build and benchmark hosts. The
+  original project report is now
+  [ML Based Deep Bitstream Inspection for Serverless FPGAs](related_work/ML_Based_Deep_Bitstream_Inspection_for_Serverless_FPGAs_Report.pdf).
+  Older notes may retain pre-move paths; generated experiment reports remain
+  under `hls4ml/optimize/reports/`.
+
 ### OPT12/OPT17 shared correction accounting — 2026-11-11
 
 - User order `b9c97e835b6d588c37050ed345d821f1` supersedes the separate
@@ -2080,3 +2102,44 @@
   pages. Source/statistic review passed 864 checks against 9,600 measured trials;
   all pages rendered and visually reviewed. Report generation must preserve
   scientific labels and distinguish actual validation from waived/deferred checks.
+
+## NET paper and admission update — 2026-11-15
+
+- User explicitly admits validated OPT12/OPT17 revision008 as accepted,
+  non-provisional primary evidence. This supersedes prior provisional-only
+  requirements for this run. Effective labels: standard/passed/primary eligible;
+  campaign phase complete. The run's admission_decision.json pins the original
+  definition, seal, selected attempts and validation/collection/cleanup evidence.
+  Raw observations and historical receipts are unchanged. Revision007 remains
+  unvalidated and ineligible. The ordering argument was not falsely attested.
+- Maintained bench_admission.py/campaign_admission.py implement explicit admission;
+  reporting, dashboard and campaign status consume the resolver. 37 focused and
+  existing regression tests passed. Current report pointer selects
+  reports/optimizations/2026-11-15_net_accepted_presentation under hls4ml/optimize;
+  reviewed11-page PDF, 8 standalone figures and864 statistic checks. Historical
+  report folders remain intact. Compatibility manifest hashes verified.
+- Journal manuscript paper/sigconf.tex now focuses on NET deployment results.
+  HBM-resident benchmark claims/figures and derived overhead table were removed;
+  HBM remains concurrent full-input storage. Controlled October13 optimization
+  studies are restored: OPT0/1 streaming and OPT1/2/4/5 reuse. Their timing origin
+  is introduced once, not repeated as a qualifier on every plot. GPU figure label
+  is GPU_P2P; prose explains prequeuing without per-request CPU dispatch.
+- New generator paper/generate_net_journal_figures.py exports6 native editable
+  PPTX/vector PDF/PNG sets. Evidence JSON pins42 sources and reconciles336
+  statistical conditions across9600NET observations plus matched ablations.
+  Actual OPT12 resources replace old OPT10 counts. Compiled17-page paper reviewed;
+  prior PDF and source archived in paper/archive/2026-11-15_before_net_update.
+  Related-work/bibliography ownership remains with the literature-review fork;
+  detection-quality section unchanged. Review: paper/net_journal_revision_review.json.
+## Hostless paper background — 2026-11-15
+
+- Internal editorial reference: **fRAC is the primary conceptual FPGA deployment
+  model**. Do not explicitly label it as our primary model in the manuscript;
+  implementation remains Coyote, with no fRAC integration claimed.
+- Paper background now motivates direct network execution with fRAC/Strega and
+  remote configuration with cloudFPGA. Secure Remote Reconfiguration is discussed
+  as authentication/integrity protection, distinct from malicious-circuit analysis.
+- `paper/HOSTLESS_BACKGROUND_NOTES.md` records source boundaries and proposed
+  additional sentences for Mantle, BALBOA, Lynx, F3 and FiC. Editable conceptual
+  diagrams come from `paper/generate_hostless_figures.py`.
+

@@ -1,0 +1,20 @@
+{
+  "added_on": "2026-11-15",
+  "source": "related_work/[hls4ml] ML-Based Deep Bitstream Inspection for Serverless FPGAs .pptx",
+  "slide": 16,
+  "zip_member": "ppt/media/image25.png",
+  "source_sha256": "f54dae3cb5b5c7cbfee0885344dcaf12d69b99f3b30983e0efd43d3d55de5d91",
+  "image_sha256": "dd0755dc411848e146e1519da90d02369d4254f45b4182b87d0c1889013da211",
+  "transformation": "None; byte-for-byte extraction of the embedded PNG.",
+  "image_labels": {
+    "sample": "it2_S013",
+    "application": "ro_21000",
+    "true_class": "standalone",
+    "probability": 0.9999,
+    "target_class": "standalone",
+    "layer": "conv2",
+    "activation_shape": "64x64x24",
+    "fold": 0
+  },
+  "scope": "Qualitative software-model example from the presentation. Not attributed to the final quantized production checker. No new inference or attribution run."
+}

@@ -18,6 +18,7 @@ import uuid
 import yaml
 
 import benchctl
+from bench_admission import resolve_admission
 from execution_policy import policy
 from campaign_common import (BENCH_HOST, BUILD_HOST, DEFAULT_QUEUE, HERE, REPO,
                              deliver, engine_snapshot, event, launch_alive, lock,
@@ -376,7 +377,8 @@ def session_tick(queue, root, state):
             task = root / 'tasks' / f'{state["revision"]:03d}_{session["id"]}'
             attempt = Path(read(task / 'result.json')['attempt'])
             session.update(status='passed', attempts=[str(attempt.relative_to(run))])
-        provisional = read(run / 'definition.json')['report'].get('scientific_admission') == 'provisional'
+        admission = resolve_admission(run) or read(run / 'definition.json')['report']
+        provisional = admission.get('scientific_admission') == 'provisional'
         manifest.update(status='reporting', execution='passed',
                         correctness='pending_review' if provisional else 'passed',
                         scientific_admission='provisional' if provisional else 'standard',
@@ -417,7 +419,9 @@ def revise_existing_report(queue, root):
                                labels=labels, at=time.time()))
             before.update(report=str(report), **labels)
             save(run / 'state.json', before)
-            state.update(report=str(report), report_reconciliation=str(receipt), **labels)
+            state.update(report=str(report), report_reconciliation=str(receipt),
+                         phase='complete_provisional' if labels['scientific_admission'] == 'provisional' else 'complete',
+                         **labels)
             save(root / 'state.json', state)
             return report
 
@@ -431,7 +435,7 @@ def agent_tick(queue, root, state, revision, spec, review=False):
         if review:
             if decision.get('action') == 'accept':
                 run = Path(state['benchmark_run'])
-                provisional = read(run / 'definition.json')['report'].get('scientific_admission') == 'provisional'
+                provisional = benchctl.validation_labels(run)['scientific_admission'] == 'provisional'
                 state.update(phase='complete_provisional' if provisional else 'complete',
                              report_review='passed', eligible_for_primary_results=not provisional)
                 message = f'Experiment complete: {state["report"]}'
@@ -770,7 +774,7 @@ def tick(queue):
                 report = Path(completed.stdout.strip().splitlines()[-1])
                 state.update(phase='reviewing', report=str(report))
                 if spec.get('execution_policy', 'strict') == 'iterative':
-                    provisional = read(run / 'definition.json')['report'].get('scientific_admission') == 'provisional'
+                    provisional = benchctl.validation_labels(run)['scientific_admission'] == 'provisional'
                     state.update(phase='complete_provisional' if provisional else 'complete',
                                  report_review='optional_not_blocking',
                                  eligible_for_primary_results=not provisional)

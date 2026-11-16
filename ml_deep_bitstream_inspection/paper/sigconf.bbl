@@ -1,0 +1,455 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{29}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[Aarrestad et~al\mbox{.}(2021)]%
+        {aarrestad2021fast}
+\bibfield{author}{\bibinfo{person}{Thea Aarrestad}, \bibinfo{person}{Vladimir
+  Loncar}, \bibinfo{person}{Nicol{\`o} Ghielmetti}, \bibinfo{person}{Maurizio
+  Pierini}, \bibinfo{person}{Sioni Summers}, \bibinfo{person}{Jennifer
+  Ngadiuba}, \bibinfo{person}{Christoffer Petersson}, \bibinfo{person}{Hampus
+  Linander}, \bibinfo{person}{Yutaro Iiyama}, \bibinfo{person}{Giuseppe
+  Di~Guglielmo}, \bibinfo{person}{Javier Duarte}, \bibinfo{person}{Philip
+  Harris}, \bibinfo{person}{Dylan Rankin}, \bibinfo{person}{Sergo Jindariani},
+  \bibinfo{person}{Kevin Pedro}, \bibinfo{person}{Nhan Tran},
+  \bibinfo{person}{Mia Liu}, \bibinfo{person}{Edward Kreinar},
+  \bibinfo{person}{Zhenbin Wu}, {and} \bibinfo{person}{Duc Hoang}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Fast convolutional neural networks on FPGAs with
+  hls4ml}.
+\newblock \bibinfo{journal}{\emph{Machine Learning: Science and Technology}}
+  \bibinfo{volume}{2}, \bibinfo{number}{4} (\bibinfo{year}{2021}),
+  \bibinfo{pages}{045015}.
+\newblock
+\href{https://doi.org/10.1088/2632-2153/ac0ea1}{doi:\nolinkurl{10.1088/2632-2153/ac0ea1}}
+
+
+\bibitem[Abadi et~al\mbox{.}(2016)]%
+        {abadi2016tensorflow}
+\bibfield{author}{\bibinfo{person}{Mart{\'i}n Abadi}, \bibinfo{person}{Paul
+  Barham}, \bibinfo{person}{Jianmin Chen}, \bibinfo{person}{Zhifeng Chen},
+  \bibinfo{person}{Andy Davis}, \bibinfo{person}{Jeffrey Dean},
+  \bibinfo{person}{Matthieu Devin}, \bibinfo{person}{Sanjay Ghemawat},
+  \bibinfo{person}{Geoffrey Irving}, \bibinfo{person}{Michael Isard},
+  {et~al\mbox{.}}} \bibinfo{year}{2016}\natexlab{}.
+\newblock \showarticletitle{TensorFlow: A System for Large-Scale Machine
+  Learning}. In \bibinfo{booktitle}{\emph{12th USENIX Symposium on Operating
+  Systems Design and Implementation (OSDI 16)}}. \bibinfo{publisher}{USENIX
+  Association}, \bibinfo{pages}{265--283}.
+\newblock
+
+
+\bibitem[Bobda et~al\mbox{.}(2022)]%
+        {bobda2022future}
+\bibfield{author}{\bibinfo{person}{Christophe Bobda},
+  \bibinfo{person}{Joel~Mandebi Mbongue}, \bibinfo{person}{Paul Chow},
+  \bibinfo{person}{Mohammad Ewais}, \bibinfo{person}{Naif Tarafdar},
+  \bibinfo{person}{Juan~Camilo Vega}, \bibinfo{person}{Ken Eguro},
+  \bibinfo{person}{Dirk Koch}, \bibinfo{person}{Suranga Handagala},
+  \bibinfo{person}{Miriam Leeser}, \bibinfo{person}{Martin Herbordt},
+  \bibinfo{person}{Hafsah Shahzad}, \bibinfo{person}{Peter Hofste},
+  \bibinfo{person}{Burkhard Ringlein}, \bibinfo{person}{Jakub Szefer},
+  \bibinfo{person}{Ahmed Sanaullah}, {and} \bibinfo{person}{Russell Tessier}.}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{The Future of FPGA Acceleration in Datacenters and
+  the Cloud}.
+\newblock \bibinfo{journal}{\emph{ACM Transactions on Reconfigurable Technology
+  and Systems}} \bibinfo{volume}{15}, \bibinfo{number}{3}
+  (\bibinfo{year}{2022}), \bibinfo{pages}{1--42}.
+\newblock
+\href{https://doi.org/10.1145/3506713}{doi:\nolinkurl{10.1145/3506713}}
+
+
+\bibitem[Boutros et~al\mbox{.}(2020)]%
+        {boutros2020neighbors}
+\bibfield{author}{\bibinfo{person}{Andrew Boutros}, \bibinfo{person}{Mathew
+  Hall}, \bibinfo{person}{Nicolas Papernot}, {and} \bibinfo{person}{Vaughn
+  Betz}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Neighbors From Hell: Voltage Attacks Against Deep
+  Learning Accelerators on Multi-Tenant FPGAs}. In
+  \bibinfo{booktitle}{\emph{2020 International Conference on Field-Programmable
+  Technology (ICFPT)}}. \bibinfo{pages}{103--111}.
+\newblock
+\href{https://doi.org/10.1109/ICFPT51103.2020.00023}{doi:\nolinkurl{10.1109/ICFPT51103.2020.00023}}
+
+
+\bibitem[Caulfield et~al\mbox{.}(2016)]%
+        {caulfield2016cloud}
+\bibfield{author}{\bibinfo{person}{Adrian~M. Caulfield},
+  \bibinfo{person}{Eric~S. Chung}, \bibinfo{person}{Andrew Putnam},
+  \bibinfo{person}{Hari Angepat}, \bibinfo{person}{Jeremy Fowers},
+  \bibinfo{person}{Michael Haselman}, \bibinfo{person}{Stephen Heil},
+  \bibinfo{person}{Matt Humphrey}, \bibinfo{person}{Puneet Kaur},
+  \bibinfo{person}{Joo-Young Kim}, \bibinfo{person}{Daniel Lo},
+  \bibinfo{person}{Todd Massengill}, \bibinfo{person}{Kalin Ovtcharov},
+  \bibinfo{person}{Michael Papamichael}, \bibinfo{person}{Lisa Woods},
+  \bibinfo{person}{Sitaram Lanka}, \bibinfo{person}{Derek Chiou}, {and}
+  \bibinfo{person}{Doug Burger}.} \bibinfo{year}{2016}\natexlab{}.
+\newblock \showarticletitle{A Cloud-Scale Acceleration Architecture}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 49th Annual IEEE/ACM
+  International Symposium on Microarchitecture}}. \bibinfo{pages}{1--13}.
+\newblock
+\href{https://doi.org/10.1109/MICRO.2016.7783710}{doi:\nolinkurl{10.1109/MICRO.2016.7783710}}
+
+
+\bibitem[Chaudhuri and Chakrabarty(2022)]%
+        {chaudhuri2022detection}
+\bibfield{author}{\bibinfo{person}{Jayeeta Chaudhuri} {and}
+  \bibinfo{person}{Krishnendu Chakrabarty}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Detection of Malicious FPGA Bitstreams using
+  CNN-Based Learning}. In \bibinfo{booktitle}{\emph{2022 IEEE European Test
+  Symposium (ETS)}}. \bibinfo{pages}{1--2}.
+\newblock
+\href{https://doi.org/10.1109/ETS54262.2022.9810438}{doi:\nolinkurl{10.1109/ETS54262.2022.9810438}}
+
+
+\bibitem[Chaudhuri and Chakrabarty(2023)]%
+        {chaudhuri2023detectionclassification}
+\bibfield{author}{\bibinfo{person}{Jayeeta Chaudhuri} {and}
+  \bibinfo{person}{Krishnendu Chakrabarty}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Detection and Classification of Malicious
+  Bitstreams for FPGAs}. In \bibinfo{booktitle}{\emph{Proceedings of the 28th
+  Asia and South Pacific Design Automation Conference}}.
+\newblock
+\href{https://doi.org/10.1145/3566097.3568346}{doi:\nolinkurl{10.1145/3566097.3568346}}
+
+
+\bibitem[Duarte et~al\mbox{.}(2018)]%
+        {duarte2018fast}
+\bibfield{author}{\bibinfo{person}{Javier Duarte}, \bibinfo{person}{Song Han},
+  \bibinfo{person}{Philip Harris}, \bibinfo{person}{Sergo Jindariani},
+  \bibinfo{person}{Edward Kreinar}, \bibinfo{person}{Benjamin Kreis},
+  \bibinfo{person}{Jennifer Ngadiuba}, \bibinfo{person}{Maurizio Pierini},
+  \bibinfo{person}{Ryan Rivera}, \bibinfo{person}{Nhan Tran}, {and}
+  \bibinfo{person}{Zhenbin Wu}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Fast inference of deep neural networks in FPGAs for
+  particle physics}.
+\newblock \bibinfo{journal}{\emph{Journal of Instrumentation}}
+  \bibinfo{volume}{13}, \bibinfo{number}{07} (\bibinfo{year}{2018}),
+  \bibinfo{pages}{P07027}.
+\newblock
+\href{https://doi.org/10.1088/1748-0221/13/07/P07027}{doi:\nolinkurl{10.1088/1748-0221/13/07/P07027}}
+
+
+\bibitem[Elnaggar et~al\mbox{.}(2023)]%
+        {elnaggar2023learning}
+\bibfield{author}{\bibinfo{person}{Rana Elnaggar}, \bibinfo{person}{Jayeeta
+  Chaudhuri}, \bibinfo{person}{Ramesh Karri}, {and} \bibinfo{person}{Krishnendu
+  Chakrabarty}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Learning Malicious Circuits in FPGA Bitstreams}.
+\newblock \bibinfo{journal}{\emph{IEEE Transactions on Computer-Aided Design of
+  Integrated Circuits and Systems}} \bibinfo{volume}{42}, \bibinfo{number}{3}
+  (\bibinfo{year}{2023}), \bibinfo{pages}{726--739}.
+\newblock
+\href{https://doi.org/10.1109/TCAD.2022.3190771}{doi:\nolinkurl{10.1109/TCAD.2022.3190771}}
+
+
+\bibitem[Gnad et~al\mbox{.}(2017)]%
+        {gnad2017voltage}
+\bibfield{author}{\bibinfo{person}{Dennis R.~E. Gnad}, \bibinfo{person}{Fabian
+  Oboril}, {and} \bibinfo{person}{Mehdi~B. Tahoori}.}
+  \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Voltage Drop-based Fault Attacks on FPGAs Using
+  Valid Bitstreams}. In \bibinfo{booktitle}{\emph{2017 27th International
+  Conference on Field Programmable Logic and Applications (FPL)}}.
+  \bibinfo{pages}{1--7}.
+\newblock
+\href{https://doi.org/10.23919/FPL.2017.8056840}{doi:\nolinkurl{10.23919/FPL.2017.8056840}}
+
+
+\bibitem[Heer et~al\mbox{.}(2026)]%
+        {heer2026balboa}
+\bibfield{author}{\bibinfo{person}{Maximilian~Jakob Heer},
+  \bibinfo{person}{Benjamin Ramhorst}, \bibinfo{person}{Yu Zhu},
+  \bibinfo{person}{Luhao Liu}, \bibinfo{person}{Zhiyi Hu},
+  \bibinfo{person}{Jonas Dann}, {and} \bibinfo{person}{Gustavo Alonso}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{{RoCE BALBOA}: Service-Enhanced {RDMA} Offload
+  Engine for Data Center {SmartNICs}}. In \bibinfo{booktitle}{\emph{20th USENIX
+  Symposium on Operating Systems Design and Implementation (OSDI 26)}}.
+  \bibinfo{publisher}{USENIX Association}, \bibinfo{pages}{1495--1512}.
+\newblock
+\urldef\tempurl%
+\url{https://www.usenix.org/conference/osdi26/presentation/heer}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Jr. et~al\mbox{.}(2021)]%
+        {coelho2020automatic}
+\bibfield{author}{\bibinfo{person}{Claudionor N.~Coelho Jr.},
+  \bibinfo{person}{Aki Kuusela}, \bibinfo{person}{Shan Li},
+  \bibinfo{person}{Hao Zhuang}, \bibinfo{person}{Jennifer Ngadiuba},
+  \bibinfo{person}{Thea~Klaeboe Aarrestad}, \bibinfo{person}{Vladimir Loncar},
+  \bibinfo{person}{Maurizio Pierini}, \bibinfo{person}{Adrian~Alan Pol}, {and}
+  \bibinfo{person}{Sioni Summers}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Automatic Heterogeneous Quantization of Deep Neural
+  Networks for Low-Latency Inference on the Edge for Particle Detectors}.
+\newblock \bibinfo{journal}{\emph{Nature Machine Intelligence}}
+  \bibinfo{volume}{3} (\bibinfo{year}{2021}), \bibinfo{pages}{675--686}.
+\newblock
+\href{https://doi.org/10.1038/s42256-021-00356-5}{doi:\nolinkurl{10.1038/s42256-021-00356-5}}
+
+
+\bibitem[Kohavi(1995)]%
+        {kohavi1995study}
+\bibfield{author}{\bibinfo{person}{Ron Kohavi}.}
+  \bibinfo{year}{1995}\natexlab{}.
+\newblock \showarticletitle{A Study of Cross-Validation and Bootstrap for
+  Accuracy Estimation and Model Selection}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 14th International Joint
+  Conference on Artificial Intelligence}}. \bibinfo{pages}{1137--1145}.
+\newblock
+
+
+\bibitem[Korolija et~al\mbox{.}(2020)]%
+        {korolija2020os}
+\bibfield{author}{\bibinfo{person}{Dario Korolija}, \bibinfo{person}{Timothy
+  Roscoe}, {and} \bibinfo{person}{Gustavo Alonso}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Do OS Abstractions Make Sense on FPGAs?}. In
+  \bibinfo{booktitle}{\emph{14th USENIX Symposium on Operating Systems Design
+  and Implementation (OSDI 20)}}. \bibinfo{publisher}{USENIX Association},
+  \bibinfo{pages}{991--1010}.
+\newblock
+
+
+\bibitem[La et~al\mbox{.}(2021)]%
+        {la2021denial}
+\bibfield{author}{\bibinfo{person}{Tuan La}, \bibinfo{person}{Khoa~Dang Pham},
+  \bibinfo{person}{Joseph Powell}, {and} \bibinfo{person}{Dirk Koch}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Denial-of-Service on FPGA-based Cloud
+  Infrastructures: Attack and Defense}.
+\newblock \bibinfo{journal}{\emph{IACR Transactions on Cryptographic Hardware
+  and Embedded Systems}} \bibinfo{volume}{2021}, \bibinfo{number}{3}
+  (\bibinfo{year}{2021}), \bibinfo{pages}{441--464}.
+\newblock
+\href{https://doi.org/10.46586/tches.v2021.i3.441-464}{doi:\nolinkurl{10.46586/tches.v2021.i3.441-464}}
+
+
+\bibitem[La et~al\mbox{.}(2020)]%
+        {la2020fpgadefender}
+\bibfield{author}{\bibinfo{person}{Tuan~Minh La}, \bibinfo{person}{Kaspar
+  M{\"a}tas}, \bibinfo{person}{Nikola Grunchevski}, \bibinfo{person}{Khoa~Dang
+  Pham}, {and} \bibinfo{person}{Dirk Koch}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{FPGADefender: Malicious Self-Oscillator Scanning
+  for Xilinx UltraScale+ FPGAs}.
+\newblock \bibinfo{journal}{\emph{ACM Transactions on Reconfigurable Technology
+  and Systems}} \bibinfo{volume}{13}, \bibinfo{number}{3}
+  (\bibinfo{year}{2020}), \bibinfo{pages}{15:1--15:31}.
+\newblock
+\href{https://doi.org/10.1145/3402937}{doi:\nolinkurl{10.1145/3402937}}
+
+
+\bibitem[Mahmoud et~al\mbox{.}(2023)]%
+        {mahmoud2023practical}
+\bibfield{author}{\bibinfo{person}{Dina~G Mahmoud}, \bibinfo{person}{Ognjen
+  Glamo{\v{c}}anin}, \bibinfo{person}{Francesco Regazzoni}, {and}
+  \bibinfo{person}{Mirjana Stojilovi{\'c}}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Practical Implementations of Remote Power
+  Side-Channel and Fault-Injection Attacks on Multitenant FPGAs}.
+\newblock In \bibinfo{booktitle}{\emph{Security of FPGA-Accelerated Cloud
+  Computing Environments}}. \bibinfo{publisher}{Springer},
+  \bibinfo{pages}{101--135}.
+\newblock
+
+
+\bibitem[Maschi and Alonso(2024)]%
+        {maschi2024strega}
+\bibfield{author}{\bibinfo{person}{Fabio Maschi} {and} \bibinfo{person}{Gustavo
+  Alonso}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Strega: An {HTTP} Server for {FPGAs}}.
+\newblock \bibinfo{journal}{\emph{ACM Transactions on Reconfigurable Technology
+  and Systems}} \bibinfo{volume}{17}, \bibinfo{number}{1}, Article
+  \bibinfo{articleno}{3} (\bibinfo{year}{2024}), \bibinfo{numpages}{27}~pages.
+\newblock
+\href{https://doi.org/10.1145/3611312}{doi:\nolinkurl{10.1145/3611312}}
+
+
+\bibitem[Palumbo et~al\mbox{.}(2022)]%
+        {palumbo2022trojan}
+\bibfield{author}{\bibinfo{person}{Alessandro Palumbo}, \bibinfo{person}{Luca
+  Cassano}, \bibinfo{person}{Biagio Luzzi}, \bibinfo{person}{Juan~Antonio
+  Hern{\'a}ndez}, \bibinfo{person}{Pedro Reviriego}, \bibinfo{person}{Giuseppe
+  Bianchi}, {and} \bibinfo{person}{Marco Ottavi}.}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Is your FPGA bitstream Hardware Trojan-free?
+  Machine learning can provide an answer}.
+\newblock \bibinfo{journal}{\emph{Journal of Systems Architecture}}
+  \bibinfo{volume}{128} (\bibinfo{year}{2022}), \bibinfo{pages}{102543}.
+\newblock
+\href{https://doi.org/10.1016/j.sysarc.2022.102543}{doi:\nolinkurl{10.1016/j.sysarc.2022.102543}}
+
+
+\bibitem[Provelengios et~al\mbox{.}(2020)]%
+        {provelengios2020power}
+\bibfield{author}{\bibinfo{person}{George Provelengios},
+  \bibinfo{person}{Daniel Holcomb}, {and} \bibinfo{person}{Russell Tessier}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Power Wasting Circuits for Cloud FPGA Attacks}. In
+  \bibinfo{booktitle}{\emph{2020 30th International Conference on
+  Field-Programmable Logic and Applications (FPL)}}.
+\newblock
+
+
+\bibitem[Ramhorst et~al\mbox{.}(2025)]%
+        {ramhorst2025coyote}
+\bibfield{author}{\bibinfo{person}{Benjamin Ramhorst}, \bibinfo{person}{Dario
+  Korolija}, \bibinfo{person}{Maximilian~Jakob Heer}, \bibinfo{person}{Jonas
+  Dann}, \bibinfo{person}{Luhao Liu}, {and} \bibinfo{person}{Gustavo Alonso}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Coyote v2: Raising the Level of Abstraction for
+  Data Center FPGAs}. In \bibinfo{booktitle}{\emph{Proceedings of the ACM
+  Symposium on Operating Systems Principles}}.
+\newblock
+\showeprint[arxiv]{2504.21538}~[cs.AR]
+\href{https://doi.org/10.1145/3731569.3764845}{doi:\nolinkurl{10.1145/3731569.3764845}}
+
+
+\bibitem[Rettkowski et~al\mbox{.}(2019)]%
+        {rettkowski2019inspection}
+\bibfield{author}{\bibinfo{person}{Jens Rettkowski}, \bibinfo{person}{Safdar
+  Mahmood}, \bibinfo{person}{Arij Shallufa}, \bibinfo{person}{Michael
+  H{\"u}bner}, {and} \bibinfo{person}{Diana G{\"o}hringer}.}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Inspection of Partial Bitstreams for FPGAs Using
+  Artificial Neural Networks}. In \bibinfo{booktitle}{\emph{2019 IEEE
+  International Parallel and Distributed Processing Symposium Workshops
+  (IPDPSW)}}. \bibinfo{pages}{83--86}.
+\newblock
+\href{https://doi.org/10.1109/IPDPSW.2019.00023}{doi:\nolinkurl{10.1109/IPDPSW.2019.00023}}
+
+
+\bibitem[Ringlein et~al\mbox{.}(2019)]%
+        {ringlein2019cloudfpga}
+\bibfield{author}{\bibinfo{person}{Burkhard Ringlein},
+  \bibinfo{person}{Francois Abel}, \bibinfo{person}{Alexander Ditter},
+  \bibinfo{person}{Beat Weiss}, \bibinfo{person}{Christoph Hagleitner}, {and}
+  \bibinfo{person}{Dietmar Fey}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{System Architecture for Network-Attached {FPGAs} in
+  the Cloud Using Partial Reconfiguration}. In \bibinfo{booktitle}{\emph{2019
+  29th International Conference on Field Programmable Logic and Applications
+  (FPL)}}.
+\newblock
+\href{https://doi.org/10.1109/FPL.2019.00054}{doi:\nolinkurl{10.1109/FPL.2019.00054}}
+
+
+\bibitem[Selvaraju et~al\mbox{.}(2017)]%
+        {selvaraju2017gradcam}
+\bibfield{author}{\bibinfo{person}{Ramprasaath~R. Selvaraju},
+  \bibinfo{person}{Michael Cogswell}, \bibinfo{person}{Abhishek Das},
+  \bibinfo{person}{Ramakrishna Vedantam}, \bibinfo{person}{Devi Parikh}, {and}
+  \bibinfo{person}{Dhruv Batra}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Grad-CAM: Visual Explanations from Deep Networks
+  via Gradient-Based Localization}. In \bibinfo{booktitle}{\emph{2017 IEEE
+  International Conference on Computer Vision (ICCV)}}.
+  \bibinfo{pages}{618--626}.
+\newblock
+\href{https://doi.org/10.1109/ICCV.2017.74}{doi:\nolinkurl{10.1109/ICCV.2017.74}}
+
+
+\bibitem[Stahle-Smith et~al\mbox{.}(2026)]%
+        {stahleSmith2026bladei}
+\bibfield{author}{\bibinfo{person}{Rye Stahle-Smith}, \bibinfo{person}{Carter
+  Antley}, \bibinfo{person}{Jason~D. Bakos}, {and} \bibinfo{person}{Rasha
+  Karakchi}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Hardware-Accelerated Line-Rate Bitstream Screening
+  for Secure FPGA Reconfiguration}.
+\newblock
+\showeprint[arxiv]{2605.08984}~[cs.CR]
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2605.08984}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Stahle-Smith and Karakchi(2025)]%
+        {stahlesmith2025realtime}
+\bibfield{author}{\bibinfo{person}{Rye Stahle-Smith} {and}
+  \bibinfo{person}{Rasha Karakchi}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{Real-time ML-based Defense Against Malicious Payload
+  in Reconfigurable Embedded Systems}.
+\newblock
+\showeprint[arxiv]{2509.02387}~[cs.CR]
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2509.02387}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Vliegen et~al\mbox{.}(2015)]%
+        {vliegen2015secure}
+\bibfield{author}{\bibinfo{person}{Jo Vliegen}, \bibinfo{person}{Nele Mentens},
+  {and} \bibinfo{person}{Ingrid Verbauwhede}.} \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Secure, Remote, Dynamic Reconfiguration of
+  {FPGAs}}.
+\newblock \bibinfo{journal}{\emph{ACM Transactions on Reconfigurable Technology
+  and Systems}} \bibinfo{volume}{7}, \bibinfo{number}{4}, Article
+  \bibinfo{articleno}{35} (\bibinfo{year}{2015}), \bibinfo{numpages}{19}~pages.
+\newblock
+\href{https://doi.org/10.1145/2629423}{doi:\nolinkurl{10.1145/2629423}}
+
+
+\bibitem[Yang et~al\mbox{.}(2026)]%
+        {yang2026frac}
+\bibfield{author}{\bibinfo{person}{Ziyi Yang}, \bibinfo{person}{Krishnan~B.
+  Iyer}, \bibinfo{person}{Yixi Chen}, \bibinfo{person}{Ran Shu},
+  \bibinfo{person}{Zsolt Istv{\'a}n}, \bibinfo{person}{Marco Canini}, {and}
+  \bibinfo{person}{Suhaib~A. Fahmy}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{{fRAC}: Remote Accelerator Calls on Hostless
+  {FPGAs}}. In \bibinfo{booktitle}{\emph{Proceedings of the 2026 ACM SIGOPS
+  Annual Technical Conference}}.
+\newblock
+\href{https://doi.org/10.1145/3828523.3857070}{doi:\nolinkurl{10.1145/3828523.3857070}}
+
+
+\bibitem[Yoon et~al\mbox{.}(2018)]%
+        {yoon2018bret}
+\bibfield{author}{\bibinfo{person}{Junghwan Yoon}, \bibinfo{person}{Yeseul
+  Seo}, \bibinfo{person}{Jihun Jang}, \bibinfo{person}{Minsoo Cho},
+  \bibinfo{person}{Jaeseung Kim}, \bibinfo{person}{Hyung-Min Kim}, {and}
+  \bibinfo{person}{Taesoo Kwon}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{A Bitstream Reverse Engineering Tool for FPGA
+  Hardware Trojan Detection}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  2018 ACM SIGSAC Conference on Computer and Communications Security}}.
+  \bibinfo{pages}{2318--2320}.
+\newblock
+\href{https://doi.org/10.1145/3243734.3278487}{doi:\nolinkurl{10.1145/3243734.3278487}}
+
+
+\end{thebibliography}

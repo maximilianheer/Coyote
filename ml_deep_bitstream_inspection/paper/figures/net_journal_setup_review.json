@@ -1,0 +1,63 @@
+{
+  "created": "2026-11-15T17:24:50.431890+01:00",
+  "scope": "Three inspect-and-improve passes on Figure 6; measurements and other figures unchanged",
+  "passes": [
+    {
+      "pass": 1,
+      "improvement": "Symmetric compute blocks; larger icons and labels; precision associated with each CNN",
+      "visual_review": "Rendered PNG inspected before proceeding",
+      "native_objects": 313,
+      "raster_pictures": 0,
+      "files_sha256": {
+        "generate_net_setup.py": "9b0e122603c892023ee38a0fb81652dc4974bd7b6988be6af57ee18239fcc3c3",
+        "net_journal_setup.pdf": "83bb25ef1fa5920488c0e1078c1785bd0624e31af5066430a9c374d6b995616d",
+        "net_journal_setup.png": "19f63541aade185e29d5d7af1109f94704e9fc5d94be48b77e14c954ff6d9470",
+        "net_journal_setup.pptx": "be9670bb83a231a2f5c99d34f072334648b7928493239e145e85dca7baff96b0"
+      }
+    },
+    {
+      "pass": 2,
+      "improvement": "Gray dashed clock leaders and endpoint markers distinguish timestamps from data paths",
+      "visual_review": "Rendered PNG inspected before proceeding",
+      "native_objects": 315,
+      "raster_pictures": 0,
+      "files_sha256": {
+        "generate_net_setup.py": "0bd79627d19bce5523c1d2b410c015455d8e9faf0f02efc20d2d6a24d903c010",
+        "net_journal_setup.pdf": "cb70da873d132589fe712fb8223d4ee367efb7dc00b0b67139e66231e2a7a870",
+        "net_journal_setup.png": "cdecec8a0351e24b82d4efbe1d2d6b440098d2e6e2dd740004fe94f1898d6cea",
+        "net_journal_setup.pptx": "0efa99ada5ec3c06ef90547513d96bcb64bb2269284a6a0b09fb4a4eb64d5f44"
+      }
+    },
+    {
+      "pass": 3,
+      "improvement": "Grouped device headings, compact A-or-B legend, single-line network label and shorter caption",
+      "visual_review": "Rendered PNG inspected before proceeding",
+      "native_objects": 315,
+      "raster_pictures": 0,
+      "files_sha256": {
+        "generate_net_setup.py": "1221439b6405e635dc397a502f170f127e3d202a3ffa304e625c8474edaba0a4",
+        "net_journal_setup.pdf": "70a3fca424c37d982fd9ee079b90788c3d4155b87808c044ac1bbb1fe08eff32",
+        "net_journal_setup.png": "bab1ee39e1ba8271a8014fffb2ec3cf8431109414c518f28f94a9aeedc3023a9",
+        "net_journal_setup.pptx": "86e128b5fbd78fc5b2d5f20e641340cc615b020c0c365995371d6dc5f4527db1"
+      }
+    }
+  ],
+  "source_sha256": "1221439b6405e635dc397a502f170f127e3d202a3ffa304e625c8474edaba0a4",
+  "previous_generator_sha256": "f9f970613427153498c9197ad2c24cc5f64418c6bceab435c5255500f7ea208b",
+  "outputs_sha256": {
+    "net_journal_setup.pdf": "70a3fca424c37d982fd9ee079b90788c3d4155b87808c044ac1bbb1fe08eff32",
+    "net_journal_setup.png": "bab1ee39e1ba8271a8014fffb2ec3cf8431109414c518f28f94a9aeedc3023a9",
+    "net_journal_setup.pptx": "86e128b5fbd78fc5b2d5f20e641340cc615b020c0c365995371d6dc5f4527db1"
+  },
+  "native_objects_including_groups": 315,
+  "top_level_shapes": 185,
+  "raster_pictures": 0,
+  "pptx_fonts": [
+    "Arial"
+  ],
+  "compiled_paper_review": {
+    "page": 12,
+    "status": "Visually checked at manuscript scale",
+    "pdf_sha256": "a26c76b449b7c214a3d8f732a8808dd475947ec899d7968f4479fde50e5ba116"
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "01_synthetic_latency",
+    "title": "1 \u00b7 Synthetic inputs: time until the FPGA has a verdict",
+    "caption": "Bars show pooled medians; black ticks show p95, not confidence intervals. Each bar contains 400 measurements across two programming rounds. GPU_P2P uses FP32 inference optimized with XLA compilation + ConcreteFunction, prequeued before measurement. The FPGA uses the quantized model; this compares deployment paths, not identical arithmetic kernels."
+  },
+  {
+    "id": "02_synthetic_speedup",
+    "title": "2 \u00b7 Synthetic inputs: FPGA speedup over GPU",
+    "caption": "Ratio of pooled medians for the same input and timing boundary. A value of 1.46\u00d7 means the GPU path takes 1.46 times the FPGA latency. This is not an inference-only speedup. Values below one indicate a GPU advantage."
+  },
+  {
+    "id": "03_setup",
+    "title": "3 \u00b7 Same network ingress; two inference paths",
+    "caption": "Both variants store the complete input in FPGA HBM. OPT17 also forwards input from its ring to GPU memory and polls the result autonomously. The host queues a finite batch of GPU work before measurement; NIC sending still uses host software. This is not an indefinitely autonomous or CPU-free service. U55C 81:00.0; MI210 GPU0 03:00.0; NIC data1 61:00.0. Both NET variants use the accepted 200 MHz application clock."
+  },
+  {
+    "id": "04_receive_and_tail",
+    "title": "4 \u00b7 Separate input reception from the remaining wait",
+    "caption": "Stacked means form an exact per-trial partition: first accepted payload \u2192 last input received, followed by last input received \u2192 verdict. These are measured event intervals, not isolated hardware operations. Preprocessing, inference and forwarding can overlap reception; the dark segment is not pure inference time. Means, rather than medians, ensure the two segments sum to the mean verdict latency. Neither segment is added to HBM storage time."
+  },
+  {
+    "id": "05_programming_rounds",
+    "title": "5 \u00b7 Repeatability across two programming rounds",
+    "caption": "Each point compares 200 measurements after one programming event with 200 after another. The variant order was reversed in the second round. These are observed round differences, not confidence intervals; only two rounds were measured. Panel scales differ so small changes remain visible."
+  },
+  {
+    "id": "A1_real_latency",
+    "title": "A1 \u00b7 Real bitstreams: time until verdict",
+    "caption": "Bars show pooled medians; black ticks show p95, not confidence intervals. Each bar contains 400 measurements across two programming rounds. GPU_P2P uses FP32 inference optimized with XLA compilation + ConcreteFunction, prequeued before measurement. The FPGA uses the quantized model; this compares deployment paths, not identical arithmetic kernels."
+  },
+  {
+    "id": "A2_real_speedup",
+    "title": "A2 \u00b7 Real bitstreams: FPGA speedup over GPU",
+    "caption": "Ratio of pooled medians for the same input and timing boundary. A value of 1.46\u00d7 means the GPU path takes 1.46 times the FPGA latency. This is not an inference-only speedup. Values below one indicate a GPU advantage."
+  },
+  {
+    "id": "A3_real_scatter",
+    "title": "A3 \u00b7 Real-input latency by size and programming round",
+    "caption": "Each marker is a 200-trial median. Circles denote round 1; crosses denote round 2. Markers may overlap when the measured medians are close. The smallest input is GPU-faster; larger real inputs favor FPGA streaming. No interpolation or model fit is implied."
+  }
+]

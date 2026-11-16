@@ -1,0 +1,212 @@
+[
+  {
+    "session": "round_01_OPT12",
+    "stage": "02_admit",
+    "receipt": {
+      "status": "passed",
+      "checks": [
+        "short changing-input correctness smoke",
+        "exact output/reference parity",
+        "normal completion"
+      ],
+      "deferred_checks": [
+        "full admission matrix",
+        "additional request windows"
+      ],
+      "scientific_admission": "provisional",
+      "primary_eligible": false,
+      "eligible_for_primary_results": false,
+      "ordering_qualification": "waived_for_provisional_collection; not attested"
+    }
+  },
+  {
+    "session": "round_01_OPT12",
+    "stage": "03_collect",
+    "receipt": {
+      "status": "passed",
+      "trials": 2640,
+      "scientific_admission": "provisional",
+      "primary_eligible": false,
+      "eligible_for_primary_results": false,
+      "ordering_qualification": "waived_for_provisional_collection; not attested"
+    }
+  },
+  {
+    "session": "round_01_OPT12",
+    "stage": "05_cleanup",
+    "receipt": {
+      "status": "passed",
+      "safe": true,
+      "checks": [
+        "Native full-drain evidence; foreground collectors exited"
+      ],
+      "scientific_admission": "provisional",
+      "primary_eligible": false,
+      "eligible_for_primary_results": false,
+      "ordering_qualification": "waived_for_provisional_collection; not attested"
+    }
+  },
+  {
+    "session": "round_01_OPT17",
+    "stage": "02_admit",
+    "receipt": {
+      "status": "passed",
+      "checks": [
+        "changing equal-length inputs",
+        "exact GPU acquire snapshots",
+        "CPU/GPU/FPGA score parity",
+        "full-trial sequence and counter checks",
+        "full drain and context retirement",
+        "short correctness smoke"
+      ],
+      "execution_policy": "iterative",
+      "deferred_checks": [
+        "separate GPU qualification",
+        "HIP trace audit",
+        "exhaustive admission",
+        "postcollection qualification"
+      ],
+      "ordering_attestation": "not_passed; explicitly waived",
+      "scientific_admission": "provisional",
+      "primary_eligible": false,
+      "eligible_for_primary_results": false,
+      "ordering_qualification": "waived_for_provisional_collection; not attested"
+    }
+  },
+  {
+    "session": "round_01_OPT17",
+    "stage": "03_collect",
+    "receipt": {
+      "status": "passed",
+      "trials": 2640,
+      "measured": 2400,
+      "warmups": 240,
+      "scientific_admission": "provisional",
+      "primary_eligible": false,
+      "eligible_for_primary_results": false,
+      "ordering_qualification": "waived_for_provisional_collection; not attested"
+    }
+  },
+  {
+    "session": "round_01_OPT17",
+    "stage": "05_cleanup",
+    "receipt": {
+      "status": "passed",
+      "safe": true,
+      "checks": [
+        "native full drain",
+        "closed contexts",
+        "retired generations"
+      ],
+      "scientific_admission": "provisional",
+      "primary_eligible": false,
+      "eligible_for_primary_results": false,
+      "ordering_qualification": "waived_for_provisional_collection; not attested"
+    }
+  },
+  {
+    "session": "round_02_OPT17",
+    "stage": "02_admit",
+    "receipt": {
+      "status": "passed",
+      "checks": [
+        "changing equal-length inputs",
+        "exact GPU acquire snapshots",
+        "CPU/GPU/FPGA score parity",
+        "full-trial sequence and counter checks",
+        "full drain and context retirement",
+        "short correctness smoke"
+      ],
+      "execution_policy": "iterative",
+      "deferred_checks": [
+        "separate GPU qualification",
+        "HIP trace audit",
+        "exhaustive admission",
+        "postcollection qualification"
+      ],
+      "ordering_attestation": "not_passed; explicitly waived",
+      "scientific_admission": "provisional",
+      "primary_eligible": false,
+      "eligible_for_primary_results": false,
+      "ordering_qualification": "waived_for_provisional_collection; not attested"
+    }
+  },
+  {
+    "session": "round_02_OPT17",
+    "stage": "03_collect",
+    "receipt": {
+      "status": "passed",
+      "trials": 2640,
+      "measured": 2400,
+      "warmups": 240,
+      "scientific_admission": "provisional",
+      "primary_eligible": false,
+      "eligible_for_primary_results": false,
+      "ordering_qualification": "waived_for_provisional_collection; not attested"
+    }
+  },
+  {
+    "session": "round_02_OPT17",
+    "stage": "05_cleanup",
+    "receipt": {
+      "status": "passed",
+      "safe": true,
+      "checks": [
+        "native full drain",
+        "closed contexts",
+        "retired generations"
+      ],
+      "scientific_admission": "provisional",
+      "primary_eligible": false,
+      "eligible_for_primary_results": false,
+      "ordering_qualification": "waived_for_provisional_collection; not attested"
+    }
+  },
+  {
+    "session": "round_02_OPT12",
+    "stage": "02_admit",
+    "receipt": {
+      "status": "passed",
+      "checks": [
+        "short changing-input correctness smoke",
+        "exact output/reference parity",
+        "normal completion"
+      ],
+      "deferred_checks": [
+        "full admission matrix",
+        "additional request windows"
+      ],
+      "scientific_admission": "provisional",
+      "primary_eligible": false,
+      "eligible_for_primary_results": false,
+      "ordering_qualification": "waived_for_provisional_collection; not attested"
+    }
+  },
+  {
+    "session": "round_02_OPT12",
+    "stage": "03_collect",
+    "receipt": {
+      "status": "passed",
+      "trials": 2640,
+      "scientific_admission": "provisional",
+      "primary_eligible": false,
+      "eligible_for_primary_results": false,
+      "ordering_qualification": "waived_for_provisional_collection; not attested"
+    }
+  },
+  {
+    "session": "round_02_OPT12",
+    "stage": "05_cleanup",
+    "receipt": {
+      "status": "passed",
+      "safe": true,
+      "checks": [
+        "Native full-drain evidence; foreground collectors exited"
+      ],
+      "scientific_admission": "provisional",
+      "primary_eligible": false,
+      "eligible_for_primary_results": false,
+      "ordering_qualification": "waived_for_provisional_collection; not attested"
+    }
+  }
+]

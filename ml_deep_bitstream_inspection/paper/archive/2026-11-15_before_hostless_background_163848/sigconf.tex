@@ -1,0 +1,1128 @@
+\documentclass[acmsmall]{acmart}
+
+\usepackage{array}
+\usepackage{tabularx}
+% \usepackage{amssymb}
+% Libertinus Math lacks this glyph; Latin Modern Math is already used by acmart.
+\ifxetex
+  \setmathfont{latinmodern-math.otf}[range={\checkmark}]
+\fi
+\ifluatex
+  \setmathfont{latinmodern-math.otf}[range={\checkmark}]
+\fi
+\newcommand{\yes}{\(\checkmark\)}
+\newcommand{\no}{\(\times\)}
+\newcommand{\citeTODO}{\textbf{[TODO]}}
+
+% Allow modest extra spacing on difficult lines without protruding into margins.
+\setlength{\emergencystretch}{1em}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+%%
+%% \BibTeX command to typeset BibTeX logo in the docs
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    Bib\TeX}}}
+
+%% Rights management information.  This information is sent to you
+%% when you complete the rights form.  These commands have SAMPLE
+%% values in them; it is your responsibility as an author to replace
+%% the commands and values with those provided to you when you
+%% complete the rights form.
+\setcopyright{acmlicensed}
+\copyrightyear{2026}
+\acmYear{2026}
+\acmDOI{XXXXXXX.XXXXXXX}
+%% These commands are for a PROCEEDINGS abstract or paper.
+\acmConference[Conference acronym 'XX]{Make sure to enter the correct
+  conference title from your rights confirmation email}{June 03--05,
+  2018}{Woodstock, NY}
+%%
+%%  Uncomment \acmBooktitle if the title of the proceedings is different
+%%  from ``Proceedings of ...''!
+%%
+%%\acmBooktitle{Woodstock '18: ACM Symposium on Neural Gaze Detection,
+%%  June 03--05, 2018, Woodstock, NY}
+\acmISBN{978-1-4503-XXXX-X/2018/06}
+
+
+
+%%
+%% Submission ID.
+%% Use this when submitting an article to a sponsored event. You'll
+%% receive a unique submission ID from the organizers
+%% of the event, and this ID should be used as the parameter to this command.
+%%\acmSubmissionID{123-A56-BU3}
+
+%%
+%% For managing citations, it is recommended to use bibliography
+%% files in BibTeX format.
+%%
+%% You can then either use BibTeX with the ACM-Reference-Format style,
+%% or BibLaTeX with the acmnumeric or acmauthoryear sytles, that include
+%% support for advanced citation of software artefact from the
+%% biblatex-software package, also separately available on CTAN.
+%%
+%% Look at the sample-*-biblatex.tex files for templates showcasing
+%% the biblatex styles.
+%%
+%%
+%% The majority of ACM publications use numbered citations and
+%% references.  The command \citestyle{authoryear} switches to the
+%% "author year" style.
+%%
+%% If you are preparing content for an event
+%% sponsored by ACM SIGGRAPH, you must use the "author year" style of
+%% citations and references.
+%% Uncommenting
+%% the next command will enable that style.
+%%\citestyle{acmauthoryear}
+
+
+%%
+%% end of the preamble, start of the body of the document source.
+\begin{document}
+\raggedbottom
+
+%%
+%% The "title" command has an optional parameter,
+%% allowing the author to define a "short title" to be used in page headers.
+\title{ML-based Deep Bitstream Inspection for
+Serverless FPGAs}
+
+%%
+%% The "author" command and its associated commands are used to define
+%% the authors and their affiliations.
+%% Of note is the shared affiliation of the first two authors, and the
+%% "authornote" and "authornotemark" commands
+%% used to denote shared contribution to the research.
+\author{Santiago de Heredia}
+\email{sdeheredia@ethz.ch}
+\affiliation{%
+  \institution{Systems Group, ETH Zurich}
+  \city{Zurich}
+  \country{Switzerland}
+}
+
+\author{Maximilian J. Heer}
+\email{maximilian.heer@inf.ethz.ch}
+\affiliation{%
+  \institution{Systems Group, ETH Zurich}
+  \city{Zurich}
+  \country{Switzerland}
+}
+
+\author{Gustavo Alonso}
+\email{alonso@inf.ethz.ch}
+\affiliation{%
+  \institution{Systems Group, ETH Zurich}
+  \city{Zurich}
+  \country{Switzerland}
+}
+
+%%
+%% By default, the full list of authors will be used in the page
+%% headers. Often, this list is too long, and will overlap
+%% other information printed in the page headers. This command allows
+%% the author to define a more concise list
+%% of authors' names for this purpose.
+\renewcommand{\shortauthors}{de Heredia et al.}
+
+%%
+%% The abstract is a short summary of the work to be presented in the
+%% article.
+\begin{abstract}
+Cloud and serverless FPGA platforms expose reconfigurable fabric to
+user-submitted designs, creating risks from malicious circuits such as ring
+oscillators. We study an on-FPGA checker that inspects incoming partial
+bitstreams before reconfiguration. We generate benign and malicious Coyote
+bitstreams, train a quantized convolutional model, and implement deterministic
+preprocessing and inference in FPGA logic using hls4ml. The selected model
+achieves 88.5\% F1 and 95.1\% ROC AUC. Streaming overlaps preprocessing with
+inference, while per-layer arithmetic reuse reduces the optimization-study
+wrapper's DSP count by 51.2\% with a 1.49\% latency increase at 4\,MiB.
+We integrate the checker with RoCE network ingress on an Alveo U55C and
+compare it with an AMD MI210 GPU offload baseline. Measurements begin at
+the first accepted network payload and end when the verdict is available
+inside the FPGA. Across eight real bitstreams of 5.28--53.10\,MiB, FPGA
+median latency ranges from 1.392 to 5.924\,ms, compared with
+0.976--8.256\,ms for GPU offloading. The FPGA is 1.39--1.45$\times$ faster
+for seven inputs; the GPU is faster for the smallest input. The baseline
+queues GPU execution before measurement, eliminating per-request CPU
+dispatch from the timed inference path. These results establish an
+experimentally validated network-to-verdict inspection path; integrating
+the verdict with an enforcing partial-reconfiguration controller remains
+future work.
+\end{abstract}
+%%
+%% The code below is generated by the tool at http://dl.acm.org/ccs.cfm.
+%% Please copy and paste the code instead of the example below.
+%%
+\begin{CCSXML}
+<ccs2012>
+ <concept>
+  <concept_id>10002978.10003014</concept_id>
+  <concept_desc>Security and privacy~Systems security</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10010520.10010521.10010537.10003100</concept_id>
+  <concept_desc>Computer systems organization~Cloud computing</concept_desc>
+  <concept_significance>300</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10010147.10010257</concept_id>
+  <concept_desc>Computing methodologies~Machine learning</concept_desc>
+  <concept_significance>300</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10010147.10010257.10010293.10010294</concept_id>
+  <concept_desc>Computing methodologies~Neural networks</concept_desc>
+  <concept_significance>100</concept_significance>
+ </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Security and privacy~Systems security}
+\ccsdesc[300]{Computer systems organization~Cloud computing}
+\ccsdesc[300]{Computing methodologies~Machine learning}
+\ccsdesc[100]{Computing methodologies~Neural networks}
+
+%%
+%% Keywords. The author(s) should pick words that accurately describe
+%% the work being presented. Separate the keywords with commas.
+\keywords{cloud FPGA security, bitstream inspection, partial bitsreams, malicious circuit detection,
+serverless FPGAs, partial reconfiguration, convolutional neural networks, ML for systems, hls4ml}
+%% A "teaser" image appears between the author and affiliation
+%% information and the body of the document, and typically spans the
+%% page.
+
+% Editorial receipt dates are supplied by the publisher; omit draft placeholders.
+
+%%
+%% This command processes the author and affiliation and title
+%% information and builds the first part of the formatted document.
+\maketitle
+
+\section{Introduction}
+\label{sec:introduction}
+
+Field-programmable gate arrays (FPGAs) are increasingly used as datacenter
+accelerators because they combine programmability with high performance and
+energy efficiency~\cite{caulfield2016cloud,bobda2022future}. Cloud and
+serverless FPGA platforms extend this model by allowing users to deploy
+hardware applications on shared infrastructure. Partial reconfiguration (PR)
+makes this practical by loading user logic into a reconfigurable region while
+the trusted FPGA shell remains active~\cite{korolija2020os,ramhorst2025coyote}.
+
+This deployment model exposes shared FPGA resources to untrusted user logic.
+Malicious circuits such as ring-oscillator (RO) arrays can generate sustained
+switching activity, causing voltage drops, timing faults, and denial of
+service~\cite{gnad2017voltage,la2021denial,provelengios2020power,
+boutros2020neighbors}. Demonstrated attacks on cloud FPGA infrastructure
+therefore motivate inspecting user bitstreams before partial
+reconfiguration~\cite{la2021denial}.
+
+Prior work has shown that machine-learning models can identify malicious
+designs from bitstream-derived representations without fully reconstructing
+their circuit semantics~\cite{rettkowski2019inspection,
+chaudhuri2022detection,elnaggar2023learning,palumbo2022trojan}. However, these
+approaches are commonly evaluated as software-based and offline classification pipelines, including the need
+for additional hardware asides from the FPGA, especially GPUs for inference\cite{chaudhuri2023detectionclassification}.
+A serverless FPGA platform introduces additional requirements and goals that make these solutions undesired:
+\begin{itemize}
+  \item \textbf{Latency: } Bitstream inspection should not contribute significantly to the latency of deploying said bitstream.
+  \item \textbf{Economics and Hardware: } Ideally, the accelerator system should be kept simple and inexpensive, avoiding the need for additional servers and / or specialized hardware.
+\end{itemize}
+
+Offline approaches trade complexity at the expense of blocking deployment of the bitstream until inspection has taken place in a separate process. Moreover, reserving additional specialized hardware for (online) bitstream
+inspection and inference (especially with GPUs) make this option less attractive for commercial ventures like AWS F2\citeTODO. 
+
+We investigate an \emph{on-FPGA checker} placed before partial
+reconfiguration of the user bitstream. The checker preprocesses the raw bytes of the 
+incoming bitstream, executes a quantized convolutional neural
+network (CNN), and returns a suspiciousness score to the deployment logic.
+We study this design in the context of Coyote, a datacenter-grade FPGA shell
+supporting PR and multitenancy~\cite{ramhorst2025coyote}. We generate benign
+Coyote application bitstreams and RO-based malicious bitstreams, train compact
+CNNs, and synthesize and optimize selected models using
+hls4ml~\cite{duarte2018fast,aarrestad2021fast}.
+
+The resulting checker provides useful detection at millisecond-scale
+latency while leaving sufficient resources for the Coyote shell and user logic.
+
+This work makes the following four contributions:
+
+\begin{itemize}
+    \item We construct a dataset of benign Coyote partial bitstreams and
+    RO-based malicious bitstreams across multiple floorplans and payload
+    footprints.
+
+    \item We develop an on-FPGA inspection pipeline combining deterministic
+    byte-stream preprocessing, quantized CNN inference, and hls4ml synthesis.
+
+    \item We quantify streaming and per-layer arithmetic reuse through
+    controlled latency and routed-resource comparisons with fixed model weights.
+
+    \item We integrate network ingress, full-input storage and inspection,
+    and compare network-to-verdict latency against GPU offloading without
+    per-request CPU dispatch. The comparison identifies both the FPGA
+    advantage on larger inputs and the GPU advantage on the smallest input.
+\end{itemize}
+
+\section{Background, Threat Model, and Related Work}
+\label{sec:background}
+
+\subsection{Deployment Setting and Threat Model}
+\label{sec:threat-model}
+
+Serverless FPGA platforms allow users to deploy hardware accelerators on shared
+reconfigurable infrastructure. Partial reconfiguration (PR) supports this model
+by dividing the FPGA into a trusted static shell and one or more reconfigurable
+regions containing user logic. The shell remains active while individual user
+regions are reconfigured, allowing the platform to retain control over host
+communication, memory, networking, and runtime services
+\cite{korolija2020os,ramhorst2025coyote}.
+
+This separation between a static shell and a reconfigurable region creates a security boundary. 
+A user-submitted partial bitstream is an untrusted input that directly determines the circuit instantiated inside a
+reconfigurable region. Malicious circuits can exploit physical resources shared
+across the device, including power delivery, thermal headroom, and timing
+margins. We focus on ring-oscillator (RO) payloads, which produce sustained
+switching activity and can induce voltage drops, timing faults, or denial of
+service when instantiated at sufficient scale
+\cite{gnad2017voltage,la2021denial,provelengios2020power,boutros2020neighbors}.
+
+We consider an attacker who can submit a syntactically valid partial bitstream
+for a user region. The bitstream contains an RO-based payload intended to pass
+existing platform checks and stress shared physical resources after
+configuration.
+
+The defender places an on-FPGA checker before PR. The checker inspects the
+bitstream that would subsequently be provided to
+the PR controller. It produces a maliciousness score that the trusted deployment
+logic converts into an allow or reject decision. A true positive blocks and logs
+a suspicious bitstream. A false negative would allow a malicious bitstream to be
+configured, while a false positive would reject a benign accelerator applicator.
+
+Figure~\ref{fig:background-threat-model} summarizes the threat model and
+the proposed placement of inspection before reconfiguration.
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/background_threat_model.pdf}
+    \caption{Threat model and proposed inspection gate for a shared FPGA.
+    Tenant partial bitstreams are inspected before partial reconfiguration.
+    Rejected submissions are blocked and logged. The dashed arrow shows how
+    an admitted malicious circuit can affect other tenants through
+    shared physical resources. The complete admission path is proposed;
+    this work implements and evaluates the checker.}
+    \label{fig:background-threat-model}
+    \Description{A smiling face represents a benign tenant and a horned face
+    represents a malicious tenant. Their bitstreams enter an FPGA boundary
+    containing shield-marked inspection and gear-marked partial reconfiguration.
+    Rejected submissions are blocked and logged. If malicious logic is admitted,
+    a dashed arrow leads to lightning, thermometer, and threat icons representing
+    power stress, heating, and faults or denial of service.}
+\end{figure}
+
+\subsection{Existing Defenses and Research Gap}
+\label{sec:related-work}
+Existing defenses against malicious FPGA designs broadly fall into three
+groups. Table~\ref{tab:defense-comparison} summarizes their relationship to this
+work.
+
+\begin{table*}[t]
+  \caption{Comparison of malicious-bitstream detection approaches across
+  deployment and implementation dimensions.}
+  \label{tab:defense-comparison}
+  \centering
+  \footnotesize
+
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\tabularxcolumn}[1]{m{#1}}
+
+  \begin{tabularx}{\textwidth}{
+    @{}
+    >{\raggedright\arraybackslash}m{0.15\textwidth}
+    >{\raggedright\arraybackslash}m{0.16\textwidth}
+    >{\centering\arraybackslash}m{0.095\textwidth}
+    >{\centering\arraybackslash}m{0.085\textwidth}
+    >{\centering\arraybackslash}m{0.105\textwidth}
+    >{\centering\arraybackslash}m{0.095\textwidth}
+    L
+    @{}
+  }
+    \toprule
+
+    \textbf{Approach}
+      & \textbf{Detection basis}
+      & \multicolumn{2}{c}{\textbf{Deployment}}
+      & \multicolumn{2}{c}{\textbf{Properties}}
+      & \textbf{Target} \\
+
+    \cmidrule(lr){3-4}
+    \cmidrule(lr){5-6}
+
+    &
+    & \shortstack[c]{\textbf{Deployment}\\\textbf{integrated}}
+    & \shortstack[c]{\textbf{On-}\\\textbf{FPGA}}
+    & \shortstack[c]{\textbf{No reverse}\\\textbf{engineering}}
+    & \shortstack[c]{\textbf{Datacenter}\\\textbf{target}}
+    & \\
+
+    \midrule
+
+    Platform checks
+      & Provider-defined rules
+      & \yes
+      & \no
+      & \yes
+      & \yes
+      & Cloud deployment \\
+
+    \addlinespace[2pt]
+
+    Structural scanning
+      & Circuit structures
+      & \no
+      & \no
+      & \no
+      & \no
+      & Device-specific FPGA \\
+
+    \addlinespace[2pt]
+
+    Offline ML
+      & Learned features
+      & \no
+      & \no
+      & \yes
+      & \no
+      & Host software \\
+
+    \addlinespace[2pt]
+
+    Embedded ML
+      & Byte-frequency features
+      & \no
+      & \no
+      & \yes
+      & \no
+      & PYNQ-Z1 \\
+
+    \midrule
+
+    \textbf{This work}
+      & \textbf{Learned byte patterns}
+      & \textbf{Proposed}
+      & \yes
+      & \yes
+      & \yes
+      & \textbf{Coyote/U55C} \\
+
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{3pt}
+  \begin{minipage}{\textwidth}
+    \footnotesize
+    \emph{Legend:}
+    \yes indicates that a property is demonstrated, while
+    \no indicates that it is not demonstrated.
+    ``Proposed'' denotes integration designed as part of this work but not yet
+    connected to the complete Coyote control path.
+  \end{minipage}
+\end{table*}
+
+Platform and vendor checks are already part of practical cloud-FPGA deployment
+flows, but attacks have shown that syntactically valid power-wasting circuits can
+pass such checks \cite{la2021denial}. Structural approaches instead search for
+specific circuit patterns, including self-oscillators
+\cite{la2020fpgadefender,yoon2018bret}. These methods provide direct
+evidence of suspicious structures, but often depend on device-specific
+architectural knowledge or bitstream reverse engineering.
+
+Machine-learning approaches avoid explicit reconstruction of the implemented
+circuit. Prior work has classified malicious designs using
+features derived from FPGA bitstreams, including artificial neural networks,
+CNNs, and other supervised classifiers
+\cite{rettkowski2019inspection,chaudhuri2022detection,
+elnaggar2023learning,palumbo2022trojan}. These studies establish that
+bitstream-level representations contain learnable information. However, they
+primarily evaluate detection as an offline software task and do not jointly
+consider placement in a datacenter FPGA deployment path, FPGA resource cost,
+and inspection latency.
+
+Embedded approaches demonstrate that bitstream inspection can execute locally on a PYNQ-Z1 platform without external computation 
+\cite{stahlesmith2025realtime}. BLADEI further investigates deployment latency and proposes hardware-accelerated preprocessing, 
+while retaining classification on the embedded ARM processor \cite{stahleSmith2026bladei}. Serverless FPGA deployment requires balancing 
+inspection latency with hardware resource usage. Screening delays contribute directly to deployment time, while checker resources compete with the platform shell and user accelerators.
+Our work places both preprocessing and quantized model inference in programmable logic with hls4ml, and optimizes their execution through streaming and resource tuning. We evaluate the resulting checker on Coyote and the Alveo U55C, measuring detection quality, inspection latency, and FPGA resource cost together.
+
+This leaves three feasibility questions:
+\begin{enumerate}
+    \item \textbf{Can the checker retain useful detection quality, particularly
+    a sufficiently low false-negative rate?}
+
+    \item \textbf{Can the checker fit alongside the Coyote shell and user logic
+    while adding acceptable inspection latency?}
+
+    \item \textbf{Can preprocessing, inference, and decision logic be placed on
+    the FPGA and deployment path, without a separate host-side classification stage?}
+\end{enumerate}
+
+The following sections evaluate these questions through dataset construction,
+model training, hardware synthesis, and a proposed Coyote integration.
+
+\section{Dataset and Preprocessing}
+\label{sec:method-dataset}
+
+\subsection{Dataset}
+\label{sec:method-dataset-generation}
+
+We construct a binary classification dataset of benign Coyote partial bitstreams
+and malicious RO-based partial bitstreams generated through the Coyote
+partial-reconfiguration flow. The benign class contains eight Coyote applications
+spanning HLS, cryptographic, communication, and compute examples. We build
+these applications across multiple Coyote floorplans, yielding 221 benign partial
+bitstreams.
+
+Malicious samples use the RO-based designs of Mahmoud
+et al.~\cite{mahmoud2023practical}, instantiated at different payload sizes and
+floorplans. The corpus contains 225 malicious partial bitstreams.
+
+\subsection{Preprocessing}
+\label{sec:method-preprocessing}
+
+We uniformly downsample each raw partial bitstream to $H \cdot W$ bytes,
+using evenly spaced positions from the first byte to the last and rounding
+each position down to an integer index. Shorter bitstreams are padded with
+zero bytes to reach the same length. We then invert and normalize each byte
+value $b$ as $(255-b)/255$ and reshape the sequence into an
+$H \times W \times 1$ grayscale tensor. Padding therefore produces pixels
+with value 1.
+
+Our final checker uses a $256 \times 256$ input, corresponding to 65,536 sampled
+bytes per partial bitstream. We evaluate additional input resolutions during the
+model design-space exploration in Section~\ref{sec:ml-inspection}.
+
+\section{ML-Based Bitstream Inspection}
+\label{sec:ml-inspection}
+
+We use convolutional neural networks (CNNs) to classify the fixed-size
+bitstream representations introduced in Section~\ref{sec:method-dataset}. Prior work
+has shown that bitstream-derived representations contain learnable structure and
+can be used to distinguish benign and malicious FPGA designs
+\cite{rettkowski2019inspection,chaudhuri2022detection,
+elnaggar2023learning,palumbo2022trojan}. CNNs are also well suited to our
+deployment goal because quantized models can be translated into FPGA circuits
+using tools such as hls4ml~\cite{duarte2018fast,aarrestad2021fast}.
+
+\subsection{CNN Architecture}
+\label{sec:cnn-architecture}
+
+The selected checker uses a seven-stage convolutional architecture operating on
+a $256\times256$ byte-image tensor. Each stage consists of a quantized
+convolution, quantized ReLU activation, and max pooling. Channel width increases
+from 8 filters in the first stage to 32 filters in the later stages. A final
+average-pooling operation reduces the remaining feature map before a single
+quantized dense output produces the classification logit.
+
+Table~\ref{tab:cnn-architecture} summarizes the architecture. We use quantized
+weights and activations and do not use batch normalization. The output
+logit is converted to a maliciousness probability using a sigmoid; the decision
+threshold is applied later by the deployment logic.
+
+\begin{table}[t]
+\centering
+\caption{Seven-stage quantized CNN architecture used by the on-FPGA
+checker. All convolutional stages use quantized weights and ReLU activations.}
+\label{tab:cnn-architecture}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Stage & Filters & Kernel & Stride & Pooling \tabularnewline
+\midrule
+Conv 0 & 8 & $5\times5$ & $2\times2$ & $2\times2$ \tabularnewline
+Conv 1 & 16 & $3\times3$ & $1\times1$ & $2\times2$ \tabularnewline
+Conv 2 & 24 & $3\times3$ & $1\times1$ & $2\times2$ \tabularnewline
+Conv 3 & 24 & $3\times3$ & $1\times1$ & $2\times2$ \tabularnewline
+Conv 4 & 32 & $3\times3$ & $1\times1$ & $2\times2$ \tabularnewline
+Conv 5 & 32 & $3\times3$ & $1\times1$ & $2\times2$ \tabularnewline
+Conv 6 & 32 & $3\times3$ & $1\times1$ & $2\times2$ \tabularnewline
+Output & 1 & -- & -- & AvgPool \tabularnewline
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Training}
+\label{sec:cnn-training}
+
+Models are implemented in TensorFlow~\cite{abadi2016tensorflow} using
+QKeras~\cite{coelho2020automatic}. We use quantization-aware training
+\cite{coelho2020automatic}, so that the model is trained under the same
+fixed-precision behavior used during hardware generation. Training minimizes
+binary cross-entropy from logits. We augment the training data with horizontal
+and vertical flips and use a balanced production training set containing equal
+numbers of benign and malicious samples.
+
+During model development, we use stratified cross-validation to compare model
+configurations~\cite{kohavi1995study}. After selecting the final architecture, we train a production
+model separately and evaluate it on the held-out test set described in
+Section~\ref{sec:eval-setup}.
+
+\subsection{Hardware-Aware Design-Space Exploration}
+\label{sec:cnn-design-space}
+
+Model selection considers hardware feasibility in addition to software
+classification quality. Rather than exhaustively evaluating every combination
+of parameters, we explore the design space in stages. We first vary input
+resolution and CNN depth to determine how model capacity and retained bitstream
+information affect classification quality. We then evaluate quantization and
+pruning as model-compression techniques before passing selected networks to the
+hardware synthesis flow described in Section~\ref{sec:on-fpga-checker}.
+
+The principal model-level dimensions are therefore input resolution, network
+depth, and numerical precision. Hardware parallelism is explored separately
+after conversion to hls4ml by varying operation reuse and per-layer
+configuration.
+
+Figure~\ref{fig:f1-resolution-depth} summarizes the software exploration.
+Detection quality generally improves with input resolution and CNN depth,
+with smaller gains at the largest configurations. These are pooled-validation
+results used for model selection, distinct from the held-out test results in
+Section~\ref{sec:eval-detection}. Considering detection quality and hardware
+cost, we select the $256\times256$, seven-stage quantized CNN. This is the model
+synthesized and evaluated in the remainder of the paper.
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/f1_resolution_depth.pdf}
+    \caption{Pooled-validation F1 across input resolution and CNN depth.
+    This software exploration informs selection of the $256\times256$,
+    seven-stage checker.}
+    \label{fig:f1-resolution-depth}
+    \Description{Heatmap of pooled-validation F1 across input resolutions
+    and convolutional depths. Larger and deeper models generally improve F1;
+    hardware cost also informs selection of the 256 by 256, seven-stage model.}
+\end{figure}
+
+\section{On-FPGA Checker}
+\label{sec:on-fpga-checker}
+
+We next map the trained bitstream classifier into FPGA logic and consider how
+the resulting checker can be placed in the Coyote deployment path. The hardware
+design consists of two components: deterministic byte-stream preprocessing and
+the quantized CNN classifier. Importantly, both execute on the FPGA, allowing inspection to
+take place without a separate host-side classification stage.
+Figure~\ref{fig:coyote-network-standalone} shows how these components could
+support a standalone, network-attached Coyote FPGA.
+
+\subsection{Hardware Generation}
+\label{sec:hardware-generation}
+
+We convert the trained QKeras CNN to hardware using
+hls4ml~\cite{duarte2018fast,aarrestad2021fast}. hls4ml translates the quantized
+network into an HLS implementation, which is first evaluated through C
+simulation and subsequently synthesized to RTL. The final models use
+quantization-aware training, so the weight and activation precision used during
+training already reflects the quantized representation targeted by the generated
+hardware.
+
+Before synthesis, we compare the hls4ml C-simulation output against the
+corresponding QKeras model. We require matching classifications on the
+validation inputs and inspect output deviations before synthesis. This provides
+a parity check between the trained model and its fixed-point hardware
+implementation.
+
+The preprocessing operation from Section~\ref{sec:method-preprocessing} is
+implemented separately in HLS C++ and lowered to RTL. It operates directly on
+the incoming bitstream bytes and reproduces the deterministic sampling,
+padding, inversion, and normalization used during training. Board measurements
+include data delivery and overlapping preprocessing and inference. We define
+the timing origin of each experiment in Section~\ref{sec:eval-setup}; HLS
+latency estimates are not substituted for these measurements.
+
+\subsection{Hardware Optimization}
+\label{sec:hardware-optimization}
+
+We optimize the implementation after fixing the trained weights and numerical
+configuration. Two changes address different costs. Streaming overlaps pixel
+production with CNN execution, while arithmetic reuse shares hardware across
+operations. Both preserve the preprocessing and classification function.
+
+\paragraph{Streaming preprocessing and inference.}
+The initial wrapper stores the complete preprocessed image before starting
+the CNN. Consequently, input delivery and preprocessing must finish before
+CNN execution begins. Our streaming wrapper instead connects the preprocessor
+to the CNN through a bounded FIFO and starts the CNN after the first valid
+pixel. Independent hardware processes can then produce and consume pixels
+concurrently. Empty and full FIFOs apply backpressure rather than injecting
+invalid pixels or overwriting unread data. The first-pixel launch guard also
+prevents padding logic from advancing the CNN before a new frame starts.
+
+Streaming removes the complete-image dependency, but does not remove the
+work of receiving and sampling the input. A consumer that is faster than
+pixel production waits for data; a slower consumer stalls the producer.
+Therefore, the latency benefit depends on the relative delivery,
+preprocessing and CNN rates. Section~\ref{sec:eval-streaming} measures this
+change with an otherwise matched buffered implementation.
+
+\paragraph{Per-layer arithmetic reuse.}
+The hls4ml reuse factor controls sharing of arithmetic units across operations.
+Increasing reuse can reduce DSP use while increasing the computation interval
+or initiation interval of a layer. A global reuse factor does not capture the
+different spatial dimensions and operation counts of successive convolutional
+stages. We therefore keep the early layers highly parallel and progressively
+increase reuse in later layers, measuring the resulting latency rather than
+assuming that DSP savings translate directly into an end-to-end penalty.
+
+We use native hls4ml strategies and reuse-factor settings. We do not modify
+the generated CNN kernels or use the earlier custom first-convolution
+specialization. The trained model, preprocessing semantics and weights remain
+fixed throughout the comparison. The deployed checker additionally uses FIFO
+depths selected through native hls4ml profiling with a 1,024-entry profiling
+capacity and checked on the board. This capacity is a profiling parameter,
+not a statement that every deployed FIFO contains 1,024 entries. We attribute
+DSP reductions to the reuse-factor comparison and keep FIFO tuning separate.
+
+\subsection{Proposed Coyote Integration}
+\label{sec:coyote-integration}
+
+Coyote separates trusted platform services from partially reconfigurable user
+regions, providing a natural location for bitstream inspection before
+PR~\cite{ramhorst2025coyote}. We propose placing the checker in this trusted
+deployment path on a standalone, network-attached FPGA, as shown in
+Figure~\ref{fig:coyote-network-standalone}. A remote client submits a partial
+bitstream through Coyote's networking interface. The implemented checker
+receives network input and produces a verdict in FPGA logic. An enforcing
+admission controller is the remaining step toward this standalone deployment.
+
+Network ingress retains the raw bitstream in HBM while forwarding its
+bytes to the checker. Preprocessing produces pixels incrementally for the
+quantized CNN, overlapping inspection with input reception. Retaining the
+original bytes is necessary because the downsampled CNN input cannot be used
+to configure the user region.
+
+Trusted admission logic would compare the CNN's maliciousness score against
+the configured threshold. Only after acceptance and complete input reception
+would the PR controller read the staged bitstream and configure the selected
+user region. Rejected bitstreams would be discarded and logged.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/coyote_network_standalone.pdf}
+    \caption{Proposed standalone Coyote inspection accelerator. The
+    highlighted sequence follows a user bitstream through 100G network
+    ingress, HBM staging, inspection, and admission to PR of a selected vFPGA.
+    The checker produces a verdict; PR loads the accepted raw bitstream from
+    HBM after complete input reception. The original Coyote services and user
+    regions are retained. Submission uses networking rather than the shell's
+    XDMA core.}
+    \label{fig:coyote-network-standalone}
+    \Description{A remote client sends a partial bitstream over the network
+    into a standalone Coyote FPGA. Network ingress feeds HBM staging and a
+    checker containing preprocessing and a quantized CNN. The checker sends
+    its verdict to PR control, which releases accepted, fully received
+    bitstreams from HBM to a reconfigurable user region. Rejected inputs are
+    discarded and logged. All inspection and admission components are inside
+    the FPGA boundary.}
+\end{figure}
+
+We implement network reception, concurrent HBM staging, preprocessing and
+CNN inspection. Section~\ref{sec:eval-setup} measures this network-to-verdict
+path and an alternative GPU inspection path. The benchmark host prepares
+buffers and generates network traffic; no embedded CPU is implemented.
+Connecting a trusted verdict to an enforcing PR controller remains future
+work. The measured completion endpoint is not execution of partial
+reconfiguration.
+
+\section{Evaluation}
+\label{sec:evaluation}
+
+We evaluate the selected $256\times256$, seven-stage checker along three
+axes. First, we retain the held-out detection-quality evaluation. Second, we
+isolate the latency benefit of streaming and the resource tradeoff from
+per-layer arithmetic reuse. Third, we compare FPGA inspection with GPU
+offloading while receiving raw bitstreams through the network.
+
+\subsection{Experimental Setup}
+\label{sec:eval-setup}
+
+Detection quality uses the held-out test set from Section~\ref{sec:ml-inspection}.
+The positive class is malicious RO, and the probability threshold is 0.5.
+A false negative accepts a malicious bitstream; a false positive rejects a
+benign accelerator. Hardware optimizations do not retrain the classifier or
+change this threshold.
+
+\paragraph{Network platform.}
+Figure~\ref{fig:benchmark-setup} shows the measured paths. A ConnectX-5 NIC
+supplies RoCE-v2 traffic over a 100\,GbE interface to an Alveo U55C. The
+FPGA accepts application payload into a ring, retains the complete raw input
+in HBM and supplies the inspection path concurrently. The network clock is
+250\,MHz, the application clock is 200\,MHz and the HBM clock is 350\,MHz.
+The FPGA's active PCIe link is Gen3 $\times$16; the AMD Instinct MI210 GPU
+uses Gen4 $\times$16. FPGA and GPU are attached to NUMA nodes 1 and 0.
+The diagram represents logical data paths, not an asserted PCIe-switch
+layout. The two implementations execute in separate programmed sessions.
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/net_journal_setup.pdf}
+    \caption{Measured network inspection paths. Incoming RoCE payload is
+    staged in HBM while the FPGA either preprocesses it for its quantized
+    CNN or forwards it over PCIe P2P to the GPU. Both paths end at verdict
+    availability inside the FPGA. Dashed control paths occur before
+    measurement; network submission still uses host software. PR enforcement
+    is not part of this benchmark.}
+    \label{fig:benchmark-setup}
+    \Description{A network sender feeds the U55C through RoCE. The input
+    ring branches to HBM storage and inspection. FPGA inspection streams
+    pixels into the CNN. GPU inspection forwards input over PCIe to MI210
+    and returns a verdict through an autonomously polled mailbox.}
+\end{figure}
+
+\paragraph{Compared implementations.}
+\texttt{FPGA\_HLS4ML} uses the resource-optimized quantized CNN in the
+network wrapper (OPT12). \texttt{GPU\_P2P} uses the corresponding float
+model on MI210 (OPT17). It reuses the R06 implementation optimized through
+XLA compilation and cached ConcreteFunction execution. Before measurement,
+the host prepares a finite batch of complete GPU sequences. Each sequence
+waits for FPGA readiness, executes preprocessing and inference, and publishes
+the result in a GPU mailbox. The FPGA polls for the matching verdict.
+No per-request CPU launch, synchronization or verdict publication is required
+between readiness and the returned result. Preparation and NIC submission
+still involve the host. Each inference processes one input; prequeuing
+multiple sequences does not increase the model batch size.
+
+\paragraph{Workloads, repetitions and timing.}
+We use eight real bitstreams (R1--R8, 5.28--53.10\,MiB) and four synthetic
+sizes (4, 16, 64 and 128\,MiB minus 64 bytes for the largest case). Input
+bytes and hashes match between implementations. We program each variant
+twice, reverse the variant order in the second round, and collect 20 warmups
+followed by 200 measurements per input and round. This produces 9,600
+measured calls and 960 excluded warmups. Plots show pooled medians and p95;
+round-specific medians are retained for repeatability checks.
+
+The primary interval begins at the first accepted application payload inside
+the FPGA and ends when the verdict is available there. It includes network
+reception after that first event, preprocessing, inference and, for the GPU,
+P2P forwarding and result retrieval. Sender preparation, file access, GPU
+compilation, warmup and queue preparation are excluded. Complete input
+reception and HBM storage have separate timestamps. They can overlap
+inspection and are not added to the verdict interval. This is an application
+network-to-verdict measurement, not sender-to-verdict latency.
+
+\paragraph{Validation.}
+Each session begins with changing-input checks. The FPGA must reproduce
+its quantized reference output. The GPU path checks input snapshots,
+numerical agreement with its float CPU reference, request identity,
+completion accounting and drain. GPU numerical tolerance is unchanged
+from the accepted runtime. All four sessions passed beginning validation,
+collection and cleanup. An additional 32-case audit varied input data,
+buffer reuse, request sizes and submission delays; exact acquired GPU bytes
+and result publication checks passed. These checks support the measured
+configuration. They do not assert a universal PCIe/external-DMA coherence
+proof, and instrumented audit timing is excluded from the latency results.
+
+\paragraph{Optimization study.}
+Before networking integration, we investigated streaming and arithmetic
+reuse with input supplied over PCIe on the U55C. We use the matched
+October 13 campaign, at a 250\,MHz application clock, to isolate these
+changes. Its hardware interval is accepted arm to FPGA verdict and includes
+input delivery. The models, inputs and measurement convention are fixed
+within that study. We compare changes within each experiment; we do not
+subtract its latencies from the 200\,MHz network measurements.
+
+\subsection{Detection Quality}
+\label{sec:eval-detection}
+
+Table~\ref{tab:detection-results} reports the detection quality of the selected
+checker on the held-out test set. The model reaches 87.7\% accuracy and an F1
+score of 88.5\%. It detects 92.0\% of the malicious bitstreams, corresponding to
+an FNR of 8.0\%. Its ROC AUC of 95.1\% indicates that the model provides
+substantial separation between the benign and malicious classes across possible
+decision thresholds.
+
+\begin{table}[tbp]
+    \centering
+    \caption{Detection quality of the selected $256^2$-input, seven-layer
+    checker on the held-out test set.}
+    \label{tab:detection-results}
+    \small
+    \begin{tabular}{@{}rrrrrr@{}}
+        \toprule
+        Accuracy & F1 & TPR & FNR & FPR & ROC AUC \\
+        \midrule
+        87.7\% & 88.5\% & 92.0\% & 8.0\% & 16.9\% & 95.1\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The security-relevant error is the FNR because each false negative represents an
+malicious bitstream that would pass the checker. At the default threshold,
+the model misses 8.0\% of malicious test samples. The corresponding FPR is
+16.9\%, meaning that the same operating point rejects a non-negligible fraction
+of benign applications.
+
+This trade-off depends on the decision threshold. Reducing the threshold would
+reject more malicious bitstreams, but would also block more benign
+accelerators. Increasing it would reduce the operational cost of false positives
+while admitting more malicious designs. We use threshold 0.5 as a fixed and
+reproducible threshold throughout the evaluation. A production deployment
+could instead select the threshold according to an explicit platform policy, such
+as minimizing the FNR subject to a maximum acceptable FPR.
+
+% Optional figure if an ROC plot is generated.
+%
+% \begin{figure}[tbp]
+%     \centering
+%     \includegraphics[width=\columnwidth]{figures/checker_roc.pdf}
+%     \caption{ROC curve of the selected on-FPGA checker. The marker shows
+%     the operating point produced by probability threshold 0.5.}
+%     \label{fig:checker-roc}
+% \end{figure}
+
+\subsection{Latency Optimization through Streaming}
+\label{sec:eval-hardware}
+\label{sec:eval-streaming}
+
+We compare the buffered wrapper (OPT0) with streaming (OPT1), retaining the
+same CNN configuration and weights. Figure~\ref{fig:streaming-ablation}
+shows both the scheduling change and the measured latency. At 4\,MiB,
+streaming reduces median latency from 1.429 to 1.101\,ms (22.9\%). At
+16\,MiB, latency falls from 2.414 to 1.339\,ms (44.5\%). The absolute
+saving is approximately 1.076\,ms at both 64\,MiB and the largest input,
+while the relative benefit falls to 16.9\% and 9.3\%, respectively.
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/net_journal_streaming.pdf}
+    \caption{Buffering versus streaming with the same CNN. Bars compare accepted-arm-to-verdict medians with p95 ticks. The
+    lower timelines use measured 4 MiB trials nearest the corresponding
+    medians; CNN spans include waiting for input. The comparison holds
+    the numerical model and reuse factors fixed.}
+    \label{fig:streaming-ablation}
+    \Description{Buffering starts CNN execution only after the image is
+    produced. Streaming overlaps pixel production and CNN consumption.
+    Measured latency decreases at all four synthetic input sizes.}
+\end{figure}
+
+The large-input results illustrate the overlap mechanism. Buffering serializes
+image production and CNN execution, whereas streaming allows most CNN work
+to progress during delivery. Increasing input size increases the portion of
+latency that must still be spent receiving the bitstream. The same mechanism
+is used in the network implementation, but the ablation does not assign a
+numerical streaming speedup to the NET path without a buffered NET control.
+A short interval after reception is also not the CNN's total execution time.
+
+\subsection{Resource Optimization through Arithmetic Reuse}
+\label{sec:eval-reuse}
+
+We next increase reuse in successive late convolutional stages while leaving
+the streaming wrapper and FIFO policy fixed. Table~\ref{tab:reuse-settings}
+records the selected configurations. Conv0 and conv1 retain the latency
+strategy and reuse factor one. Conv2 retains the resource strategy and
+reuse factor 36; conv3--conv6 also use the resource strategy.
+
+\begin{table}[tbp]
+    \centering
+    \caption{Per-layer reuse settings and routed wrapper DSP counts.
+    Latency is the measured 4\,MiB accepted-arm-to-verdict median.}
+    \label{tab:reuse-settings}
+    \small
+    \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Configuration & Conv3/4 & Conv5/6 & DSPs & Latency (ms) \\
+    \midrule
+    Streaming & 36 & 32 & 1,328 & 1.1013 \\
+    B2 & 36 & 144 & 879 & 1.1065 \\
+    Broader B2 & 72 & 144 & 711 & 1.1107 \\
+    Aggressive B2 & 72 & 288 & 648 & 1.1176 \\
+    \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/net_journal_reuse.pdf}
+    \caption{Reuse reduces routed wrapper DSPs at a small measured latency
+    cost. Utilization uses total U55C capacity; latency uses matched 4\,MiB
+    measurements. The latency axis is truncated to show the change.}
+    \label{fig:reuse-tradeoff}
+    \Description{Increasing per-layer reuse reduces DSPs from 1328 to 648.
+    The corresponding 4 MiB median latency rises from 1.1013 to 1.1176
+    milliseconds.}
+\end{figure}
+
+Aggressive reuse reduces the wrapper DSP count by 51.2\%, from 14.72\%
+to 7.18\% of U55C capacity. At 4\,MiB, the measured latency increases by
+16.4\,microseconds, or 1.49\%. This is an end-to-end tradeoff in the tested
+configuration, not evidence that reuse has no compute cost. Early layers
+retain parallelism, and additional latency in later stages can be small
+relative to input delivery and the rest of the pipeline.
+
+The final resource-optimized CNN combines these reuse settings with native
+FIFO optimization (OPT6). The network checker integrates this CNN into OPT12.
+Table~\ref{tab:hardware-results} separates its routed application wrapper
+from the complete design. The network wrapper includes storage, transport,
+interfaces and instrumentation; it is not a CNN-only resource count.
+
+\begin{table}[tbp]
+    \centering
+    \caption{Routed OPT12 resources. Percentages refer to total U55C
+    capacity. BRAM counts are 36-Kib tile equivalents.}
+    \label{tab:hardware-results}
+    \small
+    \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Resource & Application wrapper & Utilization & Full design \\
+    \midrule
+    LUT & 71,521 & 5.49\% & 375,708 \\
+    FF & 112,100 & 4.30\% & 672,923 \\
+    BRAM & 153 & 7.59\% & 491.5 \\
+    DSP & 648 & 7.18\% & 648 \\
+    URAM & 52 & 5.42\% & 79 \\
+    \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Network Inspection versus GPU Offloading}
+\label{sec:eval-gpu}
+
+Both paths receive the same input through RoCE, store the raw bytes in HBM
+and return a verdict to the FPGA. \texttt{FPGA\_HLS4ML} executes the
+quantized model in the streaming pipeline. \texttt{GPU\_P2P} forwards the
+input and executes the corresponding float model. This compares complete
+inspection paths with different numerical implementations, not isolated
+CNN arithmetic on identical kernels.
+
+\paragraph{Synthetic inputs.}
+Figure~\ref{fig:net-synthetic} compares the four synthetic sizes. At 4\,MiB,
+the GPU produces a verdict in 0.774\,ms, compared with 1.392\,ms for the
+FPGA. At 16\,MiB, the FPGA is faster at 1.799 versus 2.630\,ms. At
+64\,MiB, the medians are 7.135 and 9.813\,ms; at the largest input,
+14.250 and 19.133\,ms. The FPGA advantage is 1.46$\times$, 1.38$\times$
+and 1.34$\times$ for those three larger inputs.
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/net_journal_synthetic.pdf}
+    \caption{Network-to-verdict latency and FPGA speedup for synthetic
+    inputs. Bars show pooled medians; ticks show p95 across 400 measurements
+    per input and implementation. GPU/FPGA median ratios above one favor
+    the FPGA. The largest input is 128\,MiB minus 64 bytes.}
+    \label{fig:net-synthetic}
+    \Description{GPU wins at 4 MiB; FPGA wins at 16, 64 and approximately
+    128 MiB. The comparison endpoint is the verdict inside the FPGA.}
+\end{figure}
+
+\paragraph{Real bitstreams.}
+Figure~\ref{fig:real-bitstream-latency} shows R1--R8. FPGA medians range
+from 1.392 to 5.924\,ms and GPU medians from 0.976 to 8.256\,ms. The GPU
+wins for R1 (5.28\,MiB), by 1.43$\times$. The FPGA wins for R2--R8, by
+1.39--1.45$\times$. The observed crossover follows the relative costs of
+streaming consumption, full-input forwarding and GPU computation. It does
+not establish a universal input-size threshold or an intrinsic arithmetic
+advantage for FPGA over GPU.
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/net_journal_real.pdf}
+    \caption{Network-to-verdict latency and FPGA speedup for eight real
+    bitstreams of 5.28--53.10\,MiB. Bars show medians and ticks show p95;
+    ratios use the same pooled cohorts. Each implementation contributes
+    200 measurements from each of two programming rounds per input.}
+    \label{fig:real-bitstream-latency}
+    \Description{FPGA latency ranges from 1.392 to 5.924 milliseconds and
+    GPU latency from 0.976 to 8.256 milliseconds. GPU is faster for the
+    smallest input; FPGA is faster for the other seven.}
+\end{figure}
+
+\paragraph{Reception and execution overlap.}
+Figure~\ref{fig:execution-overlap} places measured events on the same
+network-to-verdict axis. The FPGA consumes pixels while input arrives;
+GPU forwarding overlaps reception before the queued computation produces
+its result. For R1, the representative FPGA trial receives the complete
+input at 1.273 ms and produces the verdict at 1.392 ms; the GPU path
+receives the input at 0.807 ms and returns its verdict at 0.976 ms.
+For R8, FPGA reception ends at 5.873 ms and the verdict arrives at
+5.923 ms, while the GPU path reaches these events at 8.078 and 8.256 ms. Input reception includes application backpressure, so equal
+wire speed does not imply equal measured reception spans. The intervals
+show when activity occurs, not an additive list of independent costs.
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/net_journal_timeline.pdf}
+    \caption{Measured event intervals for representative small and large
+    NET inputs. The primary boundary is first accepted payload to FPGA
+    verdict. Reception, storage and inspection may overlap. The interval
+    remaining after complete reception includes any unfinished computation,
+    publication and result retrieval; it is not isolated inference time.}
+    \label{fig:execution-overlap}
+    \Description{Separate FPGA and GPU panels place reception and verdict
+    events on elapsed-time axes for a small and a large input. Concurrent
+    activities are displayed as overlapping lanes rather than summed.}
+\end{figure}
+
+\paragraph{Repeatability.}
+The maximum absolute per-input median change between the two programming
+rounds is 0.006\% for FPGA and 2.064\% for GPU. These are observed changes
+across two rounds, not confidence bounds for all future programming events.
+All primary results use the validated repeat. The earlier exploratory run
+is excluded rather than pooled into the reported distribution.
+
+\subsection{Implications for Deployment}
+\label{sec:eval-deployment}
+
+The network implementation stages the full bitstream while inspecting it,
+so reception, storage and checking do not form three serial delays. In the
+measured calls, HBM storage completed by verdict availability. A deployment
+controller could therefore use this endpoint to decide whether the staged
+input is eligible for PR. We have not implemented that enforcing controller
+or measured the subsequent reconfiguration operation.
+
+We do not add the complete network-to-verdict interval to a published
+invocation time: doing so can count input delivery twice and ignores the
+measured overlap. Likewise, the interval after reception is a remaining wait,
+not the total work of the checker. Establishing incremental deployment overhead
+requires a matched end-to-end deployment baseline with the same network,
+storage and PR path.
+
+\section{Discussion and Conclusion}
+
+The experiments show that a compact quantized checker can inspect network
+input directly on the FPGA. Streaming changes the scheduling dependency
+between preprocessing and inference, while per-layer reuse reduces arithmetic
+resources with a small measured latency penalty in the optimization study.
+The network comparison shows why inspection-path performance depends on data
+movement as well as inference: the GPU wins on the smallest input, whereas
+the FPGA's streaming path is faster for the seven larger real inputs.
+
+The security evaluation remains focused on RO-based malicious bitstreams.
+An 8.0\% false-negative rate does not provide a security guarantee, and wider
+attack coverage requires additional data and evaluation. The numerical
+implementations differ between FPGA and GPU. Network tests use four-byte
+aligned inputs; the existing odd-length RoCE limitation is not resolved by
+these measurements. The correctness checks establish observed behavior on
+the tested configuration, not a universal external-DMA memory-ordering theorem.
+
+The current prototype implements network reception, full-input storage and
+classification through verdict availability. An enforcing PR decision path,
+production timeout handling and broader deployment validation remain future
+work. Within this scope, the measured results support integrating inspection
+into the FPGA data path while exposing the latency, resource and accuracy
+tradeoffs explicitly.
+
+
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{sample-base}
+
+\end{document}
+\endinput
+%%
+%% End of file `sigconf.tex'.

@@ -38,6 +38,11 @@ def hashes(root):
 
 def validation_labels(run):
     """Propagate explicit skipped validation without promoting collection success."""
+    from bench_admission import resolve_admission
+
+    admitted = resolve_admission(run)
+    if admitted is not None:
+        return admitted
     spec = read(run / 'definition.json')
     provisional = spec['report'].get('scientific_admission') == 'provisional'
     statuses = []

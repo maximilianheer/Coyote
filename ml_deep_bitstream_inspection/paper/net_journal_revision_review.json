@@ -1,0 +1,29 @@
+{
+  "created": "2026-11-15T16:04:17.288209+01:00",
+  "status": "passed",
+  "compiled_pages": 17,
+  "net_trials": 9600,
+  "figure_statistic_checks": 336,
+  "source_hash_checks": 42,
+  "admission_regression_tests": 37,
+  "pdf_visual_review": "abstract and all changed design/evaluation/conclusion pages inspected",
+  "old_results_removed": true,
+  "related_work_and_detection_text_unchanged": true,
+  "figure_labels": "FPGA_HLS4ML and GPU_P2P; no prequeued/provisional labels",
+  "existing_warnings": "Pre-existing related-work table overfull boxes; no new undefined references/citations or overfull evaluation text.",
+  "files_sha256": {
+    "paper/sigconf.tex": "a4ba49073ff844bfb95d95140d8aaa60f96c34c65d6be441edb6083009473eb3",
+    "paper/sigconf.pdf": "a9398afcad9b5f1f07d95de0fb5138618ca829ce067634128dbc0b60cb2ad865",
+    "paper/generate_net_journal_figures.py": "9f9a2e98e02d2f0a8520394b132953adafc1d9fe29a3f46b2d8d207d17b569e9",
+    "paper/figures/net_journal_evidence.json": "c3924264661662f690a7b92103c9a3a1d7ecc976ab00affc05e8739bf48465b4",
+    "paper/figures/net_journal_review.json": "e59f8e5dbf46fe55c1482aa63cf38e0dc2ceb20f08e454549af0f627bc5595b8",
+    "paper/figures/net_journal_setup.pdf": "93b6beba07c78c58109295e57fa5110843f970934d3e20ab69ac8b332d3efb09",
+    "paper/figures/net_journal_streaming.pdf": "138da638f0a0c49d3a4b566564c9e55225d6165ce1e5d1bc8220e25739b14e52",
+    "paper/figures/net_journal_synthetic.pdf": "cbf8634a6c615783aced22d68591e0f91467874a29d3cb3cfa5f7013cfe7f066",
+    "paper/figures/net_journal_real.pdf": "db41cdfd7e36847f75c4202a167e941a17ea808482bedb44c1947e7e375c406c",
+    "paper/figures/net_journal_reuse.pdf": "00414773c24928d1ce8a2e2f22be69d839462c43e6ec7491dec1a670a052d031",
+    "paper/figures/net_journal_timeline.pdf": "3475487716bdfd81f53a01e7712173bb28b9382ff31a32d17f28ffbd50dffe20",
+    "paper/figures/net_journal_figures.zip": "a304fab947bd13622185995670cf6641c6178a864ed8fd7b6195875f2f8bc9ea"
+  },
+  "pagination_note": "Removed unused editorial received/revised/accepted TODO placeholders that otherwise produced a trailing blank page."
+}

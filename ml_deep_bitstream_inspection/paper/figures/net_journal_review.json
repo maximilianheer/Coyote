@@ -1,0 +1,175 @@
+{
+  "status": "passed",
+  "source_hashes_verified": 45,
+  "statistic_checks": 336,
+  "net_measured_trials": 9600,
+  "editable_shape_counts": {
+    "net_journal_setup": 185,
+    "net_journal_synthetic": 74,
+    "net_journal_real": 116,
+    "net_journal_timeline": 56,
+    "net_journal_streaming": 70,
+    "net_journal_reuse": 60
+  },
+  "pdf_text_within_page": true,
+  "prohibited_figure_labels_absent": true,
+  "visual_review": "Six PNG exports inspected; corrected streaming label overlap and missing diamond glyph. Representative timelines show measured event partitions, not isolated inference.",
+  "outputs_sha256": {
+    "net_journal_setup.pptx": "86e128b5fbd78fc5b2d5f20e641340cc615b020c0c365995371d6dc5f4527db1",
+    "net_journal_setup.pdf": "70a3fca424c37d982fd9ee079b90788c3d4155b87808c044ac1bbb1fe08eff32",
+    "net_journal_setup.png": "bab1ee39e1ba8271a8014fffb2ec3cf8431109414c518f28f94a9aeedc3023a9",
+    "net_journal_synthetic.pptx": "307b22290d8d8e2b16fdd0fbbb1c2eb83f41e88ddc597e5ed7664c060f449149",
+    "net_journal_synthetic.pdf": "cbf8634a6c615783aced22d68591e0f91467874a29d3cb3cfa5f7013cfe7f066",
+    "net_journal_synthetic.png": "8f5d256654c9e83ad7f58f3bc3bf3b37b3212d59109c12d86b928b2e97b7600c",
+    "net_journal_real.pptx": "e9b1e4242aa597d572508b766547330d0855c70e294954a828588eece29f938e",
+    "net_journal_real.pdf": "db41cdfd7e36847f75c4202a167e941a17ea808482bedb44c1947e7e375c406c",
+    "net_journal_real.png": "29e181063a977595dc0dc0cb0b14d5b596f3c1bbb01fe07fcc95278a878b5f92",
+    "net_journal_timeline.pptx": "92932b72b9d0235556d9e033817eb91e1c1808252228c0924705efbd64f34476",
+    "net_journal_timeline.pdf": "3475487716bdfd81f53a01e7712173bb28b9382ff31a32d17f28ffbd50dffe20",
+    "net_journal_timeline.png": "fe1fd0c961b22d4cb2dd15c056a36a9b0062f79e979e17e504af6cad30df2da2",
+    "net_journal_streaming.pptx": "70d551c2c9b6c1a68885517392e7f6b1773b4da36791123d0a3c05f0c04b4905",
+    "net_journal_streaming.pdf": "138da638f0a0c49d3a4b566564c9e55225d6165ce1e5d1bc8220e25739b14e52",
+    "net_journal_streaming.png": "38abbc152f13cdf60093aeb2f2685b94e83d1281036103162b980ace26e906e5",
+    "net_journal_reuse.pptx": "f021d41a507b728cf8516a94c81f339724c131c33097d950b2269cf25258ea1a",
+    "net_journal_reuse.pdf": "00414773c24928d1ce8a2e2f22be69d839462c43e6ec7491dec1a670a052d031",
+    "net_journal_reuse.png": "a1a0d620dd13cd9fa2edd559b85bfa039c83aca717c67d09501e697e778ed55c"
+  },
+  "setup_style_revision": {
+    "created": "2026-11-15T17:11:25.714466+01:00",
+    "scope": "Figure 6 presentation only; measured data and other figures unchanged",
+    "previous_generator_sha256": "9f9a2e98e02d2f0a8520394b132953adafc1d9fe29a3f46b2d8d207d17b569e9",
+    "mutable_state_changes": {
+      "hls4ml/optimize/runs/experiment_queue/experiments/2026-11-10_130442_OPT12_OPT17_NET_PROVISIONAL_20261110_a10069/revisions/008/measurements/2026-11-11_035305_OPT12_OPT17_NET_PROVISIONAL_20261110_2b8a3dd9/state.json": {
+        "recorded_sha256": "9ff3c66f68b03a8d04d4b611cfc98cb64acdaf42dd0bddf2ecc00137b39f91ab",
+        "current_sha256": "2725aba5e75fe1abca0d13cb96e498bf7d6b35fb469a20afcb71c00d75fba7fd"
+      }
+    },
+    "statistical_checks": "Existing 336-check result retained; measurement source hashes reverified, no new measurements",
+    "sources_sha256": {
+      "paper/generate_net_journal_figures.py": "4939589e991f96c2dfd15405a800d071fa2fad4b78da79d0b2a803b16e8220cb",
+      "paper/generate_net_setup.py": "d67f9b54482f9ba940087745cafbb9a6ff65bdd0ae8001e3ad473ada81a520e7",
+      "paper/generate_coyote_benchmark_setup.py": "2dd3f825779aa2ee87323c764f8722febd8798bdce5eff36b28c53d6efcc83cb",
+      "related_work/coyote-figure.pptx": "aa6ff87d74a54abbb11b37bac2658ee836479dad8bd93d3b155b1e6077793d53",
+      "related_work/[hls4ml] ML-Based Deep Bitstream Inspection for Serverless FPGAs .pptx": "f54dae3cb5b5c7cbfee0885344dcaf12d69b99f3b30983e0efd43d3d55de5d91"
+    },
+    "outputs_sha256": {
+      "net_journal_setup.pptx": "c4145deb46d94add829a871f4a27cf561d064ef88cb2298755599f6fe128d1a3",
+      "net_journal_setup.pdf": "4515042bc091a136139124cbcfe4e3e1d707cedaa13d90d8320aa67900afa46a",
+      "net_journal_setup.png": "eaadb428a49f80cbf75fca49ddda8a2924a2ca02725838f7e1939d769e09554e"
+    },
+    "native_objects_including_groups": 248,
+    "top_level_shapes": 131,
+    "raster_pictures": 0,
+    "pptx_fonts": [
+      "Arial"
+    ],
+    "visual_review": "PNG and compiled manuscript Figure 6 inspected; matching Coyote artwork, no label/connector overlaps"
+  },
+  "setup_icon_revision": {
+    "created": "2026-11-15T17:15:12.145619+01:00",
+    "scope": "Figure 6 icon-led refinement; measurements and other figures unchanged",
+    "source_sha256": "4dd6c96d5fe60ee1d777c5d3b186274d0ac7346bbce217efab0496177a673ae7",
+    "outputs_sha256": {
+      "net_journal_setup.pdf": "3736f24b0cca3f150967d4709f32c71c493a362133fe7582d54eebfe73dee370",
+      "net_journal_setup.png": "dcca06bd0a035f81871c70746d835dfcf73f4f6a8cec69a7bd3785240245a6a2",
+      "net_journal_setup.pptx": "1ba372b441c3a9b4c22c106a416d5b2b236309ff01200b6ff40e290a1871fefd"
+    },
+    "native_objects_including_groups": 294,
+    "top_level_shapes": 165,
+    "raster_pictures": 0,
+    "pptx_fonts": [
+      "Arial"
+    ],
+    "label_word_count": 27,
+    "visual_review": "PNG inspected: original Coyote icons, short labels and editable pixel/queue/clock geometry; no overlaps"
+  },
+  "setup_layout_revision": {
+    "created": "2026-11-15T17:19:17.204720+01:00",
+    "scope": "Figure 6 layout refinement; measurements and other figures unchanged",
+    "changes": [
+      "Connected equal-size timestamp callouts",
+      "Alternative A/B badges",
+      "FPGA polling icon distinct from returned verdict",
+      "Store, Preprocess and CNN labels",
+      "Tighter headers and larger compute blocks"
+    ],
+    "source_sha256": "f9f970613427153498c9197ad2c24cc5f64418c6bceab435c5255500f7ea208b",
+    "previous_generator_sha256": "4dd6c96d5fe60ee1d777c5d3b186274d0ac7346bbce217efab0496177a673ae7",
+    "outputs_sha256": {
+      "net_journal_setup.pdf": "6a7c5e384c18896bd90fb1c2e1ae56b32a7ea056a75a6e4e7285fd8ca7465d05",
+      "net_journal_setup.png": "b07afa467a7d062e1821e17dc5f2d91e01341ab3ba34e57bde160bf1aa3a695e",
+      "net_journal_setup.pptx": "1032a8cbf27ff49051165cee33705239eb605e9fdf8bb1acc80ae8c7b5468aca"
+    },
+    "native_objects_including_groups": 315,
+    "top_level_shapes": 185,
+    "raster_pictures": 0,
+    "pptx_fonts": [
+      "Arial"
+    ],
+    "visual_review": "PNG and compiled page 12 inspected; callouts, connectors and text readable without collisions",
+    "compiled_pdf_sha256": "853e44f66269d869cbbbc1c44f94507c0d67675ee93cb8c2a0ad654023bf2858"
+  },
+  "setup_three_pass_revision": {
+    "created": "2026-11-15T17:24:50.431890+01:00",
+    "scope": "Three inspect-and-improve passes on Figure 6; measurements and other figures unchanged",
+    "passes": [
+      {
+        "pass": 1,
+        "improvement": "Symmetric compute blocks; larger icons and labels; precision associated with each CNN",
+        "visual_review": "Rendered PNG inspected before proceeding",
+        "native_objects": 313,
+        "raster_pictures": 0,
+        "files_sha256": {
+          "generate_net_setup.py": "9b0e122603c892023ee38a0fb81652dc4974bd7b6988be6af57ee18239fcc3c3",
+          "net_journal_setup.pdf": "83bb25ef1fa5920488c0e1078c1785bd0624e31af5066430a9c374d6b995616d",
+          "net_journal_setup.png": "19f63541aade185e29d5d7af1109f94704e9fc5d94be48b77e14c954ff6d9470",
+          "net_journal_setup.pptx": "be9670bb83a231a2f5c99d34f072334648b7928493239e145e85dca7baff96b0"
+        }
+      },
+      {
+        "pass": 2,
+        "improvement": "Gray dashed clock leaders and endpoint markers distinguish timestamps from data paths",
+        "visual_review": "Rendered PNG inspected before proceeding",
+        "native_objects": 315,
+        "raster_pictures": 0,
+        "files_sha256": {
+          "generate_net_setup.py": "0bd79627d19bce5523c1d2b410c015455d8e9faf0f02efc20d2d6a24d903c010",
+          "net_journal_setup.pdf": "cb70da873d132589fe712fb8223d4ee367efb7dc00b0b67139e66231e2a7a870",
+          "net_journal_setup.png": "cdecec8a0351e24b82d4efbe1d2d6b440098d2e6e2dd740004fe94f1898d6cea",
+          "net_journal_setup.pptx": "0efa99ada5ec3c06ef90547513d96bcb64bb2269284a6a0b09fb4a4eb64d5f44"
+        }
+      },
+      {
+        "pass": 3,
+        "improvement": "Grouped device headings, compact A-or-B legend, single-line network label and shorter caption",
+        "visual_review": "Rendered PNG inspected before proceeding",
+        "native_objects": 315,
+        "raster_pictures": 0,
+        "files_sha256": {
+          "generate_net_setup.py": "1221439b6405e635dc397a502f170f127e3d202a3ffa304e625c8474edaba0a4",
+          "net_journal_setup.pdf": "70a3fca424c37d982fd9ee079b90788c3d4155b87808c044ac1bbb1fe08eff32",
+          "net_journal_setup.png": "bab1ee39e1ba8271a8014fffb2ec3cf8431109414c518f28f94a9aeedc3023a9",
+          "net_journal_setup.pptx": "86e128b5fbd78fc5b2d5f20e641340cc615b020c0c365995371d6dc5f4527db1"
+        }
+      }
+    ],
+    "source_sha256": "1221439b6405e635dc397a502f170f127e3d202a3ffa304e625c8474edaba0a4",
+    "previous_generator_sha256": "f9f970613427153498c9197ad2c24cc5f64418c6bceab435c5255500f7ea208b",
+    "outputs_sha256": {
+      "net_journal_setup.pdf": "70a3fca424c37d982fd9ee079b90788c3d4155b87808c044ac1bbb1fe08eff32",
+      "net_journal_setup.png": "bab1ee39e1ba8271a8014fffb2ec3cf8431109414c518f28f94a9aeedc3023a9",
+      "net_journal_setup.pptx": "86e128b5fbd78fc5b2d5f20e641340cc615b020c0c365995371d6dc5f4527db1"
+    },
+    "native_objects_including_groups": 315,
+    "top_level_shapes": 185,
+    "raster_pictures": 0,
+    "pptx_fonts": [
+      "Arial"
+    ],
+    "compiled_paper_review": {
+      "page": 12,
+      "status": "Visually checked at manuscript scale",
+      "pdf_sha256": "a26c76b449b7c214a3d8f732a8808dd475947ec899d7968f4479fde50e5ba116"
+    }
+  }
+}

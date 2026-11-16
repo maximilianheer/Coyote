@@ -1,0 +1,75 @@
+{
+  "created": "2026-11-15T17:29:40.707496+01:00",
+  "figure": 2,
+  "status": "passed",
+  "scope": "Three visual refinements of the proposed threat-model diagram; no experiment data changed",
+  "passes": [
+    {
+      "pass": 1,
+      "improvement": "Short title; shield and gears inside aligned inspection and PR blocks; aligned submission flow",
+      "visual_review": "Rendered PNG inspected before continuing",
+      "native_objects": 84,
+      "raster_pictures": 0,
+      "fonts": [
+        "Arial"
+      ],
+      "files_sha256": {
+        "background_threat_model.pdf": "33089d4788442f3a89dd2a945bab36ca0516177d82aba50547d8c1f6bdf5fa00",
+        "background_threat_model.png": "ce10451078de913044dcebdff95e06e3b601d26cb83c282056e9a60e1506569e",
+        "background_threat_model.pptx": "76dd17620e2639a58c3b68937dd9a4e36ccdd8a7c3f0ab2312eecd9564004231",
+        "generate_threat_model.py": "3f8c6327afcda84cabdf497851cbca0d2c206ea97c4dc25f4eac1b5e4edfab51"
+      }
+    },
+    {
+      "pass": 2,
+      "improvement": "Visible reject/log stop endpoint; explicit proposed gate title; short conditional RO-harm label",
+      "visual_review": "Rendered PNG inspected before continuing",
+      "native_objects": 88,
+      "raster_pictures": 0,
+      "fonts": [
+        "Arial"
+      ],
+      "files_sha256": {
+        "background_threat_model.pdf": "e30fef1ac6dfd035d2e8b58cced7ac310d6bfab0543980c06daa0284aa4db3f5",
+        "background_threat_model.png": "ff031208caf1240ec374a62fa61acaef682dbd461c5f22bbab53f871a60fa7d6",
+        "background_threat_model.pptx": "6b1347aef77c19f1a2f526331d921a6c2c975ddcbd6d9efa0f66f4ea13b708c9",
+        "generate_threat_model.py": "6e4ab4a770d5a35c97efdcfefe4b30fea3cd76cfd90c0b341780473905de8c8a"
+      }
+    },
+    {
+      "pass": 3,
+      "improvement": "Consistent tenant labels; common input junction marker; larger impact icons; original Coyote affected-tenant icon replaces scorpion",
+      "visual_review": "Rendered PNG inspected before continuing",
+      "native_objects": 92,
+      "raster_pictures": 0,
+      "fonts": [
+        "Arial"
+      ],
+      "files_sha256": {
+        "background_threat_model.pdf": "5ff493a20df519ade86050ba3caaebf530e7d3b432f814fd391f6aa9254a4b34",
+        "background_threat_model.png": "98b6c71c2bfc2bb07b53ee11d23be09c250ab6c16d50be646a69d0c9e0d4b178",
+        "background_threat_model.pptx": "da328c82ecdefeba719982c34af236c45ede0b6ab70bcb5b1637bb7b9531dc2a",
+        "generate_threat_model.py": "6df3cb9e23ecfdc30f400c2cfd7f02794d13d310288ce0c67e7b7358c9b07142"
+      }
+    }
+  ],
+  "scientific_scope_preserved": "The checker is implemented; the full PR admission path is proposed. Harm is conditional on admitted malicious logic.",
+  "source_sha256": {
+    "paper/generate_threat_model.py": "6df3cb9e23ecfdc30f400c2cfd7f02794d13d310288ce0c67e7b7358c9b07142",
+    "paper/generate_background_figure.py": "b0569b9050530c50d49ab06a653a83f85445614102e1d687bb58ac89897ba059",
+    "paper/generate_coyote_benchmark_setup.py": "2dd3f825779aa2ee87323c764f8722febd8798bdce5eff36b28c53d6efcc83cb",
+    "paper/generate_local_inspection_figures.py": "451a0d1685db072c5de257008ca4a72eac827f0ac92fd357b75a5da8d991c34e",
+    "related_work/[hls4ml] ML-Based Deep Bitstream Inspection for Serverless FPGAs .pptx": "f54dae3cb5b5c7cbfee0885344dcaf12d69b99f3b30983e0efd43d3d55de5d91",
+    "related_work/coyote-figure.pptx": "aa6ff87d74a54abbb11b37bac2658ee836479dad8bd93d3b155b1e6077793d53"
+  },
+  "outputs_sha256": {
+    "background_threat_model.pptx": "da328c82ecdefeba719982c34af236c45ede0b6ab70bcb5b1637bb7b9531dc2a",
+    "background_threat_model.pdf": "5ff493a20df519ade86050ba3caaebf530e7d3b432f814fd391f6aa9254a4b34",
+    "background_threat_model.png": "98b6c71c2bfc2bb07b53ee11d23be09c250ab6c16d50be646a69d0c9e0d4b178"
+  },
+  "compiled_paper_review": {
+    "page": 4,
+    "status": "Inspected at manuscript scale",
+    "pdf_sha256": "2b9d3cb9af81fdfb888d2b28f3bf94a2133da554c43514e8ed74dc69e0b1e198"
+  }
+}

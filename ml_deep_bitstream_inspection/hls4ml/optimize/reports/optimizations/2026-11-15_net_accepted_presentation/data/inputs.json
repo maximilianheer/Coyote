@@ -1,0 +1,98 @@
+[
+  {
+    "id": "real_18876484",
+    "group": "real",
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/experiment_queue/experiments/2026-11-10_130442_OPT12_OPT17_NET_PROVISIONAL_20261110_a10069/revisions/008/bundle/inputs/real_18876484.bin",
+    "sha256": "521d2745e73a87f74a951e751ac3d6f862bb0395afe99162f152e8390812011b",
+    "quantized_bits": "415a2800",
+    "bytes": 18876484
+  },
+  {
+    "id": "synthetic_16777216",
+    "group": "synthetic",
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/experiment_queue/experiments/2026-11-10_130442_OPT12_OPT17_NET_PROVISIONAL_20261110_a10069/revisions/008/bundle/inputs/synthetic_16777216.bin",
+    "sha256": "44fa594745908203fb86c31fb0696d412ca3ee6df59f34479b7d2c16cb24bd8c",
+    "quantized_bits": "416cd800",
+    "bytes": 16777216
+  },
+  {
+    "id": "real_5540996",
+    "group": "real",
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/experiment_queue/experiments/2026-11-10_130442_OPT12_OPT17_NET_PROVISIONAL_20261110_a10069/revisions/008/bundle/inputs/real_5540996.bin",
+    "sha256": "51607d35fa6ebb6b255161c83cc4fa57bc4c70f34cb52d3a141d489e0321aafd",
+    "quantized_bits": "42071000",
+    "bytes": 5540996
+  },
+  {
+    "id": "synthetic_4194304",
+    "group": "synthetic",
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/experiment_queue/experiments/2026-11-10_130442_OPT12_OPT17_NET_PROVISIONAL_20261110_a10069/revisions/008/bundle/inputs/synthetic_4194304.bin",
+    "sha256": "71ae6c2386d223ebb90d1ac1e8861740d305aefc9e7a2282d50e864e039736f5",
+    "quantized_bits": "41ab3c00",
+    "bytes": 4194304
+  },
+  {
+    "id": "real_41278872",
+    "group": "real",
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/experiment_queue/experiments/2026-11-10_130442_OPT12_OPT17_NET_PROVISIONAL_20261110_a10069/revisions/008/bundle/inputs/real_41278872.bin",
+    "sha256": "28c3ec6e93431c5f337906d6ffa65c8bd253545b421270740ae9283d09cc0644",
+    "quantized_bits": "40136000",
+    "bytes": 41278872
+  },
+  {
+    "id": "real_30323588",
+    "group": "real",
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/experiment_queue/experiments/2026-11-10_130442_OPT12_OPT17_NET_PROVISIONAL_20261110_a10069/revisions/008/bundle/inputs/real_30323588.bin",
+    "sha256": "e84994793a9c4c4820f53215bf46eacf54907218992c933022d07e1ba12ca2ba",
+    "quantized_bits": "c09d5800",
+    "bytes": 30323588
+  },
+  {
+    "id": "synthetic_134217664",
+    "group": "synthetic",
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/experiment_queue/experiments/2026-11-10_130442_OPT12_OPT17_NET_PROVISIONAL_20261110_a10069/revisions/008/bundle/inputs/synthetic_134217664.bin",
+    "sha256": "55a44d60e9f2d783e21b890160c679d812b859d0ec8c030bc8270a02af1212e6",
+    "quantized_bits": "41684c00",
+    "bytes": 134217664
+  },
+  {
+    "id": "real_12004440",
+    "group": "real",
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/experiment_queue/experiments/2026-11-10_130442_OPT12_OPT17_NET_PROVISIONAL_20261110_a10069/revisions/008/bundle/inputs/real_12004440.bin",
+    "sha256": "3ee2a1009ca2ead0cb4aac1afc83b60656b87d94aa3ceedfdc609ae2b6046aca",
+    "quantized_bits": "41b2be00",
+    "bytes": 12004440
+  },
+  {
+    "id": "real_34162708",
+    "group": "real",
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/experiment_queue/experiments/2026-11-10_130442_OPT12_OPT17_NET_PROVISIONAL_20261110_a10069/revisions/008/bundle/inputs/real_34162708.bin",
+    "sha256": "bb4e3cd2e788d07b875b660752b65e548ee1ed42afecd5f99b06f75c48fed347",
+    "quantized_bits": "c0a6d000",
+    "bytes": 34162708
+  },
+  {
+    "id": "real_55676772",
+    "group": "real",
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/experiment_queue/experiments/2026-11-10_130442_OPT12_OPT17_NET_PROVISIONAL_20261110_a10069/revisions/008/bundle/inputs/real_55676772.bin",
+    "sha256": "e2a084d7fcd9f32523e8f8f16eb99016e895294091e4a8831cec04e90338e750",
+    "quantized_bits": "4115e000",
+    "bytes": 55676772
+  },
+  {
+    "id": "real_48540364",
+    "group": "real",
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/experiment_queue/experiments/2026-11-10_130442_OPT12_OPT17_NET_PROVISIONAL_20261110_a10069/revisions/008/bundle/inputs/real_48540364.bin",
+    "sha256": "6a2fcc47677532bb6f8c10720bacf8cbeeb99ae3225a0ecd8235286f0f890131",
+    "quantized_bits": "41710c00",
+    "bytes": 48540364
+  },
+  {
+    "id": "synthetic_67108864",
+    "group": "synthetic",
+    "path": "/pub/scratch/sdeheredia/Coyote/ml_deep_bitstream_inspection/hls4ml/optimize/runs/experiment_queue/experiments/2026-11-10_130442_OPT12_OPT17_NET_PROVISIONAL_20261110_a10069/revisions/008/bundle/inputs/synthetic_67108864.bin",
+    "sha256": "d2e475137897c87411431defbd97a0ecf5bccd064a1a7a136316b0a7e3952c6b",
+    "quantized_bits": "41b54000",
+    "bytes": 67108864
+  }
+]

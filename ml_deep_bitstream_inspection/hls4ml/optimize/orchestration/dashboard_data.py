@@ -8,6 +8,7 @@ import threading
 import time
 
 from campaign_actions import retry_problem, version
+from bench_admission import resolve_admission
 from runner import alive
 
 DONE = {'complete', 'complete_provisional', 'passed', 'accepted', 'cancelled', 'superseded', 'archive'}
@@ -239,7 +240,7 @@ class Catalog:
                 definition = self.read(run / 'definition.json')
                 row['variants'] = [v['id'] for v in definition.get('variants', [])]
                 row['total'] = len(self.read(run / 'state.json').get('sessions', []))
-                row['admission'] = definition.get('report', {}).get('scientific_admission', 'unclassified')
+                row['admission'] = (resolve_admission(run) or definition.get('report', {})).get('scientific_admission', 'unclassified')
             if state.get('recovery_required'):
                 row['reason'] = 'Device recovery required; benchmark dispatch is quarantined.'
             elif row['status'] == 'repair_pending':
@@ -296,7 +297,7 @@ class Catalog:
             state = self.read(root / 'state.json')
             spec = self.read(root / 'definition.json')
             row.update(category='benchmarks', name=spec.get('name', root.name),
-                       status=state.get('status', 'unknown'), admission=spec.get('report', {}).get('scientific_admission', 'unclassified'),
+                       status=state.get('status', 'unknown'), admission=(resolve_admission(root) or spec.get('report', {})).get('scientific_admission', 'unclassified'),
                        modified=mtime(root / 'state.json'))
         elif kind == 'report':
             row.update(category='benchmarks', name=root.stem, report=self.file(root), reason='Existing report · original date and qualifications preserved')

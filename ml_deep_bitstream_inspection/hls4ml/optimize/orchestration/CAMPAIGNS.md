@@ -522,3 +522,29 @@ submission. The browser retains drafts and reuses its request ID after an ambigu
 connection failure. Conversations are paged by cursor; the UI retains the latest
 300 events. Historical per-attempt **Agent activity** remains a separate read-only
 view. The queue/controller API is implemented in `campaign_agents.py`.
+
+## Explicit admission of completed observations
+
+A user can admit a completed, validated provisional campaign without rerunning
+hardware or rewriting sealed observations:
+
+```sh
+python3 hls4ml/optimize/orchestration/campaign_admission.py CAMPAIGN_PATH \
+  --reason 'The explicit user decision and supporting validation evidence'
+```
+
+The command requires all selected sessions, beginning admission, collection and
+cleanup to have passed. It refuses skipped validation and active recovery. It
+pins the run, definition, seal, selected attempts, receipts and canonical trial
+files in `admission_decision.json`. The coordinator and run status become
+`complete`, with standard admission and primary-result eligibility. Prior state
+is archived under the campaign's `admissions/` directory. Repeating the same
+operation is idempotent; a different decision is not silently substituted.
+
+Maintained `bench_common.validation_labels(run)` resolves the effective labels
+and verifies the admission evidence. Reports and dashboard entries honor this
+record. An explicit admission does not claim that a deferred technical proof
+passed. Historical trial/receipt labels remain untouched, and the decision never
+applies to a different run. Maintained report rendering selects the current
+renderer when a decision is present, because older frozen renderers cannot
+interpret this later decision.

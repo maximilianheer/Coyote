@@ -22,7 +22,7 @@ from bench_common import deliver, hashes, lock, notify, read, session_alive, sha
 from runner import identity, save
 
 HERE = Path(__file__).resolve().parent
-ENGINE = ['benchctl.py', 'bench_common.py', 'bench_session.py', 'bench_report.py', 'runner.py', 'execution_policy.py']
+ENGINE = ['benchctl.py', 'bench_common.py', 'bench_session.py', 'bench_report.py', 'bench_admission.py', 'runner.py', 'execution_policy.py']
 DEFAULTS = {'rounds': 2, 'reverse_alternate_rounds': True, 'warmups': 20,
             'repetitions': 200, 'timeout_seconds': 7200}
 LIVE_GUARDIANS = {}
@@ -343,7 +343,12 @@ def render(run, output=None, recipe=None, renderer=None):
     # An explicit presentation revision may use a maintained renderer while the
     # measured engine and all trial evidence remain sealed and verified.
     if renderer is None:
-        renderer = run / 'snapshot/engine/bench_report.py'
+        if (run / 'admission_decision.json').exists():
+            # Frozen renderers predate explicit admission decisions.
+            validation_labels(run)
+            renderer = Path(__file__).resolve().parent / 'bench_report.py'
+        else:
+            renderer = run / 'snapshot/engine/bench_report.py'
     command = [sys.executable, '-B', str(renderer),
                str(run), str(destination)]
     if recipe:

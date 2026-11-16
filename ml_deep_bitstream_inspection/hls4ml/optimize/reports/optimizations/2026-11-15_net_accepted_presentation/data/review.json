@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "measured_trials": 9600,
+  "statistic_checks": 864,
+  "pages": 11,
+  "standalone_figures": 8,
+  "source_hashes": "matched",
+  "output_hashes": "matched",
+  "pdf_text_within_page": true,
+  "scientific_admission": "standard",
+  "eligible_for_primary_results": true,
+  "ordering_argument": "no universal proof claimed; empirical benchmark admitted"
+}

@@ -77,6 +77,12 @@ def report(run, output, recipe_path=None):
     spec, rows, stats, evidence = analyze(run)
     labels_status = validation_labels(run)
     skipped = labels_status.get('validation_status') == 'not_run'
+    if labels_status.get('admission_decision'):
+        evidence[labels_status['admission_decision']] = labels_status['admission_decision_sha256']
+        # Export current labels while preserving original raw qualification facts.
+        for row in rows:
+            row['recorded_scientific_admission'] = row.get('scientific_admission')
+            row.update(labels_status)
     output.mkdir(parents=True, exist_ok=True)
     data = output / 'data'
     figures = output / 'figures'
@@ -102,7 +108,7 @@ def report(run, output, recipe_path=None):
         (output / 'recipe.yaml').write_bytes(recipe_path.read_bytes())
     save(output / 'report_definition.json', {'recipes': recipes,
                                             **labels_status,
-                                            'scientific_admission': spec['report'].get('scientific_admission', 'standard'),
+                                            'scientific_admission': labels_status['scientific_admission'],
                                             'experiment_sha256': sha(run / 'definition.json'),
                                             'renderer_sha256': sha(Path(__file__)),
                                             'numpy': np.__version__,
@@ -117,7 +123,7 @@ def report(run, output, recipe_path=None):
     pdf = PdfPages(output / 'report.pdf')
 
     def export(fig, name):
-        if spec['report'].get('scientific_admission') == 'provisional':
+        if labels_status['scientific_admission'] == 'provisional':
             disclosure = 'PROVISIONAL — NOT ADMITTED TO PRIMARY RESULTS'
             if skipped:
                 disclosure += ' — VALIDATION NOT RUN'
@@ -171,7 +177,7 @@ def report(run, output, recipe_path=None):
 
     created = datetime.now().astimezone().isoformat()
     scope = spec['metrics'][primary]
-    provisional = spec['report'].get('scientific_admission') == 'provisional'
+    provisional = labels_status['scientific_admission'] == 'provisional'
     if provisional:
         text_page('PROVISIONAL — NOT ADMITTED TO PRIMARY RESULTS', [
             spec['report']['waiver_reason'],
@@ -195,7 +201,9 @@ def report(run, output, recipe_path=None):
         policy_description = 'Strict adapter qualification policy.'
     text_page(spec['name'] + ' — benchmark report', [
         'Created: ' + created, 'Run: ' + str(run),
-        'Revision: ' + spec['revision'], spec['purpose'],
+        'Revision: ' + spec['revision'],
+        (read(Path(labels_status['admission_decision']))['reason']
+         if labels_status.get('admission_decision') else spec['purpose']),
         'Primary metric: ' + primary,
         f"Scope: {scope['start']} → {scope['end']}; input residency: {scope['residency']}",
         'Simulation: ' + str(spec['environment']['simulation']),
