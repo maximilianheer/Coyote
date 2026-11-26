@@ -467,10 +467,10 @@ static int vfpga_net_stop(struct net_device *dev)
 void vfpga_net_irq_dispatch(struct vfpga_dev *vfpga)
 {
     // NAPI poll call to handle the packet reception 
-    dbg_info("Dispatching NAPI poll for FPGA-NIC \n"); 
+    /* dbg_info("Dispatching NAPI poll for FPGA-NIC \n"); 
     dbg_info("vfpga_net_irq_dispatch: NAPI struct address: %p\n", &vfpga->napi);
     dbg_info("napi.dev=%p, ndev=%p\n", vfpga->napi.dev, vfpga->ndev);
-    dbg_info("napi.poll=%p\n", vfpga->napi.poll);
+    dbg_info("napi.poll=%p\n", vfpga->napi.poll); */ 
     // napi_enable(&vfpga->napi);
     napi_schedule(&vfpga->napi);
 }

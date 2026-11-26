@@ -88,6 +88,12 @@ module design_user_logic_c{{ c_cnfg }}_{{ c_reg }} (
     AXI4SR.s                    axis_host_networking_rx, 
     AXI4SR.m                    axis_host_networking_tx, 
 {% endif %}
+
+{% if cnfg.en_pcc %}
+    // Signal to indicate ongoing PCC reconfiguration 
+    metaIntf.m                  pcc_status,  
+{% endif %}
+
     // Clock and reset
     input  wire                 aclk,
     input  wire[0:0]            aresetn
@@ -134,8 +140,11 @@ module design_user_logic_c{{ c_cnfg }}_{{ c_reg }} (
 {% endif %}
 {% if cnfg.en_host_networking %}
 //always_comb axis_host_networking_rx.tie_off_s(); 
-//always_comb axis_host_networkung_tx.tie_off_m(); 
+//always_comb axis_host_networking_tx.tie_off_m(); 
 {% endif %}
+{% if cnfg.en_pcc %}
+// always_comb pcc_status.tie_off_m();
+{% endif %} 
 
 /* ---------------------------------------------------------------------- */
 // USER LOGIC 

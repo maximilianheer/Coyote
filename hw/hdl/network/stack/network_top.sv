@@ -106,6 +106,10 @@ module network_top #(
     AXI4S.m                     m_axis_host_rx,
 `endif
 
+`ifdef EN_PCC 
+    metaIntf.s                  pcc_status_in, 
+`endif 
+
     // Clocks
     input  wire                 aclk,
     input  wire                 aresetn,
@@ -218,6 +222,10 @@ metaIntf #(.STYPE(req_t)) rdma_wr_req_aclk ();
 AXI4S #(.AXI4S_DATA_BITS(AXI_NET_BITS)) axis_rdma_rd_req_aclk ();
 AXI4S #(.AXI4S_DATA_BITS(AXI_NET_BITS)) axis_rdma_rd_rsp_aclk ();
 AXI4S #(.AXI4S_DATA_BITS(AXI_NET_BITS)) axis_rdma_wr_aclk ();
+
+// Programmable Congestion Control 
+metaIntf #(.STYPE(pcc_status_t)) pcc_status_n_clk();
+metaIntf #(.STYPE(pcc_status_t)) pcc_status_aclk();
 
 // Host Networking 
 AXI4S #(.AXI4S_DATA_BITS(AXI_NET_BITS)) axis_host_tx_n_clk();
@@ -340,6 +348,10 @@ network_stack inst_network_stack (
     .m_axis_rdma_mem_wr(axis_rdma_mem_wr_n_clk),
 `endif 
 
+`ifdef EN_PCC 
+    .pcc_status_in(pcc_status_n_clk),
+`endif
+
 `ifdef EN_TCP
     .s_tcp_listen_req(tcp_listen_req_n_clk),
     .m_tcp_listen_rsp(tcp_listen_rsp_n_clk),
@@ -460,6 +472,36 @@ network_slice_array #(
     );
 
 `endif
+
+/**
+ * PCC 
+ */
+`ifdef EN_PCC
+    // PCC clock crossing
+    pcc_ccross_net_late #(
+        .ENABLED(CROSS_LATE)
+    ) inst_pcc_status_ccross_net_late (
+        .m_pcc_status_nclk(pcc_status_n_clk),
+        .s_pcc_status_aclk(pcc_status_aclk),
+        .nclk(n_clk),
+        .nresetn(n_resetn),
+        .aclk(aclk),
+        .aresetn(aresetn)
+    );
+
+    pcc_status_slice_array_dyn #(
+        .N_STAGES(N_REG_NET_S0)
+    ) inst_pcc_status_slice_array_dyn_nw_top (
+        // Network
+        .m_pcc_status_n(pcc_status_aclk),
+        
+        // User
+        .s_pcc_status_u(pcc_status_in),
+        
+        .aclk(aclk),
+        .aresetn(aresetn)
+    );
+`endif 
 
 /**
  * RDMA

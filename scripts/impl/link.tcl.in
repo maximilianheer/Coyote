@@ -68,8 +68,11 @@ for {set j 0}  {$j < $cfg(n_reg)} {incr j} {
     eval $cmd
 }
 
-# Link
-link_design -mode default -reconfig_partitions {inst_shell} -part $part -top cyt_top
+# Add floorplan
+
+# Link -> Trace path from shell down to inst_flow_control and put it hereby
+# How to draw a floorplan: 
+link_design -mode default -reconfig_partitions {inst_shell/inst_network_top/inst_network_stack/inst_roce_stack/inst_rdma_flow} -part $part -top cyt_top
 write_checkpoint -force "$dcp_dir/shell_linked.dcp"
 
 #########################################################################################################

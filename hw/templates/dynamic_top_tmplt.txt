@@ -101,6 +101,9 @@ module design_dynamic_top #(
     AXI4S.m                                     m_axis_host_tx, 
     AXI4S.s                                     s_axis_host_rx, 
 {% endif %}
+{% if cnfg.en_pcc %}
+    metaIntf.m                                  pcc_status_out,
+{% endif %}
 {% if cnfg.en_wb %}
     // Writeback
     metaIntf.m                                  m_wback,
@@ -943,6 +946,88 @@ module design_dynamic_top #(
 
 {% endif %}
 
+{% if cnfg.en_pcc %}
+    // ================-----------------------------------------------------------------
+    // PCC
+    // ================-----------------------------------------------------------------
+
+    // Slice 0
+    // ----------------------------------------------------------------------
+    metaIntf #(.STYPE(pcc_status_t)) pcc_status_s0 ();
+
+    pcc_status_slice_array_dyn #(
+        .N_STAGES(N_REG_DYN_HOST_S0)
+    ) inst_pcc_status_slice_array_0 (
+        .aclk(aclk),
+        .aresetn(aresetn),
+        .m_pcc_status_n(pcc_status_out),
+        .s_pcc_status_u(pcc_status_s0)
+    );
+
+    // For now: Hardcode commands from vFPGA #1, everything else set to 0
+    metaIntf #(.STYPE(pcc_status_t)) pcc_status_s1 [N_REGIONS] ();
+
+    for(genvar i = 2; i < N_REGIONS; i++) begin 
+        assign pcc_status_s1[i].ready = 1'b1;
+    end 
+    assign pcc_status_s1[0].ready = 1'b1;
+
+    assign pcc_status_s1[1].ready = pcc_status_s0.ready;
+    assign pcc_status_s0.valid = pcc_status_s1[1].valid;
+    assign pcc_status_s0.data = pcc_status_s1[1].data;
+
+    // Clock crossing (if enabled)
+    metaIntf #(.STYPE(pcc_status_t)) pcc_status_s2 [N_REGIONS] ();
+
+    {% if cnfg.en_uclk %}
+        for(genvar i = 0; i < N_REGIONS; i++) begin
+            pcc_status_ccross_ul (
+                .nclk(aclk),
+                .nresetn(aresetn),  
+                .aclk(uclk),
+                .aresetn(uresetn),
+                .m_pcc_status_nclk(pcc_status_s1[i]),
+                .s_pcc_status_aclk(pcc_status_s2[i])
+            );
+        end
+    {% else %}
+
+        // No crossing configured
+        for(genvar i = 0; i < N_REGIONS; i++) begin
+            `META_ASSIGN(pcc_status_s2[i], pcc_status_s1[i])
+        end
+
+    {% endif %}
+
+    // Slice 1 
+    // ----------------------------------------------------------------------
+
+    metaIntf #(.STYPE(pcc_status_t)) pcc_status_s3 [N_REGIONS] ();
+
+    for(genvar i = 0; i < N_REGIONS; i++) begin 
+        pcc_status_slice_array_ul #(
+            .N_STAGES(N_REG_DYN_HOST_S1)
+        ) inst_pcc_status_slice_array_1 (
+{% if cnfg.en_uclk %}
+            .aclk(uclk),
+            .aresetn(uresetn),
+{% else %}
+            .aclk(aclk),        
+            .aresetn(aresetn),
+{% endif %}
+            .m_pcc_status_n(pcc_status_s2[i]),
+            .s_pcc_status_u(pcc_status_s3[i])
+        ); 
+    end
+
+    // Decoupling
+    // ----------------------------------------------------------------------
+
+    metaIntf #(.STYPE(pcc_status_t)) pcc_status_src_ul [N_REGIONS] ();
+    meta_decoupler (.decouple(decouple_uclk), .s_meta(pcc_status_src_ul), .m_meta(pcc_status_s3));
+
+{% endif %}
+
     // ================-----------------------------------------------------------------
 	// Rest of interfaces
 	// ================-----------------------------------------------------------------
@@ -1305,6 +1390,11 @@ module design_dynamic_top #(
         .axis_host_networking_sink_rx_tlast(axis_host_rx_ul[{{ i }}].tlast),
         .axis_host_networking_sink_rx_tready(axis_host_rx_ul[{{ i }}].tready),
         .axis_host_networking_sink_rx_tvalid(axis_host_rx_ul[{{ i }}].tvalid),
+{% endif %}
+{% if cnfg.en_pcc %}
+        .pcc_status_src_valid(pcc_status_src_ul[{{ i }}].valid),
+        .pcc_status_src_ready(pcc_status_src_ul[{{ i }}].ready),
+        .pcc_status_src_data(pcc_status_src_ul[{{ i }}].data),
 {% endif %}
         .S_BSCAN_drck(S_BSCAN_drck[{{ i }}]),
         .S_BSCAN_shift(S_BSCAN_shift[{{ i }}]),

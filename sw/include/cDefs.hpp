@@ -116,6 +116,9 @@ namespace coyote {
 // Retrieve static statistics for the XDMA core
 #define IOCTL_STATIC_XDMA_STATS             _IOR('P', 6, unsigned long)
 
+// Trigger reconfiguration of the PCC
+#define IOCTL_RECONFIGURE_PCC                  _IOW('P', 7, unsigned long)
+
 ///////////////////////////////////////////////////
 //              CONTROL REGISTERS               //
 //////////////////////////////////////////////////

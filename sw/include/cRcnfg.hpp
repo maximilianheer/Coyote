@@ -103,7 +103,7 @@ protected:
 	 * @param bitstream partial bitstream to use for reconfiguration, obtainable from reconfigureBase
 	 * @param vfid (optional) vFPGA to reconfigure; default = -1, which reconfigures the entire shell
 	 */
-    void reconfigureBase(bitstream_t bitstream, uint32_t vfid = -1);
+    void reconfigureBase(bitstream_t bitstream, uint32_t vfid = -1, bool is_pcc = false);
 
 	/**
 	 * @brief Allocates a buffer for storing partial bitstream
@@ -148,6 +148,14 @@ public:
 	 * @param vfid vFPGA ID to be reconfigured
 	 */
 	 void reconfigureApp(std::string bitstream_path, int vfid);
+
+	 /**
+	  * @brief PCC reconfiguration 
+	  * 
+	  * @param bitstream_path Path to partial bitstream for the PCC; typically pcc.bin inside build/bitstreams
+	  * Note: the partial bitstream for the PCC is different from the one for the shell
+	  */
+	 void reconfigurePCC(std::string bitstream_path);
 };
 
 }

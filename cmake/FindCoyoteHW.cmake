@@ -153,6 +153,9 @@ set(PMTU_BYTES 8192 CACHE STRING "PMTU size")
 # Enable host networking
 set(EN_HOST_NETWORKING 0 CACHE STRING "Enable host networking")
 
+# Enable PCC for RDMA 
+set(EN_PCC 0 CACHE STRING "Enable PCC for RDMA")
+
 ##
 ## RECONFIGURATION
 ##
@@ -407,6 +410,11 @@ macro(validation_checks_hw)
         ##
         set(EN_DCARD 0)
         set(EN_HCARD 0)
+
+        # PCC only makes sense if RDMA is also activated, so better be safe than sorry 
+        if(EN_PCC)
+            set(EN_RDMA 1)
+        endif()
 
         if(EN_TCP)
             set(N_TCP_CHAN 1)

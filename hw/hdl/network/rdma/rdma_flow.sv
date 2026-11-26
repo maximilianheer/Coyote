@@ -34,13 +34,18 @@ module rdma_flow (
     metaIntf.m                  m_ack,
 
     input  logic                aclk,
-    input  logic                aresetn
+    input  logic                aresetn, 
+    input  logic                external_resetn    
 );
 
 localparam integer RDMA_N_OST = RDMA_N_WR_OUTSTANDING;
 localparam integer RDMA_OST_BITS = $clog2(RDMA_N_OST);
 localparam integer RD_OP = 0;
 localparam integer WR_OP = 1;
+
+// Module reset: Rest if either the aresetn or external_resetn demands a reset. Both are active low.
+logic module_resetn; 
+assign module_resetn = aresetn && external_resetn;
 
 // -- FSM
 typedef enum logic[2:0]  {ST_IDLE, ST_ACK_LUP_WAIT, ST_REQ_LUP_WAIT, ST_ACK_LUP, ST_REQ_LUP} state_t;
@@ -75,7 +80,7 @@ ram_sp_nc #(
 
 // REG
 always_ff @(posedge aclk) begin: PROC_REG
-    if (aresetn == 1'b0) begin
+    if (module_resetn == 1'b0) begin
         state_C <= ST_IDLE;
         addr_C <= 'X;
     end
@@ -188,7 +193,7 @@ queue_meta #(
     .QDEPTH(RDMA_N_OST)
 ) inst_cq (
     .aclk(aclk),
-    .aresetn(aresetn),
+    .aresetn(module_resetn),
     .s_meta(ack_que_in),
     .m_meta(m_ack)
 );
@@ -198,7 +203,7 @@ queue_meta #(
     .QDEPTH(RDMA_N_OST)
 ) inst_sq (
     .aclk(aclk),
-    .aresetn(aresetn),
+    .aresetn(module_resetn),
     .s_meta(req_out),
     .m_meta(m_req)
 );

@@ -58,6 +58,10 @@ module roce_stack (
     AXI4S.s                     s_axis_rdma_rd_rsp,
     AXI4S.m                     m_axis_rdma_wr,
 
+    `ifdef EN_PCC
+    metaIntf.s                  pcc_status_in,
+    `endif 
+
     // IP
     input  logic [31:0]         local_ip_address,
 
@@ -147,24 +151,133 @@ end
 metaIntf #(.STYPE(dack_t)) rdma_ack ();
 logic [RDMA_ACK_BITS-1:0] ack_meta_data;
 
-assign rdma_ack.data.ack.opcode = ack_meta_data[0+:OPCODE_BITS];
-assign rdma_ack.data.ack.remote = 1'b1;
-assign rdma_ack.data.ack.pid  = ack_meta_data[32+:PID_BITS];
-assign rdma_ack.data.ack.vfid = ack_meta_data[32+PID_BITS+:DEST_BITS];
-assign rdma_ack.data.ack.host = ack_meta_data[32+RDMA_QPN_BITS+:1];
-assign rdma_ack.data.ack.dest = ack_meta_data[32+RDMA_QPN_BITS+1+:DEST_BITS];
-assign rdma_ack.data.ack.strm = ack_meta_data[32+RDMA_QPN_BITS+1+DEST_BITS+:STRM_BITS];
-assign rdma_ack.data.ack.rsrvd = 0;
-assign rdma_ack.data.last = ack_meta_data[32+RDMA_QPN_BITS+1+DEST_BITS+STRM_BITS+:1];
+metaIntf #(.STYPE(dack_t)) rdma_ack_fc_in();
+metaIntf #(.STYPE(dack_t)) rdma_ack_fc_out();
+metaIntf #(.STYPE(dack_t)) rdma_ack_bypass();
+metaIntf #(.STYPE(dreq_t)) rdma_sq_fc_in();
+metaIntf #(.STYPE(dreq_t)) rdma_sq_fc_out();
+metaIntf #(.STYPE(dreq_t)) rdma_sq_bypass();
+
+// Vivado cannot resolve sub-field assigns directly through a parameterized
+// interface (rdma_ack.data.ack.*), so build the struct in an intermediate wire.
+dack_t rdma_ack_data;
+assign rdma_ack_data.ack.opcode = ack_meta_data[0+:OPCODE_BITS];
+assign rdma_ack_data.ack.remote = 1'b1;
+assign rdma_ack_data.ack.pid    = ack_meta_data[32+:PID_BITS];
+assign rdma_ack_data.ack.vfid   = ack_meta_data[32+PID_BITS+:DEST_BITS];
+assign rdma_ack_data.ack.host   = ack_meta_data[32+RDMA_QPN_BITS+:1];
+assign rdma_ack_data.ack.dest   = ack_meta_data[32+RDMA_QPN_BITS+1+:DEST_BITS];
+assign rdma_ack_data.ack.strm   = ack_meta_data[32+RDMA_QPN_BITS+1+DEST_BITS+:STRM_BITS];
+assign rdma_ack_data.ack.rsrvd  = 0;
+assign rdma_ack_data.last       = ack_meta_data[32+RDMA_QPN_BITS+1+DEST_BITS+STRM_BITS+:1];
+assign rdma_ack.data = rdma_ack_data;
+
+flow_ctrl_bypass_mux inst_flow_ctrl_bypass_mux (
+    .aclk(nclk),
+    .aresetn(nresetn),
+
+    // PCC Status as input signal
+    `ifdef EN_PCC
+    .pcc_status_in_valid(pcc_status_in.valid),
+    .pcc_status_in_data(pcc_status_in.data),
+    `else
+    .pcc_status_in_valid(1'b0),
+    .pcc_status_in_data('0),
+    `endif
+
+    // Input: Single Command from host
+    .s_req_in(s_rdma_sq),
+
+    // Output: Command to either the flow control or to the bypass 
+    .m_req_fc(rdma_sq_fc_in), 
+    .m_req_bypass(rdma_sq_bypass), 
+
+    // Input: ACK from either the flow control or the bypass 
+    .s_ack_fc(rdma_ack_fc_out),
+    .s_ack_bypass(rdma_ack_bypass),
+
+    // Output: ACK to the host 
+    .m_ack_out(m_rdma_ack)
+);
+
+flow_ctrl_bypass_demux inst_flow_ctrl_bypass_demux (
+    .aclk(nclk),
+    .aresetn(nresetn),
+
+    // PCC Status as input signal
+    `ifdef EN_PCC
+    .pcc_status_in_valid(pcc_status_in.valid),
+    .pcc_status_in_data(pcc_status_in.data),
+    `else
+    .pcc_status_in_valid(1'b0),
+    .pcc_status_in_data('0),
+    `endif
+
+    // Input: Command from either the bypass or the flow control
+    .s_req_fc(rdma_sq_fc_out),
+    .s_req_bypass(rdma_sq_bypass),
+
+    // Output: Command to the stack 
+    .m_req_out(rdma_sq), 
+
+    // Input: ACK from the stack 
+    .s_ack_in(rdma_ack),
+
+    // Output: ACK to either the flow control or the bypass 
+    .m_ack_fc(rdma_ack_fc_in),
+    .m_ack_bypass(rdma_ack_bypass)
+);
+
+// Always keep up the ready signal of the meta-interface
+`ifdef EN_PCC
+assign pcc_status_in.ready = 1'b1;
+`endif
 
 rdma_flow inst_rdma_flow (
     .aclk(nclk),
     .aresetn(nresetn),
-    .s_req(s_rdma_sq),
-    .m_req(rdma_sq),
-    .s_ack(rdma_ack),
-    .m_ack(m_rdma_ack)
+    .s_req(rdma_sq_fc_in),
+    .m_req(rdma_sq_fc_out),
+    .s_ack(rdma_ack_fc_in),
+    .m_ack(rdma_ack_fc_out), 
+
+    // If EN_PCC is enabled use the PCC status as external reset, otherwise tie it off to avoid optimizations
+    `ifdef EN_PCC
+    .external_resetn(!pcc_status_in.valid)
+    `else
+    .external_resetn(1'b1)
+    `endif
 );
+
+`ifdef EN_PCC
+// Put in an ILA to supervise all of this majestic bs
+ila_pcc_status inst_ila_pcc_status (
+    .clk(nclk),
+    .probe0(pcc_status_in.valid),
+    .probe1(pcc_status_in.data), 
+    .probe2(rdma_sq_fc_in.valid),
+    .probe3(rdma_sq_fc_in.ready),
+    .probe4(rdma_sq_fc_out.valid),
+    .probe5(rdma_sq_fc_out.ready),
+    .probe6(pcc_status_in.ready),
+    .probe7(rdma_sq_bypass.valid),
+    .probe8(rdma_sq_bypass.ready),
+    .probe9(rdma_sq.valid),
+    .probe10(rdma_sq.ready),
+    .probe11(s_rdma_sq.valid),
+    .probe12(s_rdma_sq.ready), 
+    .probe13(rdma_ack_fc_in.valid),
+    .probe14(rdma_ack_fc_in.ready), 
+    .probe15(rdma_ack_fc_out.valid), 
+    .probe16(rdma_ack_fc_out.ready),
+    .probe17(rdma_ack_bypass.valid), 
+    .probe18(rdma_ack_bypass.ready), 
+    .probe19(rdma_ack.valid),
+    .probe20(rdma_ack.ready), 
+    .probe21(m_rdma_ack.valid),
+    .probe22(m_rdma_ack.ready)
+);
+`endif // EN_PCC
 
 ///////////////////////////////////////////////////////////////////////////
 //

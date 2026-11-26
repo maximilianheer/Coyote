@@ -169,6 +169,43 @@ long reconfig_dev_ioctl(struct file *file, unsigned int command, unsigned long a
             }
             break;
 
+        // Reconfigure PCC
+        // Stripped down reconfiguration: only the PCC partial region is updated.
+        // The rest of the shell (PCIe, vFPGA devices, interrupts) stays live, so
+        // shell_pci_remove / shell_pci_init must NOT be called here — doing so frees
+        // ctid_chunks and vfpga_dev while open file descriptors still reference them,
+        // causing a use-after-free page fault in vfpga_dev_release.
+        case IOCTL_RECONFIGURE_PCC:
+            ret_val = copy_from_user(&tmp, (unsigned long *)arg, 4 * sizeof(unsigned long));
+            if (ret_val != 0) {
+                pr_warn("user data could not be coppied, return %d\n", ret_val);
+            } else {
+                dbg_info("starting PCC reconfiguration, pid %d\n", current->pid);
+                uint64_t start_time = ktime_get_ns();
+
+                // Lock mutex, to avoid multiple reconfigurations at the same time
+                mutex_lock(&device->rcnfg_lock);
+
+                // Reconfigure and wait until completion
+                ret_val = reconfigure_start(device, tmp[0], tmp[1], tmp[2], tmp[3]);
+                if (ret_val != 0) {
+                    pr_warn("PCC reconfiguration not successful, return %d\n", ret_val);
+                    mutex_unlock(&device->rcnfg_lock);
+                    ret_val = -EIO;
+                    break;
+                }
+
+                wait_event_interruptible(device->waitqueue_rcnfg, atomic_read(&device->wait_rcnfg) == FLAG_SET);
+                atomic_set(&device->wait_rcnfg, FLAG_CLR);
+
+                mutex_unlock(&device->rcnfg_lock);
+
+                uint64_t stop_time = ktime_get_ns();
+                dbg_info("PCC reconfiguration time %llu ms\n", (stop_time - start_time) / (1000 * 1000));
+            }
+
+            break;
+
         // Read PR config
         // Return: partial reconfiguration (EN_PR) enabled or not
         case IOCTL_PR_CNFG:

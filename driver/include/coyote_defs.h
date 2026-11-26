@@ -557,6 +557,7 @@ struct tcpSg {
 #define IOCTL_RECONFIGURE_SHELL _IOW('P', 4, unsigned long)
 #define IOCTL_PR_CNFG _IOR('P', 5, unsigned long)
 #define IOCTL_STATIC_XDMA_STATS _IOR('P', 6, unsigned long)
+#define IOCTL_RECONFIGURE_PCC _IOW('P', 7, unsigned long)
 
 // Sizes of hash tables
 #define USER_HASH_TABLE_ORDER 8

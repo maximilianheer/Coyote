@@ -133,6 +133,8 @@ set_property -dict [list CONFIG.C_PROBE3_WIDTH {512} CONFIG.C_PROBE4_WIDTH {64} 
 create_ip -name ila -vendor xilinx.com -library ip -version 6.2 -module_name ila_mux_host_sink
 set_property -dict [list CONFIG.C_PROBE3_WIDTH {512} CONFIG.C_PROBE4_WIDTH {64} CONFIG.C_PROBE8_WIDTH {512} CONFIG.C_PROBE9_WIDTH {64} CONFIG.C_PROBE12_WIDTH {32} CONFIG.C_PROBE13_WIDTH {28} CONFIG.C_PROBE14_WIDTH {28} CONFIG.C_NUM_OF_PROBES {18} CONFIG.C_EN_STRG_QUAL {1} CONFIG.ALL_PROBE_SAME_MU_CNT {2} CONFIG.C_DATA_DEPTH {8192}] [get_ips ila_mux_host_sink]
 
+create_ip -name ila -vendor xilinx.com -library ip -version 6.2 -module_name ila_pcc_status
+set_property -dict [list CONFIG.C_PROBE1_WIDTH {8} CONFIG.C_NUM_OF_PROBES {23} CONFIG.C_EN_STRG_QUAL {1} CONFIG.ALL_PROBE_SAME_MU_CNT {2} CONFIG.C_DATA_DEPTH {4096}] [get_ips ila_pcc_status] 
 
 create_ip -name ila -vendor xilinx.com -library ip -version 6.2 -module_name ila_tlb_fsm
 set_property -dict [list CONFIG.C_PROBE2_WIDTH {128} CONFIG.C_PROBE5_WIDTH {96} CONFIG.C_PROBE6_WIDTH {96} CONFIG.C_PROBE7_WIDTH {5} CONFIG.C_NUM_OF_PROBES {8} CONFIG.C_EN_STRG_QUAL {1} CONFIG.ALL_PROBE_SAME_MU_CNT {2} CONFIG.C_DATA_DEPTH {8192}] [get_ips ila_tlb_fsm]
@@ -167,6 +169,24 @@ set_property -dict [list CONFIG.TDATA_NUM_BYTES {64} CONFIG.REG_CONFIG {8} CONFI
 
 create_ip -name axis_clock_converter -vendor xilinx.com -library ip -version 1.1 -module_name axis_clock_converter_host_networking_data_512
 set_property -dict [list CONFIG.TDATA_NUM_BYTES {64} CONFIG.HAS_TKEEP {1} CONFIG.HAS_TLAST {1} CONFIG.SYNCHRONIZATION_STAGES {4}] [get_ips axis_clock_converter_host_networking_data_512]
+
+
+##
+## PCC
+##
+
+create_ip -name axis_data_fifo -vendor xilinx.com -library ip -version 2.0 -module_name axis_data_fifo_pcc_ccross_data_8
+set_property -dict [list CONFIG.TDATA_NUM_BYTES {1} CONFIG.IS_ACLK_ASYNC {1} CONFIG.FIFO_DEPTH {512} CONFIG.HAS_TKEEP {0} CONFIG.HAS_TLAST {0} ] [get_ips axis_data_fifo_pcc_ccross_data_8]
+
+create_ip -name axis_data_fifo -vendor xilinx.com -library ip -version 2.0 -module_name axis_data_fifo_pcc_data_8
+set_property -dict [list CONFIG.TDATA_NUM_BYTES {1} CONFIG.FIFO_DEPTH {512} CONFIG.HAS_TKEEP {0} CONFIG.HAS_TLAST {0}] [get_ips axis_data_fifo_pcc_data_8]
+
+create_ip -name axis_register_slice -vendor xilinx.com -library ip -version 1.1 -module_name axis_register_slice_pcc_data_8
+set_property -dict [list CONFIG.TDATA_NUM_BYTES {1} CONFIG.REG_CONFIG {8} CONFIG.HAS_TKEEP {0} CONFIG.HAS_TLAST {0} ] [get_ips axis_register_slice_pcc_data_8]
+
+create_ip -name axis_clock_converter -vendor xilinx.com -library ip -version 1.1 -module_name axis_clock_converter_pcc_data_8
+set_property -dict [list CONFIG.TDATA_NUM_BYTES {1} CONFIG.HAS_TKEEP {0} CONFIG.HAS_TLAST {0} CONFIG.SYNCHRONIZATION_STAGES {4}] [get_ips axis_clock_converter_pcc_data_8]
+
 
 ##
 ## RDMA

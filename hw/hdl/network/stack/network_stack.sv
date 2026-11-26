@@ -108,6 +108,10 @@ module network_stack #(
     AXI4S.m                     m_axis_host_rx,
 `endif
 
+`ifdef EN_PCC 
+    metaIntf.s                  pcc_status_in,
+`endif 
+
     /* Network streams */
     AXI4S.s                     s_axis_net,
     AXI4S.m                     m_axis_net
@@ -924,6 +928,11 @@ roce_stack inst_roce_stack (
     .s_axis_rdma_rd_req(s_axis_rdma_rd_req),
     .s_axis_rdma_rd_rsp(s_axis_rdma_rd_rsp),
     .m_axis_rdma_wr(m_axis_rdma_wr),
+
+    `ifdef EN_PCC
+    // Channel in the meta interface that indicates that currently we're undergoing a swap of the installed CC
+    .pcc_status_in(pcc_status_in), 
+    `endif 
     
     // IP
     //.local_ip_address_V(link_local_ipv6_address), // Use IPv6 addr

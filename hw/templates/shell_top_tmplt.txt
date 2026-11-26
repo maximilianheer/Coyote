@@ -731,6 +731,9 @@ module shell_top (
     AXI4S axis_host_tx (); 
     AXI4S axis_host_rx (); 
 {% endif %}
+{% if cnfg.en_pcc %}
+    metaIntf #(.STYPE(pcc_status_t)) pcc_status ();
+{% endif %}
     
     network_top #(
 {% if cnfg.en_nclk %}
@@ -796,6 +799,9 @@ module shell_top (
 {% if cnfg.en_host_networking %}
         .s_axis_host_tx(axis_host_tx), 
         .m_axis_host_rx(axis_host_rx), 
+{% endif %}
+{% if cnfg.en_pcc %}
+        .pcc_status_in(pcc_status),
 {% endif %}
         .aclk(aclk),
         .aresetn(aresetn),
@@ -1340,6 +1346,9 @@ module shell_top (
 {% if cnfg.en_host_networking %}
         .m_axis_host_tx(axis_host_tx), 
         .s_axis_host_rx(axis_host_rx),
+{% endif %}
+{% if cnfg.en_pcc %}
+        .pcc_status_out(pcc_status), 
 {% endif %}
 {% if cnfg.en_wb %}
         .m_wback(wback),

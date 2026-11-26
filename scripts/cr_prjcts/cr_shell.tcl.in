@@ -103,6 +103,9 @@ if {$cfg(en_net) eq 1} {
     if {$cfg(en_host_networking) eq 1} {
         add_files "$hw_dir/hdl/network/host_networking"
     }
+    if {$cfg(en_pcc) eq 1} {
+        add_files "$hw_dir/hdl/network/programmable_congestion_control"
+    }
 }
 add_files "$proj_dir/hdl"
 

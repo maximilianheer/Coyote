@@ -152,10 +152,15 @@ bitstream_t cRcnfg::readBitstream(std::ifstream& fb) {
 	return std::make_pair(vaddr, len);
 }
 
-void cRcnfg::reconfigureBase(bitstream_t bitstream, uint32_t vfid) {
+// Add an argument that indicates whether the reconfiguration is for PCC -> default false
+void cRcnfg::reconfigureBase(bitstream_t bitstream, uint32_t vfid, bool is_pcc) {
 	DBG2(
 		"cRcnfg: reconfigureBase called with virtual address 0x" << std::hex << std::get<0>(bitstream) 
 		<< std::dec << ", length " << std::get<1>(bitstream) << " and vFPGA ID " << vfid
+	);
+
+	printf("cRcnfg: reconfigureBase called with virtual address 0x%lx, length %u and vFPGA ID %u\n", 
+		reinterpret_cast<uint64_t>(std::get<0>(bitstream)), std::get<1>(bitstream), vfid
 	);
 
 	// Arguments to be passed to the driver's IOCTL call
@@ -165,20 +170,32 @@ void cRcnfg::reconfigureBase(bitstream_t bitstream, uint32_t vfid) {
 	tmp[2] = static_cast<uint64_t>(pid);
 	tmp[3] = static_cast<uint64_t>(crid);
 
-	if(vfid != -1) {
-		tmp[4] = static_cast<uint64_t>(vfid);
+	if(!is_pcc) {
+		if(vfid != -1) {
+			tmp[4] = static_cast<uint64_t>(vfid);
 
-		DBG2("cRcnfg: Starting app reconfiguration");
-		if (ioctl(reconfig_dev_fd, IOCTL_RECONFIGURE_APP, &tmp)) {
-			throw std::runtime_error("ERROR: IOCTL_RECONFIGURE_APP failed");
+			DBG2("cRcnfg: Starting app reconfiguration");
+			if (ioctl(reconfig_dev_fd, IOCTL_RECONFIGURE_APP, &tmp)) {
+				throw std::runtime_error("ERROR: IOCTL_RECONFIGURE_APP failed");
+			}
+			DBG2("cRcnfg: App reconfiguration completed");
+		} else {
+			DBG2("cRcnfg: Starting shell reconfiguration");
+			if (ioctl(reconfig_dev_fd, IOCTL_RECONFIGURE_SHELL, &tmp)) {
+				throw std::runtime_error("ERROR: IOCTL_RECONFIGURE_SHELL failed");
+			}
+			DBG2("cRcnfg: Shell reconfiguration completed");
 		}
-		DBG2("cRcnfg: App reconfiguration completed");
 	} else {
-		DBG2("cRcnfg: Starting shell reconfiguration");
-		if (ioctl(reconfig_dev_fd, IOCTL_RECONFIGURE_SHELL, &tmp)) {
-			throw std::runtime_error("ERROR: IOCTL_RECONFIGURE_SHELL failed");
+		// For PCC, vfid is not needed as the driver already knows the PCC is being reconfigured and that it corresponds to vFPGA 0
+		DBG2("cRcnfg: Starting PCC reconfiguration");
+		printf("cRcnfg: Starting PCC reconfiguration\n");
+		if (ioctl(reconfig_dev_fd, IOCTL_RECONFIGURE_PCC, &tmp)) {
+			throw std::runtime_error("ERROR: IOCTL_RECONFIGURE_PCC failed");
 		}
-		DBG2("cRcnfg: Shell reconfiguration completed");
+		DBG2("cRcnfg: PCC reconfiguration completed");
+		printf("cRcnfg: PCC reconfiguration completed\n");
+
 	}
 }
 
@@ -206,6 +223,22 @@ void cRcnfg::reconfigureApp(std::string bitstream_path, int vfid) {
 	bitstream_t bitstream = readBitstream(bitstream_file);
 	bitstream_file.close();
 	reconfigureBase(bitstream, vfid);
+}
+
+void cRcnfg::reconfigurePCC(std::string bitstream_path) {
+	DBG2("cRcnfg: Called reconfigurePCC"); 
+	printf("cRcnfg: Called reconfigurePCC\n");
+	
+	// Read bitstream from file and trigger reconfiguration
+	std::ifstream bitstream_file(bitstream_path, std::ios::ate | std::ios::binary);
+	if (!bitstream_file) {
+		throw std::runtime_error("ERROR: PCC bitstream could not be opened; please check the provided bitstream path...");
+	}
+	bitstream_t bitstream = readBitstream(bitstream_file);
+	bitstream_file.close();
+	printf("cRcnfg: Bitstream read from file, now triggering reconfiguration\n");
+	reconfigureBase(bitstream, 0, true); // vFPGA ID for PCC is 0
+	printf("cRcnfg: Reconfiguration finished\n");
 }
 
 }

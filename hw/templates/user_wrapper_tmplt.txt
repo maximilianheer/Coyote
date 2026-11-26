@@ -191,6 +191,13 @@ module design_user_wrapper_{{ c_reg }} (
     (* io_buffer_type = "none" *) input  logic                                axis_host_networking_sink_rx_tvalid,
 
 {% endif %}
+{% if cnfg.en_pcc %}
+    // Meta-Interface to indicate ongoing PCC reconfiguration to the RDMA network stack  
+    (* io_buffer_type = "none" *) output pcc_status_t                         pcc_status_src_data,
+    (* io_buffer_type = "none" *) output logic                                pcc_status_src_valid,
+    (* io_buffer_type = "none" *) input  logic                                pcc_status_src_ready,
+
+{% endif %}
     // BSCAN
     (* io_buffer_type = "none" *) input  logic                                S_BSCAN_drck,
     (* io_buffer_type = "none" *) input  logic                                S_BSCAN_shift,
@@ -451,6 +458,15 @@ module design_user_wrapper_{{ c_reg }} (
     assign axis_host_networking_src_tx.tready = axis_host_networking_src_tx_tready; 
 
 {% endif %}
+{% if cnfg.en_pcc %}
+    // PCC reconfiguration signal
+    metaIntf #(.STYPE(pcc_status_t)) pcc_status_src();
+    metaIntf #(.STYPE(pcc_status_t)) pcc_status_src_int();
+
+    assign pcc_status_src_valid = pcc_status_src.valid;
+    assign pcc_status_src_data  = pcc_status_src.data;
+    assign pcc_status_src.ready = pcc_status_src_ready;
+{% endif %}
 {% if cnfg.en_user_reg %}
     // 
     // REG STAGE
@@ -517,7 +533,11 @@ module design_user_wrapper_{{ c_reg }} (
     // AXIS host networking 
     axis_reg inst_reg_axis_host_networking_sink_rx (.aclk(aclk), .aresetn(aresetn), .s_axis(axis_host_networking_sink_rx), .m_axis(axis_host_networking_sink_rx_int)); 
     axis_reg inst_reg_axis_host_networking_src_tx (.aclk(aclk), .aresetn(aresetn), .s_axis(axis_host_networking_src_tx_int), .m_axis(axis_host_networking_src_tx)); 
+{% endif %}
 
+{% if cnfg.en_pcc %}
+    // PCC reconfiguration signal
+    meta_reg #(.DATA_BITS($bits(pcc_status_t))) inst_reg_pcc_status (.aclk(aclk), .aresetn(aresetn), .s_meta(pcc_status_src_int), .m_meta(pcc_status_src));
 {% endif %}
 
 {% else %}
@@ -587,6 +607,11 @@ module design_user_wrapper_{{ c_reg }} (
     `AXIS_ASSIGN(axis_host_networking_sink_rx, axis_host_networking_sink_rx_int)
     `AXIS_ASSIGN(axis_host_networking_src_tx_int, axis_host_networking_src_tx)
 
+{% endif %}
+
+{% if cnfg.en_pcc %}
+    // PCC reconfiguration signal
+    `META_ASSIGN(pcc_status_src_int, pcc_status_src)
 {% endif %}
 
 {% endif %}
@@ -907,6 +932,14 @@ module design_user_wrapper_{{ c_reg }} (
     AXI4SR axis_host_networking_src_tx_user (); 
 
 {% endif %}
+{% if cnfg.en_pcc %}
+    metaIntf #(.STYPE(pcc_status_t)) pcc_status_user ();
+
+    assign pcc_status_src_int.valid = pcc_status_user.valid;
+    assign pcc_status_src_int.data = pcc_status_user.data;
+    assign pcc_status_user.ready = pcc_status_src_int.ready;
+{% endif %}
+
 {% if cnfg.en_tcp and cnfg.en_rdma %}
     dreq_mux_net_1_2 inst_dreq_mux (
         .s_req(remote_sq_wr),
@@ -1336,6 +1369,9 @@ module design_user_wrapper_{{ c_reg }} (
     {% if cnfg.en_host_networking %}
         .axis_host_networking_rx(axis_host_networking_sink_rx_user), 
         .axis_host_networking_tx(axis_host_networking_src_tx_user), 
+    {% endif %}
+    {% if cnfg.en_pcc %}
+        .pcc_status(pcc_status_user),
     {% endif %}
         .aclk(aclk),
 	    .aresetn(aresetn)

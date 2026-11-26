@@ -59,6 +59,9 @@
 {% if cnfg.en_host_networking %}
 `define EN_HOST_NETWORKING
 {% endif %}
+{% if cnfg.en_pcc %}
+`define EN_PCC
+{% endif %}
 {% if cnfg.en_net_0 %}
 `define EN_NET_0
 {% endif %}
@@ -443,6 +446,11 @@ package lynxTypes;
         ack_t ack;
         logic last;
     } dack_t;
+
+    typedef struct packed {
+        logic ongoing_pcc_reconfig; 
+        logic [8-1-1:0] rsrvd; // rsrvd
+    } pcc_status_t;
 
     typedef struct packed {
         logic [DEST_BITS-1:0] dest;

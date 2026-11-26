@@ -422,6 +422,7 @@ extern char *config_fname;
 #define IOCTL_RECONFIGURE_SHELL _IOW('P', 4, unsigned long) // reconfig shell
 #define IOCTL_PR_CNFG _IOR('P', 5, unsigned long) // status xdma
 #define IOCTL_STATIC_XDMA_STATS _IOR('P', 6, unsigned long) // status xdma
+#define IOCTL_RECONFIGURE_PCC _IOW('P', 7, unsigned long) // reconfig pcc
 
 /* Hash */
 #define USER_HASH_TABLE_ORDER 8
